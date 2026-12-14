@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" class="noscript">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invitation template</title>
+<meta name="description" content="A one-page digital wedding invitation template: envelope intro, countdown, programme, places, personal link and RSVP.">
+<style>
+/* 1 · TOKENS: change the look here, nowhere else */
+:root{
+  --ink:#0D0D0D; --paper:#FBF7F0; --paper-2:#E8D9C0; --accent:#CC0000; --muted:#6F675B; --line:#D9CCB4;
+  --serif:Georgia,"Times New Roman",serif; --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gutter:clamp(20px,6vw,56px); --max:640px; --t-fast:.25s; --t-slow:.9s; --ease:cubic-bezier(.22,.7,.2,1);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0}
+section{padding:72px var(--gutter);max-width:var(--max);margin:0 auto;text-align:center}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.rule{width:44px;height:2px;background:var(--accent);margin:22px auto;border:0}
+.btn{display:inline-block;font:600 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:15px 24px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;transition:background var(--t-fast),color var(--t-fast)}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover,.btn.primary:focus-visible{background:var(--ink);border-color:var(--ink)}
+/* 2 · INTRO (never blocks: skip button + timeout + noscript) */
+#intro{position:fixed;inset:0;z-index:10;background:var(--paper-2);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s}
+#intro.gone{opacity:0;visibility:hidden}
+.env{position:relative;width:min(78vw,340px);aspect-ratio:1.5;background:#fff;border:2px solid var(--ink);cursor:pointer;border-radius:4px}
+.env .letter{position:absolute;left:8%;right:8%;top:10%;bottom:10%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font:italic 22px var(--serif);transition:transform 1s var(--ease)}
+.env .front{position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,var(--ink) 50%,var(--ink) 50.6%,#fff 51%) left/50% 100% no-repeat,linear-gradient(to top left,transparent 49.6%,var(--ink) 50%,var(--ink) 50.6%,#fff 51%) right/50% 100% no-repeat;pointer-events:none}
+.env .flap{position:absolute;left:0;right:0;top:0;height:55%;background:var(--paper-2);clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:0;transform-origin:50% 0;transition:transform .8s var(--ease)}
+.env .flap::after{content:"";position:absolute;inset:0;border-top:2px solid var(--ink)}
+.seal{position:absolute;left:50%;top:55%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 15px var(--sans);box-shadow:0 2px 0 rgba(0,0,0,.25);transition:transform .5s,opacity .5s;z-index:2}
+.env.open .flap{transform:scaleY(-1)} .env.open .seal{transform:scale(.4);opacity:0} .env.open .letter{transform:translateY(-34%)}
+#hint{margin-top:26px;font:600 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+#skip{position:fixed;right:16px;bottom:16px;z-index:11}
+.noscript #intro,.noscript #skip{display:none}
+/* 3 · SECTIONS */
+#hero{min-height:100svh;display:grid;align-content:center}
+#hero h1{font-size:clamp(44px,12vw,84px);line-height:1.02}
+#hero .amp{display:block;font:italic 30px var(--serif);color:var(--accent);margin:6px 0}
+#hero .date{font:600 15px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-top:28px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease)}
+.reveal.in,.noscript .reveal{opacity:1;transform:none}
+#count{display:flex;justify-content:center;gap:clamp(14px,5vw,34px);margin-top:10px}
+#count div{min-width:60px} #count b{display:block;font:400 clamp(34px,10vw,52px)/1 var(--serif)} #count span{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.timeline{list-style:none;margin:28px 0 0;padding:0;text-align:left;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 26px 26px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.timeline time{font:600 13px var(--sans);letter-spacing:.14em;color:var(--accent)} .timeline p{margin:2px 0 0}
+.cards{display:grid;gap:18px;margin-top:26px} .card{border:1.5px solid var(--line);border-radius:14px;padding:24px;background:#fff}
+.card h3{font:400 24px var(--serif);margin:0 0 4px} .card p{margin:0 0 14px;color:var(--muted)}
+form{text-align:left;display:grid;gap:16px;margin-top:26px}
+label{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:grid;gap:6px}
+input,select,textarea{font:16px var(--sans);padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px} .choice label{display:block}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{display:block;text-align:center;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 14px var(--sans);letter-spacing:.04em;text-transform:none;cursor:pointer}
+.choice input:checked+span{border-color:var(--accent);background:var(--accent);color:#fff}
+.choice input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.trap{position:absolute;left:-9999px}
+#done{display:none;border:1.5px solid var(--accent);border-radius:14px;padding:26px;margin-top:26px}
+footer{padding:48px var(--gutter) 90px;text-align:center;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Invitation envelope">
+  <div style="text-align:center">
+    <div class="env" id="env" tabindex="0" role="button" aria-label="Open the envelope">
+      <div class="letter" id="letterName">Bride &amp; Groom</div><div class="front"></div><div class="flap"></div><div class="seal" id="seal">B&amp;G</div>
+    </div>
+    <div id="hint">Tap the seal</div>
+  </div>
+</div>
+<button class="btn" id="skip" type="button">Skip to details</button>
+
+<main id="main">
+  <section id="hero">
+    <p class="eyebrow reveal" id="greeting">We are getting married</p>
+    <h1 class="reveal"><span id="n1">Bride</span><span class="amp">&amp;</span><span id="n2">Groom</span></h1>
+    <p class="date reveal" id="dateLine"></p>
+    <hr class="rule">
+    <div class="reveal"><a class="btn primary" href="#rsvp">Reply</a></div>
+  </section>
+  <section id="countdown"><p class="eyebrow reveal">Countdown</p><h2 class="reveal" id="cdTitle">Forever begins in…</h2><div id="count" class="reveal" aria-live="off"></div><p id="cdDone" hidden></p></section>
+  <section id="programme"><p class="eyebrow reveal">The day</p><h2 class="reveal">Programme</h2><ul class="timeline reveal" id="timeline"></ul>
+    <button class="btn reveal" id="ics" type="button">Add to calendar</button></section>
+  <section id="places"><p class="eyebrow reveal">Where</p><h2 class="reveal">Places</h2><div class="cards" id="cards"></div></section>
+  <section id="rsvp"><p class="eyebrow reveal">Reply</p><h2 class="reveal" id="rsvpTitle">Will you be with us?</h2>
+    <p class="reveal" id="who"></p>
+    <form id="form" class="reveal" novalidate>
+      <div class="choice" role="radiogroup" aria-label="Attendance">
+        <label><input type="radio" name="attendance" value="yes" checked><span>Yes, we will be there</span></label>
+        <label><input type="radio" name="attendance" value="no"><span>We cannot come</span></label>
+      </div>
+      <label>Name and surname<input id="name" name="name" autocomplete="name" required minlength="2" maxlength="120"></label>
+      <label id="peopleBox">People<input id="people" name="people" type="number" min="1" max="20" value="1"></label>
+      <label>Allergies or notes<textarea name="allergies" rows="2" maxlength="1000"></textarea></label>
+      <label>A message for the couple<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" type="submit">Send</button>
+      <p id="err" role="alert" style="color:var(--accent);margin:0"></p>
+    </form>
+    <div id="done" role="status"></div>
+  </section>
+</main>
+<footer>Template · every name, date and place on this page is a placeholder.</footer>
+
+<script>
+/* 4 · CONFIG: the only block you edit to make the invitation yours */
+const CONFIG = {
+  names: ['Bride', 'Groom'], initials: 'B&G',
+  start: '2027-05-22T11:00:00+02:00', durationMin: 60, timezone: 'Europe/Rome',
+  rsvpDeadline: '22 March 2027',
+  programme: [
+    { time: '11:00', title: 'Ceremony', place: 'ceremony' },
+    { time: '13:30', title: 'Reception', place: 'reception' },
+    { time: '14:30', title: 'Lunch' },
+    { time: '20:00', title: 'Cake and dancing' }
+  ],
+  places: {
+    ceremony: { name: 'Ceremony Church', address: '1 Example Street, City A' },
+    reception: { name: 'Reception Villa', address: '1 Example Street, City B' }
+  },
+  /* Personal links: invitation.html?i=ABC123 greets the family and pre-fills the party size.
+     In the real system this lookup is a server function reading Airtable (see ../docs/04-link-and-data.md). */
+  families: { ABC123: { name: 'Example family', people: 3 }, XYZ789: { name: 'Sample guests', people: 2 } },
+  /* Where answers are POSTed as JSON. Empty = demo mode: nothing leaves the page. */
+  rsvpEndpoint: ''
+};
+
+/* 5 · BEHAVIOUR */
+const $ = s => document.querySelector(s);
+const fmt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: CONFIG.timezone });
+const start = new Date(CONFIG.start);
+
+// content first: reveal works without script (noscript class), and intro never blocks
+document.documentElement.classList.remove('noscript');
+$('#n1').textContent = CONFIG.names[0]; $('#n2').textContent = CONFIG.names[1];
+$('#letterName').textContent = CONFIG.names.join(' & '); $('#seal').textContent = CONFIG.initials;
+$('#dateLine').textContent = fmt.format(start);
+document.title = CONFIG.names.join(' & ') + ' · ' + fmt.format(start);
+
+function closeIntro(){ $('#intro').classList.add('gone'); $('#skip').hidden = true; setTimeout(() => $('#intro').remove(), 700); }
+function openEnv(){ const e = $('#env'); if (e.classList.contains('open')) return; e.classList.add('open'); $('#hint').textContent = ''; setTimeout(closeIntro, 1500); }
+$('#env').addEventListener('click', openEnv);
+$('#env').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } });
+$('#skip').addEventListener('click', closeIntro);
+setTimeout(() => { if ($('#intro')) $('#skip').focus({ preventScroll: true }); }, 0);
+
+// reveal on scroll: only opacity and transform
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// countdown
+function tick(){
+  let d = start - Date.now();
+  if (d <= 0) { $('#count').hidden = true; $('#cdTitle').hidden = true; $('#cdDone').hidden = false; $('#cdDone').textContent = 'Our forever has begun!'; return; }
+  const s = Math.floor(d / 1000), parts = [['Days', Math.floor(s / 86400)], ['Hours', Math.floor(s % 86400 / 3600)], ['Minutes', Math.floor(s % 3600 / 60)], ['Seconds', s % 60]];
+  $('#count').innerHTML = parts.map(([l, v]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+}
+tick(); setInterval(tick, 1000);
+
+// programme and places
+$('#timeline').innerHTML = CONFIG.programme.map(p => `<li><time>${p.time}</time><p>${p.title}${p.place ? ' · ' + CONFIG.places[p.place].name : ''}</p></li>`).join('');
+$('#cards').innerHTML = Object.values(CONFIG.places).map(p => {
+  const q = encodeURIComponent(p.name + ' ' + p.address);
+  return `<article class="card reveal in"><h3>${p.name}</h3><p>${p.address}</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Open in Maps</a></article>`;
+}).join('');
+
+// calendar file (.ics), generated in the browser
+$('#ics').addEventListener('click', () => {
+  const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const end = new Date(start.getTime() + CONFIG.durationMin * 60000);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitation template//EN', 'BEGIN:VEVENT', 'UID:' + z(start) + '@template.example',
+    'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(start), 'DTEND:' + z(end), 'SUMMARY:' + CONFIG.names.join(' & ') + ' · wedding',
+    'LOCATION:' + CONFIG.places.ceremony.name + ', ' + CONFIG.places.ceremony.address, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'wedding.ics' });
+  a.click(); URL.revokeObjectURL(a.href);
+});
+
+// personal link: ?i=ABC123 (format checked here, and again on the server in the real system)
+const code = (new URLSearchParams(location.search).get('i') || '').toUpperCase();
+const fam = /^[A-Z0-9]{6}$/.test(code) ? CONFIG.families[code] : null;
+if (fam) { $('#who').textContent = `Invitation for ${fam.name}: ${fam.people} ${fam.people === 1 ? 'person' : 'people'}.`; $('#people').value = fam.people; $('#name').value = fam.name; $('#greeting').textContent = 'Dear ' + fam.name; }
+else $('#who').textContent = 'Reply by ' + CONFIG.rsvpDeadline + '.';
+
+// RSVP: validate, trap bots, send (or demo)
+document.querySelectorAll('input[name=attendance]').forEach(r => r.addEventListener('change', () => { $('#peopleBox').hidden = r.value === 'no' && r.checked; }));
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault(); const f = new FormData(e.target), err = $('#err'); err.textContent = '';
+  const name = (f.get('name') || '').trim(), yes = f.get('attendance') === 'yes', people = yes ? Number(f.get('people')) : 0;
+  if (name.length < 2) { err.textContent = 'Please write your name.'; return; }
+  if (yes && !(people >= 1 && people <= 20)) { err.textContent = 'People must be between 1 and 20.'; return; }
+  const body = { name, attendance: yes ? 'yes' : 'no', people, allergies: f.get('allergies'), message: f.get('message'), token: fam ? code : '', website: f.get('website') };
+  if (body.website) { show(); return; }                       // bot trap: pretend it worked, send nothing
+  try {
+    if (CONFIG.rsvpEndpoint) { const r = await fetch(CONFIG.rsvpEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if (!r.ok) throw 0; }
+    show(CONFIG.rsvpEndpoint ? '' : ' (demo mode: nothing was sent)');
+  } catch { err.textContent = 'Something went wrong. Please try again.'; }
+  function show(extra = ''){ $('#form').hidden = true; $('#done').style.display = 'block'; $('#done').textContent = (yes ? 'Thank you! We will see you there.' : 'Thank you for letting us know.') + extra; }
+});
+</script>
+</body>
+</html>

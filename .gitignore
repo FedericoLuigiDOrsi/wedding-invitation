@@ -6,3 +6,6 @@ playwright-report/
 lhci-report/
 .lighthouseci/
 .env*
+.next/
+*.tsbuildinfo
+next-env.d.ts

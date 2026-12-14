@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomia a strati di un invito web</title>
+<style>
+:root{--paper:#FBF7F0;--ink:#0D0D0D;--sage:#B9AE98;--terra:#CC0000;--peach:#E8D9C0;--line:#D9CCB4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{padding:28px 20px 8px;max-width:1040px;margin:0 auto}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,4vw,40px);margin:0 0 6px}
+header p{margin:0 0 16px;color:#6b5d52;max-width:62ch}
+main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(280px,420px);gap:24px;max-width:1040px;margin:0 auto;padding:12px 20px 48px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.stage{perspective:1400px;height:560px;margin-top:70px;display:grid;place-items:center}
+.stack{position:relative;width:min(100%,420px);height:100%;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-28deg);transition:transform .6s}
+.stack.flat{transform:rotateX(0) rotateZ(0)}
+.layer{position:absolute;left:0;right:0;height:130px;border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;
+ display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;transition:transform .5s,box-shadow .3s,opacity .3s;background:var(--c);opacity:.94}
+.layer b{font-size:15px}
+.layer span{color:#4a3d34}
+.layer:hover,.layer:focus-visible{outline:none;box-shadow:0 0 0 3px var(--terra)}
+.layer[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.stack:not(.flat) .layer{transform:translateZ(var(--z))}
+.stack.flat .layer{position:relative;margin-bottom:10px;transform:none;height:auto;min-height:64px}
+aside{position:sticky;top:12px;align-self:start;border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+aside h2{font-family:Georgia,serif;font-weight:400;margin:0 0 4px;font-size:24px}
+aside .q{font-style:italic;color:#6b5d52;margin:0 0 12px}
+aside h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin:14px 0 4px}
+aside ul{margin:0;padding-left:18px}
+code{background:#f3ece0;padding:1px 5px;border-radius:4px;font-size:12.5px}
+button.tog{margin:6px 20px 0;max-width:1040px;border:1.5px solid var(--ink);background:var(--peach);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
+.bar{max-width:1040px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Anatomia a strati di un invito web</h1>
+  <p>Un invito di nozze digitale visto dal basso verso l'alto: ogni strato ha un compito, una cartella e una regola. Tocca uno strato per leggere cosa fa e dove vive nel codice. Tutti i dati personali sono segnaposto.</p>
+</header>
+<div class="bar"><button class="tog" id="tog" type="button">Vista a pila / vista piatta</button></div>
+<main>
+  <div class="stage"><div class="stack" id="stack"></div></div>
+  <aside id="info" aria-live="polite"></aside>
+</main>
+<script>
+const L=[
+ {id:'dati',n:'7 · Dati',c:'#B9AE98',z:0,q:'Dove finisce la risposta dell’ospite?',
+  d:'Tre piccole funzioni server tra il sito e un database Airtable. Il browser non parla mai con il database: il token vive solo come segreto del server. Il link personale contiene un codice di 6 caratteri.',
+  f:['invito/functions/api/nucleo.js','invito/functions/api/rsvp.js','invito/functions/api/album.js','invito/functions/_lib/airtable.js'],r:'Nessun segreto lato client. Ogni input viene validato due volte.'},
+ {id:'qualita',n:'6 · Qualità',c:'#CFC3AB',z:60,q:'Come so che funziona ancora?',
+  d:'Test unitari sulle funzioni, test end to end su telefono virtuale, confronto visivo, Lighthouse, e un controllo che vieta colori e durate scritti a mano. Ogni requisito ha un ID e un test mappato.',
+  f:['invito/tests/unit/','invito/tests/*.spec.js','invito/tests/traceability.json','invito/scripts/check-tokens.mjs'],r:'Se un requisito non ha un test, non è finito.'},
+ {id:'stato',n:'5 · Stato e interazione',c:'#E8D9C0',z:120,q:'Cosa succede quando tocco?',
+  d:'Menu, modulo di risposta flottante, lingue (IT, EN, ES), varianti di prova, musica opzionale. Il modulo funziona anche senza JavaScript e ricorda la risposta già data.',
+  f:['invito/src/nav.js','invito/src/rsvp-float.js','invito/src/aperto.js','invito/src/copy.js','invito/src/variants.js'],r:'Tutti i testi in un solo file, in tre lingue con le stesse chiavi.'},
+ {id:'moto',n:'4 · Movimento',c:'#F3C5C5',z:180,q:'Cosa si muove e perché?',
+  d:'GSAP anima solo transform e opacity. L’intro (busta e sigillo) non blocca mai: c’è sempre "Salta ai dettagli". Una versione statica per chi riduce il movimento. Ogni animazione ha un budget e un modo di fermarsi.',
+  f:['invito/src/intro.js','invito/src/journey.js','invito/src/map-scene.js','invito/src/motion-budget.js','invito/specs/MOTION.md'],r:'Solo transform e opacity. Ogni timeline si può spegnere.'},
+ {id:'scena',n:'3 · Scena e illustrazioni',c:'#EFE4CF',z:240,q:'Di cosa è fatto il mondo visivo?',
+  d:'Una libreria di pezzi (fiori, rami, foglie) tagliati a parte e posizionati per percentuale su un piano, con un editor di posizionamento. Lo scroll racconta un sentiero che attraversa la pagina. Qui nel repo i file immagine sono sostituiti da blocchi colorati con le stesse proporzioni.',
+  f:['invito/public/library/','invito/public/scene/','invito/src/hero-scene.js','invito/src/flora.json','invito/tools/editor/','invito/specs/NARRATIVA-SCROLL.md'],r:'Posizioni in percentuale: la scena si adatta a ogni schermo.'},
+ {id:'stile',n:'2 · Stile',c:'#F6EEDF',z:300,q:'Chi decide colori, spazi, durate?',
+  d:'Un unico file di token (colori, spazi, durate, easing). Nessun altro file può scrivere un valore a mano. Font in locale, immagini WebP.',
+  f:['invito/src/styles/tokens.css','invito/src/styles/main.css','invito/DESIGN.md'],r:'Token solo da tokens.css.'},
+ {id:'html',n:'1 · Contenuto',c:'#FFFFFF',z:360,q:'Cosa c’è nella pagina?',
+  d:'Una sola pagina HTML semantica con sette momenti: sigillo, conto alla rovescia, data, mappa, luoghi, programma e risposta, chiusura. Se lo script fallisce, il contenuto si legge lo stesso.',
+  f:['invito/index.html','invito/specs/SPEC.md','invito/specs/ACCEPTANCE.md'],r:'Il contenuto è visibile anche senza JavaScript.'}
+];
+const stack=document.getElementById('stack'),info=document.getElementById('info');
+L.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='layer';b.style.setProperty('--c',l.c);b.style.setProperty('--z',l.z+'px');b.style.top=(i*0+210)+'px';b.setAttribute('aria-pressed','false');
+ b.innerHTML='<b>'+l.n+'</b><span>'+l.q+'</span>';b.onclick=()=>show(l.id);stack.appendChild(b)});
+function show(id){const l=L.find(x=>x.id===id);[...stack.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(L[i].id===id)));
+ info.innerHTML='<h2>'+l.n+'</h2><p class="q">'+l.q+'</p><p>'+l.d+'</p><h3>Dove nel codice</h3><ul>'+l.f.map(x=>'<li><code>'+x+'</code></li>').join('')+'</ul><h3>Regola</h3><p>'+l.r+'</p>'}
+document.getElementById('tog').onclick=()=>stack.classList.toggle('flat');
+show('html');
+</script>
+</body>
+</html>

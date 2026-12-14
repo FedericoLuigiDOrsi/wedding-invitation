@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --olive: #8B9E6A;
+  --salmon: #EE9070;
+  --rose: #D4788A;
+  --butter: #EDD88A;
+  --linen: #FDFAF5;
+  --moka: #7A4A3A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--linen);
+  color: var(--moka);
+  font-family: 'Jost', sans-serif;
+}
+
