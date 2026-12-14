@@ -1,4 +1,7 @@
-<img src="../assets/chapter-02.svg" alt="Chapter 2: Architecture" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/chapter-02-dark.svg">
+  <img src="../assets/chapter-02-light.svg" alt="Chapter 2: Architecture" width="100%">
+</picture>
 
 <sub>🏠 [Index](../README.md) · ← [1. Context](01-context.md) · → [3. Layers](03-layers.md)</sub>
 

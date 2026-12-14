@@ -1,10 +1,16 @@
-<img src="../assets/chapter-05.svg" alt="Chapter 5: The admin" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/chapter-05-dark.svg">
+  <img src="../assets/chapter-05-light.svg" alt="Chapter 5: The admin" width="100%">
+</picture>
 
 <sub>🏠 [Index](../README.md) · ← [4. Link and data](04-link-and-data.md) · → [6. How I build it](06-how-i-build.md)</sub>
 
 Two Next.js 14 apps on the same Airtable base, both in [`gestionale/`](../gestionale). The guest page is small. The admin is where most of the product lives: nine sections, eleven API routes, one shared data model.
 
-<img src="../assets/stats-admin.svg" alt="Admin in numbers: 9 sections, 11 routes, 31 tests, 30 second refresh." width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/stats-admin-dark.svg">
+  <img src="../assets/stats-admin-light.svg" alt="Admin in numbers: 9 sections, 11 routes, 31 tests, 30 second refresh." width="100%">
+</picture>
 
 
 ## The admin, running

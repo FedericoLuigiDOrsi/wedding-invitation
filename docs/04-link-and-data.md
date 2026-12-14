@@ -1,4 +1,7 @@
-<img src="../assets/chapter-04.svg" alt="Chapter 4: The personal link and the data" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/chapter-04-dark.svg">
+  <img src="../assets/chapter-04-light.svg" alt="Chapter 4: The personal link and the data" width="100%">
+</picture>
 
 <sub>🏠 [Index](../README.md) · ← [3. Layers](03-layers.md) · → [5. Admin](05-admin.md)</sub>
 

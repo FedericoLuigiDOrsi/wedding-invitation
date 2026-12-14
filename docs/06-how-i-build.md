@@ -1,4 +1,7 @@
-<img src="../assets/chapter-06.svg" alt="Chapter 6: How I build it" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/chapter-06-dark.svg">
+  <img src="../assets/chapter-06-light.svg" alt="Chapter 6: How I build it" width="100%">
+</picture>
 
 <sub>🏠 [Index](../README.md) · ← [5. Admin](05-admin.md) · → [7. Results](07-results-and-limits.md)</sub>
 

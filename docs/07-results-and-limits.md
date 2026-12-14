@@ -1,4 +1,7 @@
-<img src="../assets/chapter-07.svg" alt="Chapter 7: Results and limits" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/chapter-07-dark.svg">
+  <img src="../assets/chapter-07-light.svg" alt="Chapter 7: Results and limits" width="100%">
+</picture>
 
 <sub>🏠 [Index](../README.md) · ← [6. How I build it](06-how-i-build.md) · A [Anatomy](anatomia/index.html)</sub>
 

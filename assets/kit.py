@@ -9,16 +9,16 @@ under prefers-reduced-motion (the still state is the default, un-animated one).
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
-# Palette shared by all showcase repositories: ink ground, archive paper, one red accent.
-INK, CARD, EDGE, ZONE = "#0D0D0D", "#1A1816", "#3A3530", "#2E2A26"
-PAPER, PAPER2, ACCENT, SAGE, PEACH = "#E8D9C0", "#FBF7F0", "#CC0000", "#B9AE98", "#E8D9C0"
-WHITE, MUTED, DARKSUB, SUBACC = "#FFFFFF", "#8A8172", "#5A5248", "#FFD6D6"
+# Palette of this repository (theme `wedding`, dark mode of the portfolio kit): brown ground, cream paper, one amber accent.
+INK, CARD, EDGE, ZONE = "#2A1F1A", "#38291F", "#4D3A2D", "#33261D"
+PAPER, PAPER2, ACCENT, SAGE, PEACH = "#F4EBDD", "#FBF8F3", "#E5841C", "#B3B38A", "#F4EBDD"
+WHITE, MUTED, DARKSUB, SUBACC = "#F4EBDD", "#B3B38A", "#7C5C4C", "#4A2E14"
 SANS = "Helvetica Neue, Helvetica, Arial, sans-serif"
 MONO = "SFMono-Regular, Menlo, Consolas, monospace"
 REDUCED = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
 W = 1200
 KINDS = {  # fill, stroke, name colour, sub colour
-    "node": (CARD, EDGE, WHITE, MUTED), "focal": (ACCENT, ACCENT, WHITE, SUBACC),
+    "node": (CARD, EDGE, WHITE, MUTED), "focal": (ACCENT, ACCENT, INK, SUBACC),
     "store": (PAPER, PAPER, INK, DARKSUB), "ghost": (INK, MUTED, WHITE, MUTED),
 }
 

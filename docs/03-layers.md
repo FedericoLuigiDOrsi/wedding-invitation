@@ -1,4 +1,7 @@
-<img src="../assets/chapter-03.svg" alt="Chapter 3: The seven layers" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/chapter-03-dark.svg">
+  <img src="../assets/chapter-03-light.svg" alt="Chapter 3: The seven layers" width="100%">
+</picture>
 
 <sub>🏠 [Index](../README.md) · ← [2. Architecture](02-architecture.md) · → [4. Link and data](04-link-and-data.md)</sub>
 
