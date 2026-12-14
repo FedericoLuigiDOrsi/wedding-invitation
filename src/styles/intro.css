@@ -1,0 +1,61 @@
+/* F02: intro con la busta chiusa ad acquerello (INV-INTRO-001..005). Overlay creato dallo script (src/intro.js):
+   senza JavaScript non esiste. Valori solo da tokens.css; si anima solo con transform e opacity (GSAP). */
+
+/* Velo: tiene la carta sopra la home dal primo disegno fino a quando lo script ha pronto l'overlay (o cade da solo, vedi index.html). */
+:root[data-intro-state='pending']::before { content: ''; position: fixed; inset: var(--size-zero); z-index: var(--intro-z); background: var(--color-paper); }
+:root[data-intro-state='live'] { overflow: hidden; }
+
+.intro { position: fixed; inset: var(--size-zero); z-index: var(--intro-z); display: var(--intro-display); place-items: center; overflow: clip; background: var(--color-canvas); overscroll-behavior: contain; touch-action: none; }
+.intro-skip { position: absolute; top: max(var(--intro-skip-inset), env(safe-area-inset-top)); z-index: var(--stack-front); }
+.intro:focus { outline: none; }
+.intro-stage { display: grid; justify-items: center; gap: var(--space-6); margin-block-start: var(--intro-stage-offset); }
+.intro.is-in .intro-stage { animation: intro-settle var(--intro-appear-duration) var(--intro-curve); }
+@keyframes intro-settle { from { transform: translateY(var(--intro-entry-offset)); } }
+.intro-skip, .intro-seal { -webkit-tap-highlight-color: var(--color-clear); }
+.intro .intro-skip { right: max(var(--intro-skip-inset), env(safe-area-inset-right)); background: var(--color-surface); border-color: var(--color-control-border); color: var(--color-accent-text); font: var(--weight-semibold) var(--text-label) / var(--line-body) var(--font-primary); letter-spacing: var(--tracking-label); transition: scale var(--intro-feedback) var(--intro-curve); }
+.intro :is(.intro-skip, .intro-seal):focus-visible { outline-color: var(--color-focus-ring); box-shadow: var(--size-zero) var(--size-zero) var(--size-zero) var(--border-width) var(--color-accent); }
+
+.intro-envelope { position: relative; width: var(--intro-env-width); aspect-ratio: var(--env-ratio); }
+.intro-envelope > img { position: absolute; top: var(--size-zero); left: var(--size-zero); width: var(--size-full); height: auto; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.intro-flap { aspect-ratio: var(--env-flap-ratio); transform-origin: 50% 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.intro-flap-open { aspect-ratio: var(--env-flap-open-ratio); transform-origin: 50% 0; opacity: var(--opacity-hidden); }
+.intro-back { z-index: 1; } .intro-flap-open { z-index: 2; } .intro-front { z-index: 4; } .intro-flap { z-index: 5; } .intro-closed { z-index: 6; }
+
+/* Nome del nucleo scritto a mano sul lembo, sopra il sigillo: compare appena arriva la risposta veloce di /api/nucleo, se la busta aspetta ancora il tocco. */
+.intro-name { position: absolute; z-index: 7; top: var(--intro-name-top); left: 50%; width: var(--intro-name-width); margin: var(--size-zero); transform: translate(-50%, -50%); color: var(--color-text); font-family: var(--font-secondary); font-size: var(--text-display); line-height: var(--line-script); text-align: center; text-wrap: balance; overflow-wrap: anywhere; opacity: var(--opacity-hidden); transition: opacity var(--intro-name-fade) var(--curve-reveal); pointer-events: none; }
+.intro-name.is-shown { opacity: var(--opacity-shown); }
+
+/* Sigillo: bottone vero. Il riquadro del tocco è più largo del disegno (--intro-hit-pad); il margine negativo lo centra sulla punta del lembo. */
+.intro-seal-spot { position: absolute; z-index: 7; top: var(--env-seal-top); left: 50%; width: var(--env-seal-width); margin: calc(var(--env-seal-width) / -2) var(--size-zero) var(--size-zero) calc(var(--env-seal-width) / -2); }
+.intro-seal { position: relative; display: block; width: var(--size-full); aspect-ratio: var(--seal-ratio); padding: var(--size-zero); border: none; border-radius: var(--radius-pill); min-width: var(--touch-target); min-height: var(--touch-target); background: var(--color-clear); cursor: pointer; }
+.intro-seal[aria-disabled="true"] { scale: var(--intro-press-scale); transition: scale var(--intro-feedback) var(--intro-curve); }
+.intro-seal::after { content: ''; position: absolute; inset: calc(var(--intro-hit-pad) * -1); }
+.intro-seal img { position: absolute; inset: var(--size-zero); width: var(--size-full); height: var(--size-full); object-fit: contain; pointer-events: none; }
+.intro-seal .is-left { clip-path: var(--intro-clip-left); }
+.intro-seal .is-right { clip-path: var(--intro-clip-right); }
+.intro-seal .is-chip-a { clip-path: var(--intro-chip-a); }
+.intro-seal .is-chip-b { clip-path: var(--intro-chip-b); }
+.intro-seal .is-chip-c { clip-path: var(--intro-chip-c); }
+
+.intro-hint { margin: var(--size-zero); color: var(--color-accent-text); font-family: var(--font-secondary); font-size: var(--text-h2); line-height: var(--line-script); }
+
+.intro-letter-page { position: absolute; inset: var(--size-zero) auto auto var(--size-zero); opacity: var(--opacity-hidden); z-index: var(--intro-paper-layer); transform-origin: top left; transform-style: preserve-3d; pointer-events: none; }
+.paper-band { position: absolute; inset-inline: var(--size-zero); height: calc(var(--size-full) / 3); transform-style: preserve-3d; }
+.paper-band-top { top: var(--size-zero); transform-origin: center bottom; z-index: 3; }
+.paper-band-middle { top: calc(var(--size-full) / 3); z-index: 1; }
+.paper-band-bottom { bottom: var(--size-zero); transform-origin: center top; z-index: 2; }
+.paper-face { position: absolute; inset: var(--size-zero); overflow: clip; background: var(--color-surface); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.paper-band:not(.paper-band-middle) .paper-face:first-child { opacity: var(--opacity-hidden); }
+.paper-reverse { transform: rotateX(180deg); background: url('/busta/carta-retro-grana.webp') center var(--paper-grain-offset) / var(--size-full) var(--paper-height) no-repeat var(--color-surface); }
+.paper-face .hero { position: absolute; inset-inline: var(--size-zero); top: var(--paper-ink-top); height: var(--paper-height); min-height: var(--size-zero); }
+.paper-face .hero-decor * { animation-play-state: paused !important; }
+.paper-shadow { position: absolute; inset: var(--size-zero); opacity: var(--opacity-hidden); background: var(--intro-fold-shadow); }
+.paper-band-top .paper-shadow { transform: rotate(180deg); }
+
+h1[tabindex='-1']:focus { outline: none; }
+
+/* Riduci movimento: nessuna intro animata, la home è subito lì (lo decide già lo script in index.html; questa è la rete di sicurezza). */
+@media (prefers-reduced-motion: reduce) {
+  .intro, :root[data-intro-state='pending']::before { display: none; }
+  :root[data-intro-state='live'] { overflow: visible; }
+}

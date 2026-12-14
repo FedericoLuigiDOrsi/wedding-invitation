@@ -1,0 +1,17 @@
+/* Anteprima del viaggio dei fiori (attiva con ?viaggio). Solo transform, opacity e stroke-dashoffset. */
+/* F38: il capitolo non taglia i suoi fiori, che scavalcano intero il bordo; oltre lo schermo li ferma il body. */
+.journey-host { position: relative; isolation: isolate; }
+.journey-decor { position: absolute; inset: var(--size-zero); pointer-events: none; z-index: var(--size-zero); }
+.journey-decor .decor img { opacity: var(--size-zero); translate: calc((var(--reveal-on) - var(--asm, 0)) * var(--fx, 0) * var(--asm-distance)) calc((var(--reveal-on) - var(--asm, 0)) * var(--fy, 0) * var(--asm-distance)); rotate: calc((var(--reveal-on) - var(--asm, 0)) * var(--fr, 0) * 1deg); }
+.journey-decor .decor.is-in img { opacity: var(--asm, 0); }
+.journey-decor.is-visible .m-sway, .journey-decor.is-visible .m-flutter, .journey-decor.is-visible .m-fall { animation-play-state: running; }
+.journey-decor .m-fall { opacity: var(--fall-opacity-off); transition: none; scale: var(--reveal-on); }
+@media (prefers-reduced-motion: reduce) { .journey-decor .decor img { opacity: var(--reveal-on); translate: none; rotate: none; } }
+
+.journey-host.pad-top { padding-top: calc(var(--space-section) * var(--journey-extra)); }
+.journey-host.pad-bottom { padding-bottom: calc(var(--space-section) * var(--journey-extra)); }
+
+img.timeline-icon { width: var(--icon-size); height: auto; margin-left: auto; flex: none; opacity: var(--reveal-on); clip-path: inset(var(--size-zero) calc((var(--reveal-on) - var(--asm, 0)) * var(--size-full)) var(--size-zero) var(--size-zero)); }
+.journey-on .timeline li:has(> img.timeline-icon) { grid-template-columns: var(--timeline-time-width) minmax(var(--size-zero), var(--size-full)) var(--icon-size); align-items: center; }
+
+/* Gli sbocci sono gestiti da GSAP sotto il limite condiviso. */

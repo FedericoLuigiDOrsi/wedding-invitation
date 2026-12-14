@@ -1,0 +1,130 @@
+{
+  "source": "tavola-C-paesaggio-grande.webp",
+  "bg": [
+    252,
+    249,
+    243
+  ],
+  "items": [
+    {
+      "file": "paesaggio-01.webp",
+      "w": 83,
+      "h": 426,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        142,
+        54,
+        262,
+        514
+      ]
+    },
+    {
+      "file": "paesaggio-02.webp",
+      "w": 182,
+      "h": 418,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        462,
+        58,
+        682,
+        510
+      ]
+    },
+    {
+      "file": "paesaggio-03.webp",
+      "w": 339,
+      "h": 324,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        746,
+        138,
+        1110,
+        494
+      ]
+    },
+    {
+      "file": "paesaggio-04.webp",
+      "w": 361,
+      "h": 367,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        1118,
+        90,
+        1514,
+        494
+      ]
+    },
+    {
+      "file": "paesaggio-05.webp",
+      "w": 174,
+      "h": 431,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        830,
+        518,
+        1038,
+        986
+      ]
+    },
+    {
+      "file": "paesaggio-06.webp",
+      "w": 326,
+      "h": 351,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        1134,
+        574,
+        1494,
+        958
+      ]
+    },
+    {
+      "file": "paesaggio-07.webp",
+      "w": 320,
+      "h": 299,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        30,
+        610,
+        382,
+        938
+      ]
+    },
+    {
+      "file": "paesaggio-08.webp",
+      "w": 300,
+      "h": 224,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        418,
+        686,
+        746,
+        946
+      ]
+    }
+  ]
+}

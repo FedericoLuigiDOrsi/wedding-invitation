@@ -1,0 +1,304 @@
+@import './tokens.css';
+@import './modulo.css';
+@import './modulo-float.css';
+@import './intro.css';
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scrollbar-width: none; overflow-x: clip; background: var(--color-paper); color: var(--color-ink-warm); font-family: var(--font-body); font-weight: var(--weight-body); font-variant-numeric: lining-nums; line-height: var(--line-body); }
+html::-webkit-scrollbar { display: none; }
+body { margin: var(--size-zero); font-size: var(--font-base); overflow-x: clip; }
+a { color: inherit; text-underline-offset: var(--space-1); overflow-wrap: anywhere; }
+button, input, textarea { font: inherit; color: inherit; }
+button, a, input, textarea { -webkit-tap-highlight-color: var(--color-peach); }
+:focus-visible { outline: var(--focus-width) solid var(--color-ink-warm); outline-offset: var(--focus-offset); }
+h1, h2, h3, p, dl { margin: var(--size-zero); }
+h1, h2, h3 { line-height: var(--line-heading); font-weight: var(--weight-normal); }
+h2 { font-family: var(--font-display); font-size: var(--font-heading); margin-bottom: var(--space-5); }
+h3 { font-family: var(--font-display); font-size: var(--font-medium); margin-bottom: var(--space-4); }
+p + p { margin-top: var(--space-4); }
+main, footer, .hero { width: var(--size-full); max-width: var(--content-width); margin-inline: auto; padding-inline: var(--page-gutter); }
+.hero { position: relative; isolation: isolate; padding-top: var(--hero-top); padding-bottom: var(--hero-bottom); text-align: center; display: grid; justify-items: center; align-content: center; gap: var(--hero-gap); }
+.hero .intro-paper-title { margin: var(--size-zero); line-height: var(--line-heading); font-weight: var(--weight-normal); }
+.hero :is(h1, .intro-paper-title) { display: grid; gap: var(--hero-names-gap); font-family: var(--font-display); font-size: var(--font-names); }
+.hero :is(h1, .intro-paper-title) small { display: block; font-family: var(--font-script); font-size: var(--font-script-name); color: var(--color-sage-text); }
+.ampersand { font-family: var(--font-script); font-size: var(--font-ampersand); color: var(--color-sage-text); line-height: var(--line-tight); }
+.eyebrow { font-size: var(--font-small); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.asset-placeholder { border-block: var(--border-width) solid var(--color-terracotta); padding-block: var(--space-3); font-size: var(--font-small); }
+.open-note { font-size: var(--font-small); }
+section { position: relative; padding-block: var(--space-section); border-top: var(--border-width) solid var(--color-sage); }
+section:has(> .botanical-divider) { border-top: none; }
+.countdown-section, .date-section { text-align: center; }
+.countdown { display: grid; grid-template-columns: repeat(var(--countdown-columns), minmax(var(--size-zero), 1fr)); gap: var(--space-2); }
+.countdown div { display: flex; flex-direction: column-reverse; }
+.countdown dt { font-size: var(--font-small); }
+.countdown dd { margin: var(--size-zero); font-size: var(--font-countdown); font-variant-numeric: tabular-nums; }
+.places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--size-full), var(--place-width)), 1fr)); gap: var(--space-7); }
+.places .eyebrow { margin-bottom: var(--space-4); }
+/* F06 a: i pulsanti dei due luoghi tutti insieme, dopo gli indirizzi. */
+.places-maps { display: grid; gap: var(--space-5); margin-top: var(--space-7); padding-top: var(--space-6); border-top: var(--border-width) solid var(--color-peach); text-align: center; }
+.places-maps-title { margin: var(--size-zero); font-size: var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.places-maps-place { margin: var(--size-zero); color: var(--color-terracotta-text); font-family: var(--font-display); font-size: var(--font-medium); }
+.places-maps .map-links { gap: var(--space-2); margin-top: var(--space-2); }
+address { font-style: normal; }
+.map-links, .calendar-links { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-3); margin-top: var(--space-5); }
+/* Pulsanti a contorno sottile a pillola, come nel mockup: nessun riempimento. */
+.button { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: var(--button-height); border: var(--border-width) solid var(--color-sage-text); border-radius: var(--radius-pill); padding: var(--space-3) var(--space-5); background: none; color: var(--color-terracotta-small-text); font-size: var(--font-small); letter-spacing: var(--tracking-label); text-transform: uppercase; text-align: center; text-decoration: none; cursor: pointer; }
+.button-primary { border-color: var(--color-terracotta-small-text); }
+.button:disabled { cursor: default; border-style: dashed; }
+/* F21: una sola famiglia di pulsanti (pillola, 48 px, etichetta 12 px maiuscola): primario terracotta, secondario salvia, stessa altezza e stessa feedback al tocco. */
+.map-links a.is-secondary { border-color: var(--color-sage-text); }
+.button, .sheet-link, .sheet-close, .skip-link { transition: scale var(--tone-duration) var(--curve-reveal); }
+.button:active, .float-cta:active, .sheet-link:active { scale: var(--press-scale); }
+.link-detail { display: block; font-size: var(--font-small); letter-spacing: var(--tracking-details); text-transform: none; color: var(--color-ink-warm); }
+.timeline { list-style: none; margin: var(--size-zero); padding: var(--size-zero); }
+.timeline time { font-variant-numeric: tabular-nums; font-weight: var(--weight-semibold); }
+.timeline small { display: block; font-size: var(--font-small); }
+form { max-width: var(--form-width); margin-top: var(--space-6); display: grid; gap: var(--space-5); }
+.field { display: grid; gap: var(--space-2); }
+label span { font-size: var(--font-small); }
+input:not([type='radio']), textarea { width: var(--size-full); min-width: var(--size-zero); min-height: var(--touch-target); padding: var(--space-3); border: var(--border-width) solid var(--color-ink-warm); border-radius: var(--radius); background: var(--color-paper); }
+textarea { resize: vertical; }
+fieldset { min-width: var(--size-zero); margin: var(--size-zero); padding: var(--size-zero); border: none; }
+legend { margin-bottom: var(--space-2); padding: var(--size-zero); }
+.choice { display: flex; align-items: center; gap: var(--space-3); min-height: var(--touch-target); cursor: pointer; }
+input[type='radio'] { accent-color: var(--color-ink-warm); margin: var(--size-zero); }
+.field-error { font-size: var(--font-small); font-weight: var(--weight-semibold); }
+[aria-invalid='true'] { border-style: dashed; }
+footer { padding-block: var(--space-section); text-align: center; border-top: var(--border-width) solid var(--color-sage); }
+.skip-link { position: absolute; top: var(--space-4); left: var(--space-4); z-index: var(--stack-front); display: flex; align-items: center; min-height: var(--button-height); padding: var(--space-2) var(--space-5); background: var(--color-paper); border: var(--border-width) solid var(--color-ink-warm); border-radius: var(--radius-pill); font-size: var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.skip-link:not(:focus) { clip-path: inset(var(--size-full)); }
+
+/* Il hero mantiene corsie libere per tutti gli elementi decorativi. */
+.first-name { display: block; text-transform: uppercase; color: var(--color-terracotta-text); }
+.hero-seal { position: absolute; width: var(--seal-size); height: var(--seal-size); object-fit: contain; top: var(--seal-top); left: calc((var(--size-full) - var(--seal-size)) / 2); }
+.hero-seal-ring { position: absolute; top: var(--hero-ring-top); left: calc((var(--size-full) - var(--hero-ring-size)) / 2); width: var(--hero-ring-size); height: var(--hero-ring-size); fill: none; stroke: var(--color-gold); stroke-width: var(--hero-ring-stroke); opacity: var(--hero-ring-opacity); pointer-events: none; }
+.hero-seal-ring .ring-dot { fill: var(--color-gold); stroke: none; }
+/* Entrata GSAP: i testi restano nascosti solo finché lo script la prepara (mai oltre --hero-intro-timeout). */
+.hero.is-intro :is(.hero-seal, .hero-seal-ring, .eyebrow, .first-name, h1 small, .ampersand, .hero-message, .hero-event-date) { opacity: var(--opacity-hidden); }
+.hero-date { position: absolute; top: calc(var(--menu-offset) + var(--menu-size) + var(--space-2)); right: var(--date-right); display: grid; font-size: var(--font-ornamental-date); line-height: var(--line-tight); color: var(--color-peach); font-family: var(--font-display); }
+.hero-message, .hero-event-date { text-transform: uppercase; letter-spacing: var(--tracking-details); font-size: var(--font-small); }
+.hero p + p { margin-top: var(--size-zero); }
+
+/* Dettagli tipografici ispirati al cartaceo. */
+.places { text-align: center; }
+.places time { display: block; margin-top: var(--space-4); color: var(--color-terracotta-text); font-family: var(--font-display); font-size: var(--font-time); line-height: var(--line-heading); letter-spacing: normal; }
+address, .date-section > p:last-child, .countdown dt { text-transform: uppercase; letter-spacing: var(--tracking-details); font-size: var(--font-small); }
+.countdown dd { font-family: var(--font-display); color: var(--color-terracotta-text); }
+.timeline time { color: var(--color-terracotta-text); font-family: var(--font-display); font-size: var(--timeline-hour-size); line-height: var(--line-heading); font-weight: var(--weight-normal); }
+
+.botanical-divider { display: block; width: var(--divider-width); height: var(--divider-height); margin: var(--size-zero) auto var(--space-6); stroke: var(--color-sage); stroke-width: var(--stroke-botanical); }
+
+/* Rifinitura fase 2 (Claude): titoli e sezioni centrati come il cartaceo, pulsanti secondari a filo sottile. */
+section h2, section > p, .calendar-links, .open-note { text-align: center; }
+
+/* Cifre decorative come nel cartaceo: SVG aria-hidden, la data leggibile resta nel testo. */
+svg.hero-date { display: block; width: auto; height: calc(var(--font-ornamental-date) * 3); }
+.hero-date text { fill: var(--color-peach); font-family: var(--font-display); font-size: var(--svg-date-size); }
+
+/* Peonia che respira: due copie, anello esterno e cuore ruotano appena in controfase. */
+.flower-breath img { display: block; width: var(--size-full); height: auto; }
+.flower-breath img.inner { position: absolute; inset: var(--size-zero); }
+.flower-breath .outer { mask-image: var(--mask-peony-ring); -webkit-mask-image: var(--mask-peony-ring); transform-origin: var(--peony-origin); animation: petals-sway var(--breath-duration) var(--breath-curve) infinite alternate; animation-play-state: paused; }
+.flower-breath .inner { mask-image: var(--mask-peony-core); -webkit-mask-image: var(--mask-peony-core); transform-origin: var(--peony-origin); animation: petals-core var(--breath-duration) var(--breath-curve) infinite alternate; animation-play-state: paused; }
+.flower-breath.is-visible img { animation-play-state: running; }
+@keyframes petals-sway { from { transform: rotate(calc(var(--breath-angle) * -1)) scale(var(--breath-scale-in)); } to { transform: rotate(var(--breath-angle)) scale(var(--breath-scale-out)); } }
+@keyframes petals-core { from { transform: rotate(var(--breath-core-angle)); } to { transform: rotate(calc(var(--breath-core-angle) * -1)); } }
+@media (prefers-reduced-motion: reduce) { .flower-breath .outer, .flower-breath .inner { animation: none; } }
+
+/* Scena decorativa del hero */
+.hero-decor { position: absolute; top: var(--size-zero); bottom: var(--size-zero); left: 50%; width: min(var(--size-full), var(--decor-max-width)); transform: translateX(-50%); pointer-events: none; z-index: var(--size-zero); }
+.decor { position: absolute; transform: translate(-50%, -50%) rotate(calc(var(--rot) * 1deg)) scaleX(var(--flip)); }
+.decor img { display: block; width: var(--size-full); height: auto; }
+.m-sway { transform-origin: 50% 100%; animation: decor-sway var(--sway-duration) var(--breath-curve) infinite alternate; animation-delay: calc(var(--n) * var(--sway-step) * -1); animation-play-state: paused; }
+.m-flutter { animation: decor-flutter var(--flutter-duration) var(--breath-curve) infinite alternate; animation-delay: calc(var(--n) * var(--sway-step) * -1); animation-play-state: paused; }
+.m-fall { animation: decor-fall var(--fall-duration) var(--fall-curve) infinite; animation-delay: calc(var(--n) * var(--fall-step) * -1); animation-play-state: paused; opacity: var(--fall-opacity-off); }
+.hero-decor.is-visible .m-sway, .hero-decor.is-visible .m-flutter, .hero-decor.is-visible .m-fall, .hero-decor.is-visible .flower-breath img { animation-play-state: running; }
+@keyframes decor-sway { from { transform: rotate(calc(var(--sway-angle) * -1)); } to { transform: rotate(var(--sway-angle)); } }
+@keyframes decor-flutter { from { transform: rotate(calc(var(--flutter-angle) * -1)) scale(0.97); } to { transform: rotate(var(--flutter-angle)) scale(1.03); } }
+/* F12: il petalo nasce nascosto dietro sigillo o peonia (opacità piena già lì sotto), esce verso la corsia laterale, scende ondeggiando e svanisce in basso; poi resta fermo e invisibile fino al giro dopo. */
+@keyframes decor-fall {
+  0% { transform: translate(var(--size-zero), var(--size-zero)) rotate(0deg); opacity: var(--fall-opacity-off); }
+  4% { opacity: var(--fall-opacity-on); }
+  22% { transform: translate(calc(var(--petal-drift, 0) * 0.85 * var(--unit-cqw)), calc(var(--fall-distance) * 0.12)) rotate(calc(var(--fall-spin) * 0.25)); }
+  42% { transform: translate(calc(var(--petal-drift, 0) * 1 * var(--unit-cqw) + var(--fall-drift)), calc(var(--fall-distance) * 0.36)) rotate(calc(var(--fall-spin) * 0.5)); }
+  62% { transform: translate(calc(var(--petal-drift, 0) * 0.94 * var(--unit-cqw)), calc(var(--fall-distance) * 0.6)) rotate(calc(var(--fall-spin) * 0.72)); }
+  72% { opacity: var(--fall-opacity-on); }
+  80% { transform: translate(calc(var(--petal-drift, 0) * 1 * var(--unit-cqw) + var(--fall-drift)), var(--fall-distance)) rotate(var(--fall-spin)); opacity: var(--fall-opacity-off); }
+  100% { transform: translate(calc(var(--petal-drift, 0) * 1 * var(--unit-cqw) + var(--fall-drift)), var(--fall-distance)) rotate(var(--fall-spin)); opacity: var(--fall-opacity-off); }
+}
+/* F03/F12: la farfalla del hero vola tra due punti di posa (destra, basso a sinistra); a riposo è ferma. */
+.m-flight { transform-origin: 50% 55%; rotate: var(--butterfly-tilt-a); }
+.m-flight.is-at-b { translate: var(--butterfly-cross) var(--butterfly-drop); rotate: var(--butterfly-tilt-b); }
+.m-flight.is-flying { animation: butterfly-out var(--butterfly-flight) var(--breath-curve) both, butterfly-wings var(--butterfly-flap) var(--breath-curve) infinite alternate; }
+.m-flight.is-flying.is-at-b { animation-name: butterfly-back, butterfly-wings; }
+@keyframes butterfly-wings { to { scale: var(--butterfly-wing-closed) 1; } }
+/* F12: da destra (A) scende lungo il bordo, passa sotto i testi e si posa in basso a sinistra (B); il ritorno rifà la strada al contrario. */
+@keyframes butterfly-out {
+  0% { translate: var(--size-zero) var(--size-zero); rotate: var(--butterfly-tilt-a); }
+  18% { translate: calc(var(--butterfly-cross) * 0.06) calc(var(--butterfly-drop) * 0.25); rotate: calc(var(--butterfly-bank) * -1); }
+  36% { translate: calc(var(--butterfly-cross) * 0.12) calc(var(--butterfly-drop) * 0.62); rotate: var(--butterfly-bank); }
+  52% { translate: calc(var(--butterfly-cross) * 0.32) calc(var(--butterfly-drop) * 0.84); rotate: calc(var(--butterfly-bank) * -1); }
+  68% { translate: calc(var(--butterfly-cross) * 0.56) calc(var(--butterfly-drop) * 0.76); rotate: var(--butterfly-bank); }
+  84% { translate: calc(var(--butterfly-cross) * 0.83) calc(var(--butterfly-drop) * 0.96); rotate: calc(var(--butterfly-bank) * -1); }
+  100% { translate: var(--butterfly-cross) var(--butterfly-drop); rotate: var(--butterfly-tilt-b); }
+}
+@keyframes butterfly-back {
+  0% { translate: var(--butterfly-cross) var(--butterfly-drop); rotate: var(--butterfly-tilt-b); }
+  16% { translate: calc(var(--butterfly-cross) * 0.83) calc(var(--butterfly-drop) * 0.9); rotate: var(--butterfly-bank); }
+  32% { translate: calc(var(--butterfly-cross) * 0.56) calc(var(--butterfly-drop) * 0.78); rotate: calc(var(--butterfly-bank) * -1); }
+  48% { translate: calc(var(--butterfly-cross) * 0.32) calc(var(--butterfly-drop) * 0.86); rotate: var(--butterfly-bank); }
+  64% { translate: calc(var(--butterfly-cross) * 0.12) calc(var(--butterfly-drop) * 0.6); rotate: calc(var(--butterfly-bank) * -1); }
+  82% { translate: calc(var(--butterfly-cross) * 0.04) calc(var(--butterfly-drop) * 0.22); rotate: var(--butterfly-bank); }
+  100% { translate: var(--size-zero) var(--size-zero); rotate: var(--butterfly-tilt-a); }
+}
+.hero-decor { container-type: size; }
+@media (prefers-reduced-motion: reduce) { .m-sway, .m-flutter, .m-fall { animation: none; } .m-fall { display: none; } .m-flight, .m-flight.is-at-b { animation: none; translate: none; rotate: var(--butterfly-tilt-a); } }
+
+/* Su schermi larghi il hero resta una colonna da telefono, così testi e decorazioni mantengono le proporzioni. */
+.hero { max-width: var(--decor-max-width); }
+.hero { min-height: var(--hero-min-height); align-content: start; }
+
+/* Sezioni oltre il hero, nello stile del mockup scelto (16/10/2026). */
+.title-script { font-family: var(--font-script); color: var(--color-terracotta-text); font-size: var(--font-script-title); line-height: var(--line-script); }
+
+/* F51 scheda 3: una colonna, con un filetto tra le tappe. */
+.timeline { margin-inline: auto; max-width: var(--form-width); }
+.timeline li { position: relative; display: grid; grid-template-columns: minmax(var(--size-zero), 1fr); justify-items: center; text-align: center; gap: var(--space-1); padding: var(--space-3) var(--size-zero); }
+.timeline li + li { padding-top: var(--space-7); }
+.timeline li + li::before { content: ''; position: absolute; inset-inline: var(--size-zero); margin-inline: auto; top: var(--space-2); width: var(--border-width); height: var(--space-6); background: var(--color-sage); }
+.timeline li > .timeline-icon { grid-row: 1; }
+.timeline li > time { grid-row: 2; }
+.timeline li > span { grid-row: 3; }
+.timeline-icon { width: var(--timeline-icon-size); height: var(--timeline-icon-size); stroke: var(--color-sage-text); stroke-width: var(--stroke-icon); }
+.timeline li > span { text-transform: uppercase; letter-spacing: var(--tracking-details); font-size: var(--font-small); }
+.timeline small { margin-top: var(--space-1); text-transform: none; letter-spacing: normal; }
+
+/* Modulo: etichette in maiuscoletto, campi a contorno sottile, scelta sì/no a pillole. */
+form { margin-inline: auto; width: var(--size-full); }
+label, legend { font-size: var(--font-small); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+label span, legend span { letter-spacing: normal; text-transform: none; }
+input:not([type='radio']), textarea { border-color: var(--color-sage-text); border-radius: var(--radius-field); font-size: var(--font-base); }
+.field-error { color: var(--color-terracotta-small-text); }
+[aria-invalid='true'] { border-color: var(--color-terracotta-small-text); }
+fieldset { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+legend { float: left; width: var(--size-full); }
+legend + .choice { clear: both; }
+.choice { flex: 1 1 var(--choice-min-width); justify-content: center; padding-inline: var(--space-4); border: var(--border-width) solid var(--color-sage-text); border-radius: var(--radius-pill); letter-spacing: normal; text-transform: none; font-size: var(--font-base); }
+.choice:has(input:checked) { border-color: var(--color-terracotta-small-text); }
+input[type='radio'] { accent-color: var(--color-terracotta-small-text); }
+fieldset .field-error { flex-basis: var(--size-full); }
+#rsvp-submit { justify-self: stretch; }
+#rsvp-status:not(:empty) { padding-block: var(--space-3); border-block: var(--border-width) solid var(--color-sage); text-align: center; }
+form[data-state='invalid'] #rsvp-status, form[data-state='error'] #rsvp-status { border-block-style: dashed; font-weight: var(--weight-semibold); }
+#rsvp-deadline { font-weight: var(--weight-semibold); color: var(--color-terracotta-text); }
+
+/* Decorazioni d'angolo: una per sezione, in corsie riservate che non coprono testo né campi. */
+.corner-bottom-right { bottom: var(--size-zero); right: var(--size-zero); }
+.corner-top-left { top: var(--size-zero); left: var(--size-zero); }
+.calendar-section { padding-top: calc(var(--space-section) / 2); }
+
+/* Data in evidenza e chiusura. */
+footer { display: grid; gap: var(--space-4); justify-items: center; }
+footer p + p { margin-top: var(--size-zero); }
+.signature { text-transform: uppercase; letter-spacing: var(--tracking-label); font-size: var(--font-small); }
+.signature-names { display: block; margin-top: var(--space-2); text-transform: none; letter-spacing: normal; font-family: var(--font-script); font-size: var(--font-script-signature); line-height: var(--line-script); color: var(--color-terracotta-text); }
+.calendar-links + .open-note { margin-top: var(--space-5); }
+/* F31: chiusura. Rami d'ulivo ai due angoli bassi (tagliati dal bordo basso e dai lati dal footer, overflow: clip), petali dal sigillo (GSAP, src/closing.js). */
+footer.closing { position: relative; overflow: clip; } /* rami e petali non allargano mai la pagina, nemmeno senza JavaScript */
+:root:not([data-chiusura='attuale']) footer.closing { padding-bottom: var(--closing-lane); }
+:root:not([data-chiusura='attuale']) footer.closing :is(.journey-decor, .journey-vine) { display: none; }
+:root[data-chiusura='attuale'] footer.closing :is(.closing-seal, .closing-date, .closing-ground, .closing-petals, .closing-portrait) { display: none; }
+:root footer.closing > .closing-portrait { position: absolute; left: 50%; bottom: var(--space-3); translate: -50% var(--size-zero); width: var(--closing-portrait-width); height: var(--closing-portrait-height); object-fit: contain; object-position: bottom; pointer-events: none; } /* F49 */
+/* F50: tasto della musica. */
+.music-toggle { position: fixed; right: var(--music-offset); bottom: max(var(--cta-offset), calc(env(safe-area-inset-bottom) + var(--space-3))); z-index: var(--stack-float); display: grid; place-items: center; width: var(--music-size); height: var(--music-size); min-height: var(--music-size); padding: var(--size-zero); border: var(--border-width) solid var(--round-button-border); border-radius: var(--radius-pill); background: var(--round-button-bg); color: var(--round-button-ink); }
+.music-toggle[hidden] { display: none; }
+.music-toggle[data-avoid='true']:not(:focus-visible) { opacity: var(--opacity-hidden); pointer-events: none; } /* F51 scheda 1, E1: come il menu, resta raggiungibile da tastiera */
+/* F51 scheda 1, A: invito a scorrere in fondo alla prima schermata, sotto «Conferma presenza». */
+.hero-scroll { position: absolute; left: 50%; bottom: var(--hero-scroll-bottom); z-index: var(--stack-hero-scroll); display: grid; justify-items: center; gap: var(--hero-scroll-gap); width: max-content; margin: var(--size-zero); padding: var(--hero-scroll-padding); border-radius: var(--radius-pill); background: var(--hero-scroll-bg); transform: translateX(-50%); color: var(--color-text); font-size: var(--font-label); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.hero-scroll::after { content: ''; width: var(--hero-scroll-arrow); height: var(--hero-scroll-arrow); margin-bottom: var(--hero-scroll-arrow-space); border: solid var(--color-accent-text); border-width: var(--size-zero) var(--hero-scroll-stroke) var(--hero-scroll-stroke) var(--size-zero); transform: rotate(45deg); }
+.music-toggle svg { width: 50%; height: 50%; fill: none; stroke: var(--round-button-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.music-toggle[aria-pressed='true'] .music-off { display: none; }
+.closing-seal { width: var(--closing-seal-size); height: var(--closing-seal-size); object-fit: contain; }
+.closing-date { margin: var(--size-zero); font-size: var(--font-small); letter-spacing: var(--tracking-label); color: var(--color-terracotta-small-text); }
+:root footer.closing > :is(.closing-ground, .closing-petals) { position: absolute; inset: var(--size-zero); pointer-events: none; z-index: var(--size-zero); }
+:root footer.closing > .closing-petals { z-index: 1; }
+.closing-branch { position: absolute; bottom: calc(var(--closing-branch-cut-left) * -1); height: var(--closing-branch-height); width: auto; transform-origin: 50% 100%; }
+.closing-branch-left { left: var(--closing-branch-inset); transform: rotate(var(--closing-branch-angle)); }
+.closing-branch-right { right: var(--closing-branch-inset); bottom: calc(var(--closing-branch-cut-right) * -1); transform: scaleX(-1) rotate(var(--closing-branch-angle)); }
+.closing-petal { position: absolute; left: var(--size-zero); top: var(--size-zero); height: auto; opacity: var(--opacity-hidden); will-change: transform, opacity; }
+
+
+/* INV-RSVP-001 / INV-LIB-001: la domanda, senza rami sopra (F48). */
+section[aria-labelledby='rsvp-title'] { border-top: none; }
+.journey-host[aria-labelledby='rsvp-title'].pad-top { padding-top: var(--rsvp-intro-lane); }
+footer.journey-host.pad-bottom { padding-bottom: var(--footer-garden-lane); }
+
+/* Passaggi brevi, un punto focale per scena. */
+.countdown-section { border-top: none; padding-top: var(--countdown-breath); }
+.date-section { padding-bottom: var(--date-end-gap); }
+section[aria-labelledby='program-title'] { padding-bottom: var(--space-7); }
+section[aria-labelledby='program-title'] .botanical-divider { width: var(--program-divider-width); height: var(--program-divider-height); }
+.calendar-section { border-top: none; padding-top: var(--calendar-start-gap); }
+.decor:nth-child(3n + 1), .vine-sprout:nth-child(3n + 1) { --sway-duration: var(--sway-duration-a); --sway-angle: var(--sway-angle-a); }
+.decor:nth-child(3n + 2), .vine-sprout:nth-child(3n + 2) { --sway-duration: var(--sway-duration-b); --sway-angle: var(--sway-angle-b); }
+.decor:nth-child(3n), .vine-sprout:nth-child(3n) { --sway-duration: var(--sway-duration-c); --sway-angle: var(--sway-angle-c); }
+
+.choice { flex-basis: var(--size-full); min-height: var(--choice-height); }
+.choice:has(input:checked) { background: var(--color-peach); }
+
+/* Modulo e pulsanti compatti (23/10): niente controlli a tutta larghezza. */
+.map-links, .calendar-links { align-items: center; }
+.button { width: max-content; max-width: var(--size-full); padding-inline: var(--space-6); font-size: var(--font-label); }
+#rsvp-form { max-width: var(--form-compact-width); gap: var(--form-compact-gap); }
+#rsvp-form .field { gap: var(--form-compact-field-gap); }
+#rsvp-form label, #rsvp-form legend, #rsvp-form label span, #rsvp-form legend span { font-size: var(--form-compact-label); }
+#rsvp-form input:not([type='radio']), #rsvp-form textarea { padding-inline: var(--size-zero); border: none; border-bottom: var(--border-width) solid var(--color-sage); border-radius: var(--size-zero); background: var(--color-clear); font-size: var(--form-compact-field); }
+#rsvp-form input:not([type='radio']):focus-visible, #rsvp-form textarea:focus-visible { border-bottom-color: var(--color-terracotta-small-text); }
+#rsvp-form fieldset { justify-content: center; }
+#rsvp-form .choice { flex-grow: var(--size-zero); flex-basis: auto; padding-inline: var(--space-3); min-height: var(--touch-target); font-size: var(--form-compact-field); }
+#rsvp-submit { justify-self: center; }
+
+/* F07: «La nostra giornata» tappa per tappa. Stati nascosti solo quando lo script ha armato la timeline (statica senza JS e con riduci-movimento).
+   L'icona si scopre da sinistra come un tratto di penna (clip-path), poi orario e tappa salgono appena. */
+.timeline.is-armed .timeline-icon { clip-path: inset(var(--size-zero) var(--size-full) var(--size-zero) var(--size-zero)); transition: clip-path var(--icon-draw-duration) var(--curve-reveal); }
+.timeline.is-armed li > time,
+.timeline.is-armed li > span { opacity: var(--opacity-hidden); transform: translateY(var(--timeline-rise)); transition: opacity var(--reveal-duration) var(--curve-reveal) var(--timeline-text-delay), transform var(--reveal-duration) var(--curve-reveal) var(--timeline-text-delay); }
+.timeline.is-armed li.is-drawn .timeline-icon { clip-path: inset(var(--size-zero)); }
+.timeline.is-armed li.is-drawn > time,
+.timeline.is-armed li.is-drawn > span { opacity: var(--opacity-shown); transform: none; }
+
+/* F13: varianti della data in alto nel hero (pannello ?prova). Decorative: la data vera è «22 maggio 2027» sotto i nomi. */
+.hero-date-alt { display: none; position: absolute; margin: var(--size-zero); font-family: var(--font-display); }
+:root:not([data-datahero='verticale']) .hero-date { display: none; }
+:root[data-datahero='costola'] .hero-date-alt { display: block; top: var(--hero-date-spine-top); right: var(--hero-date-spine-right); color: var(--color-terracotta-small-text); font-family: var(--font-body); font-size: var(--font-small); letter-spacing: var(--hero-date-spine-tracking); writing-mode: vertical-rl; }
+:root[data-datahero='riga'] .hero-date-alt { display: block; top: var(--hero-date-row-top); left: var(--size-zero); right: var(--size-zero); color: var(--color-terracotta-small-text); font-size: var(--hero-date-row-size); letter-spacing: var(--hero-date-row-tracking); }
+
+/* F23: il mese con il giorno cerchiato a mano e il cuore con la freccia; tratti che si disegnano quando la sezione entra (reversibile). */
+.date-calendar { width: min(var(--size-full), var(--calendar-width)); margin: var(--size-zero) auto var(--space-5); border-collapse: collapse; color: var(--color-ink-warm); font-variant-numeric: lining-nums tabular-nums; }
+.date-calendar caption { margin-bottom: var(--space-4); font-family: var(--font-display); font-size: var(--calendar-title-size); letter-spacing: var(--tracking-details); text-transform: uppercase; }
+.date-calendar th { padding-bottom: var(--space-2); color: var(--color-sage-text); font-size: var(--calendar-head-size); font-weight: var(--weight-normal); letter-spacing: var(--tracking-label); }
+.date-calendar td { height: var(--calendar-cell); padding: var(--size-zero); font-size: var(--calendar-day-size); text-align: center; }
+.date-calendar .is-day { position: relative; color: var(--color-terracotta-small-text); font-weight: var(--weight-semibold); }
+.date-calendar .is-day span { position: relative; z-index: 1; }
+.date-ring { position: absolute; top: 50%; left: 50%; width: var(--calendar-ring-width); height: auto; transform: translate(-50%, -50%) rotate(-6deg); overflow: visible; }
+.date-ring path, .date-heart path { fill: none; stroke: var(--color-terracotta); stroke-linecap: round; stroke-linejoin: round; }
+.date-ring path { stroke-width: var(--calendar-ring-stroke); }
+.date-heart { display: block; width: var(--calendar-heart-width); height: auto; margin: var(--size-zero) auto var(--space-5); overflow: visible; }
+.date-heart path { stroke-width: var(--calendar-heart-stroke); }
+.date-section.is-armed :is(.date-ring, .date-heart) path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+/* la transizione vive solo nello stato disegnato: armare la sezione al caricamento non avvia animazioni (budget INV-A11Y-001) */
+.date-section.is-armed.is-drawn :is(.date-ring, .date-heart) path { stroke-dashoffset: var(--size-zero); transition: stroke-dashoffset var(--calendar-draw-duration) var(--curve-reveal); }
+.date-section.is-armed.is-drawn .date-heart path { transition-delay: var(--calendar-heart-delay); }
+
+/* F53: selettore della lingua. In prima schermata è una colonna sotto il tasto del menu (a 320 px una riga toccherebbe il sigillo) e scorre via con l'hero; nel menu è una riga sotto l'indice. La lingua attiva è sottolineata. */
+.hero .lang-switch { position: absolute; top: calc(max(var(--menu-offset), env(safe-area-inset-top)) + var(--menu-size) + var(--space-2)); right: var(--menu-offset); z-index: var(--stack-menu); flex-direction: column; width: var(--menu-size); padding-block: var(--space-1); border: var(--border-width) solid var(--round-button-border); border-radius: var(--radius-pill); background: var(--round-button-bg); box-shadow: var(--shadow-float); }
+/* La riga «Ci sposiamo» sta all'altezza della colonna: lascia libero lo spazio della colonna su entrambi i lati (a 320 px «We’re getting married» la toccava). */
+.hero .eyebrow { max-width: calc(100% - 2 * (var(--menu-offset) + var(--menu-size) - var(--space-4))); margin-inline: auto; }
+.lang-switch { display: flex; align-items: center; justify-content: center; }
+.lang-switch[hidden] { display: none; }
+.lang-choice { min-width: var(--lang-choice-width); min-height: var(--lang-choice-height); padding: var(--size-zero); border: none; background: none; color: var(--color-ink-warm); font-size: var(--font-label); letter-spacing: var(--tracking-label); text-decoration: none; text-underline-offset: var(--space-1); cursor: pointer; }
+.lang-choice[aria-pressed='true'] { color: var(--color-terracotta-small-text); font-weight: var(--weight-semibold); text-decoration: underline; }
+.menu-langs { margin-top: var(--space-3); }
+/* Finché la lingua scelta (diversa dall'italiano) non è applicata la pagina resta nascosta: niente lampo di italiano. Cade da sola entro 1,3 s (script in index.html). */
+html[data-lang-pending] body { visibility: hidden; }

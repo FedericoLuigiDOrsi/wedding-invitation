@@ -1,0 +1,190 @@
+{
+  "source": "tavola-D-dettagli.png",
+  "bg": [
+    251,
+    248,
+    243
+  ],
+  "items": [
+    {
+      "file": "dettaglio-01.webp",
+      "w": 110,
+      "h": 86,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        158,
+        146,
+        306,
+        270
+      ]
+    },
+    {
+      "file": "dettaglio-02.webp",
+      "w": 168,
+      "h": 156,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        486,
+        110,
+        690,
+        302
+      ]
+    },
+    {
+      "file": "dettaglio-03.webp",
+      "w": 162,
+      "h": 108,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        842,
+        142,
+        1042,
+        286
+      ]
+    },
+    {
+      "file": "dettaglio-04.webp",
+      "w": 96,
+      "h": 151,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        1234,
+        114,
+        1366,
+        302
+      ]
+    },
+    {
+      "file": "dettaglio-05.webp",
+      "w": 132,
+      "h": 120,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        142,
+        418,
+        310,
+        578
+      ]
+    },
+    {
+      "file": "dettaglio-06.webp",
+      "w": 145,
+      "h": 126,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        494,
+        418,
+        674,
+        578
+      ]
+    },
+    {
+      "file": "dettaglio-07.webp",
+      "w": 189,
+      "h": 131,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        826,
+        414,
+        1054,
+        582
+      ]
+    },
+    {
+      "file": "dettaglio-08.webp",
+      "w": 124,
+      "h": 121,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        1238,
+        414,
+        1398,
+        574
+      ]
+    },
+    {
+      "file": "dettaglio-09.webp",
+      "w": 170,
+      "h": 135,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        126,
+        706,
+        330,
+        874
+      ]
+    },
+    {
+      "file": "dettaglio-10.webp",
+      "w": 101,
+      "h": 170,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        526,
+        698,
+        662,
+        906
+      ]
+    },
+    {
+      "file": "dettaglio-11.webp",
+      "w": 141,
+      "h": 165,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        854,
+        694,
+        1030,
+        894
+      ]
+    },
+    {
+      "file": "dettaglio-12.webp",
+      "w": 42,
+      "h": 57,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        1270,
+        742,
+        1342,
+        830
+      ]
+    }
+  ]
+}

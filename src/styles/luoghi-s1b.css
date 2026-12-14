@@ -1,0 +1,61 @@
+/* F36 · scena S1b dentro la scheda avorio, con un tasto con pin e nome vicino alla chiesa e alla villa e la finestra del luogo. Solo token da tokens.css. */
+
+/* variante del pannello ?prova «Luoghi» (F37): f33p = scena a pezzi con i pin, f33 = scena a pezzi con testi e pulsanti a due colonne, s1b = S1b nella scheda (predefinita), libera = S1b senza scheda */
+:root:is([data-luoghi='s1b'], [data-luoghi='libera']) .map-scene,
+:root:is([data-luoghi='f33'], [data-luoghi='f33p']) .luoghi-s1b { display: none; }
+:root[data-luoghi='f33p'] .map-label,
+:root[data-luoghi='f33'] .luoghi-schede { display: none; }
+:root[data-luoghi='s1b'] .luoghi-s1b { padding-block: var(--size-zero); }
+:root[data-luoghi='s1b'] .luoghi-pieces { opacity: var(--luoghi-art-opacity); }
+:root[data-luoghi='libera'] .luoghi-s1b { margin-inline: calc(var(--page-gutter) * -1); }   /* a tutta larghezza, come la scena a pezzi: nessun taglio verticale ai lati */
+:root[data-luoghi='libera'] .luoghi-card { width: min(var(--decor-max-width), var(--size-full)); border: none; border-radius: var(--size-zero); background: none; }
+
+.luoghi-s1b { padding-inline: var(--size-zero); border-top: none; }
+.luoghi-card { position: relative; width: min(var(--luoghi-width), var(--size-full)); margin-inline: auto; overflow: clip; border: var(--border-width) solid var(--luoghi-card-border); border-radius: var(--luoghi-card-radius); background: var(--color-paper); container: luoghi / inline-size; }
+.luoghi-art { position: relative; aspect-ratio: var(--luoghi-art-ratio); }
+.luoghi-pieces { position: absolute; inset: var(--size-zero); isolation: isolate; }
+/* con la scena armata (JavaScript attivo, movimento ammesso) i pezzi aspettano il loro turno; senza, il quadro è già completo */
+.luoghi-s1b.is-armed .luoghi-piece { opacity: var(--opacity-hidden); transform: translate3d(var(--size-zero), var(--luoghi-shift), var(--size-zero)); }
+.luoghi-s1b.is-armed .luogo-pill:not(:focus-visible) { opacity: var(--opacity-hidden); }
+
+/* tasto vicino all'edificio: un solo bersaglio (tondo con pin + etichetta), alto quanto il tondo */
+.luogo-pill { position: absolute; left: calc(var(--px) * var(--unit-pct)); top: calc(var(--py) * var(--unit-pct)); z-index: 2; display: flex; align-items: center; width: max-content; min-height: var(--luogo-pin-size); color: var(--color-ink-warm); text-decoration: none; -webkit-tap-highlight-color: var(--color-clear); }
+.luogo-pill[data-luogo='chiesa'] { --px: var(--luogo-chiesa-x); --py: var(--luogo-chiesa-y); flex-direction: row-reverse; transform: translate(calc(var(--luogo-pin-size) / 2 - 100%), -50%); }
+.luogo-pill[data-luogo='villa'] { --px: var(--luogo-villa-x); --py: var(--luogo-villa-y); transform: translate(calc(var(--luogo-pin-size) / -2), -50%); }
+.luogo-pin { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: var(--luogo-pin-size); height: var(--luogo-pin-size); border: var(--border-width) solid var(--round-button-border); border-radius: var(--radius-round); background: var(--round-button-bg); box-shadow: var(--shadow-float); }
+.luogo-pin svg { width: var(--luogo-pin-glyph); height: var(--luogo-pin-glyph); fill: none; stroke: var(--color-terracotta-small-text); stroke-width: var(--luogo-pin-stroke); stroke-linecap: round; stroke-linejoin: round; }
+.luogo-label { display: flex; align-items: center; height: var(--luogo-label-height); border: var(--border-width) solid var(--round-button-border); border-radius: var(--radius-pill); background: var(--luogo-label-bg); font-size: var(--luogo-label-size); letter-spacing: var(--luogo-label-tracking); line-height: var(--line-tight); font-weight: var(--weight-semibold); }
+.luogo-pill[data-luogo='chiesa'] .luogo-label { margin-right: calc(var(--luogo-pin-size) / -2); padding: var(--size-zero) calc(var(--luogo-pin-size) / 2 + var(--luogo-label-gap)) var(--size-zero) var(--luogo-label-pad); }
+.luogo-pill[data-luogo='villa'] .luogo-label { margin-left: calc(var(--luogo-pin-size) / -2); padding: var(--size-zero) var(--luogo-label-pad) var(--size-zero) calc(var(--luogo-pin-size) / 2 + var(--luogo-label-gap)); }
+.luogo-pill:focus-visible { outline: none; }
+.luogo-pill:focus-visible .luogo-pin { outline: var(--luogo-ring) solid var(--color-terracotta-small-text); outline-offset: var(--space-1); }
+
+/* le schede dei luoghi: elenco sotto la scena senza JavaScript; con JavaScript diventano la finestra (spostate nello strato .luogo-layer) */
+.luoghi-schede { display: grid; gap: var(--space-5); width: min(var(--luoghi-width), var(--size-full)); margin: var(--space-5) auto var(--size-zero); }
+.luoghi-schede.is-js { display: none; }
+.luogo-info { padding: var(--space-4); border: var(--border-width) solid var(--luoghi-card-border); border-radius: var(--luoghi-card-radius); background: var(--color-paper); text-align: center; }
+.luogo-info .eyebrow { margin: var(--size-zero) var(--size-zero) var(--space-2); color: var(--color-ink-warm); }
+.luogo-ora { display: block; color: var(--color-terracotta-text); font-family: var(--font-display); font-size: var(--luogo-time-size); line-height: var(--line-tight); }
+.luogo-info h3 { margin: var(--space-3) var(--size-zero) var(--space-1); font-size: var(--font-medium); line-height: var(--line-heading); }
+.luogo-info:focus { outline: none; }
+.luogo-info address { text-wrap: balance; margin: var(--size-zero) var(--size-zero) var(--space-5); font-size: var(--font-small); }
+.luogo-info .map-links { display: grid; gap: var(--space-3); }
+.luogo-info .map-links .button { width: var(--size-full); min-height: var(--luogo-button-height); flex-direction: row; }
+.luogo-info .map-links a:not(.is-secondary) { border-color: var(--color-terracotta-small-text); background: var(--color-terracotta-small-text); color: var(--color-paper); font-weight: var(--weight-semibold); }
+.luogo-chiudi { display: block; margin: var(--space-4) auto var(--size-zero); padding: var(--space-2) var(--space-4); min-height: var(--sheet-link-height); border: none; background: none; color: var(--color-ink-warm); font-size: var(--font-label); letter-spacing: var(--tracking-label); text-decoration: underline; text-underline-offset: var(--space-1); text-transform: uppercase; cursor: pointer; }
+
+/* finestra centrale */
+.luogo-layer { position: fixed; inset: var(--size-zero); z-index: var(--stack-luogo); display: grid; place-items: center; padding: var(--page-gutter); background: var(--color-scrim); opacity: var(--opacity-hidden); visibility: hidden; touch-action: none; overscroll-behavior: contain; transition: opacity var(--luogo-duration) var(--curve-reveal), visibility var(--luogo-duration); }
+.luogo-layer.is-open { opacity: var(--opacity-shown); visibility: visible; transition-property: opacity; }
+.luogo-layer .luogo-info { width: min(var(--luogo-width), var(--size-full)); max-height: var(--sheet-max-height); overflow-y: auto; padding: var(--luogo-pad); border-radius: var(--luogo-radius); box-shadow: var(--shadow-float); transform: scale(var(--luogo-grow)); transition: transform var(--luogo-duration) var(--curve-reveal); touch-action: auto; }
+.luogo-layer.is-open .luogo-info { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .luogo-layer, .luogo-layer .luogo-info { transition: none; }
+}
+
+/* F37: i tasti di F36 sulla scena a pezzi. Stanno in un livello (.map-pins) grande quanto l'illustrazione, dentro la tela: scorrono con lei.
+   Entrano in dissolvenza dopo il proprio edificio (--reveal-chiesa/-villa vengono da map-scene.js; senza, tutto visibile) e ogni tanto fanno lo stesso piccolo respiro di S1b (GSAP, budget condiviso). */
+.map-pins { position: absolute; z-index: 3; top: var(--map-pad-top); left: calc(var(--size-full) * var(--map-art-bleed) * -1); width: calc(var(--size-full) * (1 + var(--map-art-bleed) * 2)); aspect-ratio: var(--map-art-ratio); pointer-events: none; }
+.map-pins .luogo-pill { pointer-events: auto; }
+.map-pins .luogo-pill[data-luogo='chiesa'] { --px: var(--map-pin-chiesa-x); --py: var(--map-pin-chiesa-y); opacity: clamp(0, (var(--reveal-chiesa, 1) - var(--map-pin-after)) * var(--map-pin-gain), 1); }
+.map-pins .luogo-pill[data-luogo='villa'] { --px: var(--map-pin-villa-x); --py: var(--map-pin-villa-y); opacity: clamp(0, (var(--reveal-villa, 1) - var(--map-pin-after)) * var(--map-pin-gain), 1); }

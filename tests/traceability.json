@@ -1,0 +1,927 @@
+{
+  "reference": "specs/ACCEPTANCE.md — Copertura per fase",
+  "currentPhase": 2,
+  "requirements": {
+    "INV-CNT-001": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-CNT-001 · countdown Europe/Rome futuro e avanzamento"
+        }
+      ]
+    },
+    "INV-CNT-002": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-CNT-002 · scadenza e nessun valore negativo"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-CNT-002 · apertura dopo la scadenza"
+        }
+      ]
+    },
+    "INV-DATE-001": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-DATE-001 INV-LOC-001 INV-PROG-001 · data, luoghi e timeline"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-DATE-001 · calendario di maggio 2027 con il 22 cerchiato e orario"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-DATE-001 F24 · la data ha contrasto di testo e nessun numerale pesca"
+        }
+      ]
+    },
+    "INV-LOC-001": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-DATE-001 INV-LOC-001 INV-PROG-001 · data, luoghi e timeline"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-LOC-001 · due pulsanti a contorno per luogo (Google Maps e Apple Maps)"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-LOC-001 F37 · pannello ?prova «Luoghi»: S1b nella scheda (predefinita), F33 con pin o a due colonne, S1b senza card; i vecchi «Pulsanti mappe» non ci sono più"
+        }
+      ]
+    },
+    "INV-PROG-001": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-DATE-001 INV-LOC-001 INV-PROG-001 · data, luoghi e timeline"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-PROG-001 · timeline con icone line-art a soli tratti e etichette delle tappe"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-PROG-001 F07 · ogni tappa si disegna quando entra in vista, statica con riduci-movimento"
+        }
+      ]
+    },
+    "INV-CAL-001": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-CAL-001 · download ICS UTC e link Google Calendar coerente"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-CAL-001 · chiusura: due pulsanti a contorno, firma e nota album"
+        }
+      ]
+    },
+    "INV-RSVP-001": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-001 · campi, scadenza e stato iniziale"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-001/002 · risposta negativa accettata con zero ospiti"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-001 F51 · biglietto in pagina: sotto il titolo, con doppio filetto; etichette in Raleway, scelta sì/no, bersagli da almeno 44 px e Invia dopo tutti i campi"
+        },
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-001 · tornando alla card dal modulo lungo Invia resta dopo i campi"
+        },
+        {
+          "file": "tests/rsvp-grafica.spec.js",
+          "test": "INV-RSVP-001 F1 · allergie e messaggio digitati si leggono per intero e dopo riapertura"
+        },
+        {
+          "file": "tests/rsvp-grafica.spec.js",
+          "test": "INV-RSVP-001 F1 · risposta precedente riempita automaticamente, anche No, cresce quando riaperta"
+        },
+        {
+          "file": "tests/rsvp-grafica.spec.js",
+          "test": "INV-RSVP-001 G1 · No nasconde i contatori, Sì li ripristina senza perdere numeri"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-001 C1 F47 · con il file del modulo arrivato, un tocco apre e non richiude"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-001 C1 F47 · se il file del modulo non arriva mai, il primo tocco apre allergie e messaggio"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-001 C1 F47 · se il file del modulo è in ritardo, il primo tocco apre allergie e messaggio"
+        }
+      ]
+    },
+    "INV-RSVP-002": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-002 · non valido e focus sul primo errore"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-002/003 · invio, successo e doppio invio bloccato"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-001/002 · risposta negativa accettata con zero ospiti"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-002 · errore di rete, dati conservati e riprova"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-002 · risposta HTTP non confermata resta errore"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-002 · timeout di rete recuperabile"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-002 I1 · Invio da tastiera sul nome (con il link personale) chiude la tastiera: niente errori, niente invio"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-002 I1 · Invio da tastiera sul nome (senza codice) chiude la tastiera: niente errori, niente invio"
+        }
+      ]
+    },
+    "INV-RSVP-003": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-002/003 · invio, successo e doppio invio bloccato"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-003/004 · mock locale senza rete né credenziali"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-003 · chiusura a busta dopo l’invio riuscito; con riduci-movimento subito ferma"
+        },
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-003 · dopo la busta «Modificare ancora» riporta il modulo nel flusso e un secondo invio richiude la busta"
+        }
+      ]
+    },
+    "INV-RSVP-004": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-RSVP-003/004 · mock locale senza rete né credenziali"
+        }
+      ],
+      "limitations": [
+        "Destinazione reale OPEN: mock locale senza persistenza in fase 1."
+      ]
+    },
+    "INV-OG-001": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-OG-001 · metadati statici e immagine locale 1200×630"
+        }
+      ],
+      "limitations": [
+        "Dominio pubblico OPEN: og:url e og:image da sostituire prima della pubblicazione."
+      ]
+    },
+    "INV-A11Y-001": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-A11Y-001 · etichette, focus e target di tocco"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-A11Y-001 · contenuto statico senza JavaScript"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-A11Y-001 · nessuno scroll orizzontale e reduced-motion statico"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-A11Y-001 · decorazioni del hero non coprono nomi, data e testi"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-A11Y-001 · fiori d’angolo: nessuno dopo la versione approvata, e se tornano restano decorativi senza coprire testi o campi"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-A11Y-001 F13 · varianti della data in alto: una sola visibile, mai sopra nomi, messaggio e data"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-A11Y-001 · movimento dei fiori: parte quando visibili, spento con reduced-motion"
+        },
+        {
+          "file": "tests/rsvp-grafica.spec.js",
+          "test": "INV-A11Y-001 · biglietto a testo 200%, contatori e campi restano dentro la carta"
+        },
+        {
+          "file": "tests/rsvp-aperto.spec.js",
+          "test": "INV-A11Y-001 · «Aggiungi persona» ha un bersaglio di almeno 44 px"
+        }
+      ]
+    },
+    "INV-PERF-001": {
+      "phase": 1,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-PERF-001 · budget del build iniziale"
+        },
+        {
+          "file": "tests/closing.spec.js",
+          "test": "INV-PERF-001 F31 · rami e petali non si scaricano finché il footer è lontano"
+        },
+        {
+          "file": "tests/stacchi-bordi.spec.js",
+          "test": "INV-PERF-001 F34 · senza cornice niente tralcio (F40) e non esiste nulla della ghirlanda né dei fiori sul bordo"
+        }
+      ],
+      "checks": [
+        "npm run build",
+        "npm run test:lighthouse (performance >= 0.90, accessibility >= 0.95)"
+      ]
+    },
+    "INV-INTRO-001": {
+      "phase": 3,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-001 · busta chiusa col sigillo e invito a toccare al primo caricamento"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-001 · la seconda apertura salta l’intro; ?intro la forza, ?intro=0 la esclude"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-001 · con ?i=CODICE il nome compare sulla busta, con una richiesta veloce e una completa"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-001 · senza codice, con codice sconosciuto o con errore la busta parte senza nome"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-001 · variante «Intro» nel pannello ?prova: nessuna toglie la busta"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-001 · il nome compare appena arriva, anche dopo 1,2 s, finché la busta aspetta il tocco"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-001 · la busta non ha decorazioni proprie sopra busta, sigillo, nome e invito a toccare"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-001 · se la risposta arriva dopo il tocco il nome non compare più"
+        }
+      ]
+    },
+    "INV-INTRO-002": {
+      "phase": 3,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-002 · il tocco sul sigillo apre la busta, la lettera riempie lo schermo e si arriva alla home"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-002 · viewport stretto: busta e bottone Salta dentro lo schermo, nessuno scroll orizzontale"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-002 · dal tocco alla home non c’è mai uno schermo vuoto né un salto"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-002 · la lettera dell’intro è liscia: copia del hero in tre fasce, con nomi e data, senza le righe del modulo"
+        }
+      ]
+    },
+    "INV-INTRO-003": {
+      "phase": 3,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-003 · «Salta ai dettagli» porta alla home in meno di 100 ms e l’overlay non intercetta più nulla"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-003 · «Salta» funziona anche con la tastiera mentre la sequenza è in corso"
+        }
+      ]
+    },
+    "INV-INTRO-004": {
+      "phase": 3,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-004 · se un asset dell’intro non arriva la home è libera entro 1,5 s"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-004 · asset lento: il controllo di sicurezza fa cadere la busta dopo 1,3 s"
+        },
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-004 · se lo script dell’intro non parte il velo cade da solo entro 1,5 s"
+        }
+      ]
+    },
+    "INV-INTRO-005": {
+      "phase": 3,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/intro.spec.js",
+          "test": "INV-INTRO-005 · con riduci-movimento non c’è intro animata e nessun contenuto si perde"
+        }
+      ]
+    },
+    "INV-HEAD-001": {
+      "phase": 3,
+      "status": "deferred",
+      "tests": []
+    },
+    "INV-DEPLOY-001": {
+      "phase": 5,
+      "status": "deferred",
+      "tests": []
+    },
+    "INV-NAV-001": {
+      "phase": 2,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-NAV-001 F51 · un solo pulsante flottante: «Conferma presenza», sulla mappa si ritira, nel calendario lascia il posto al pulsante della pagina"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-NAV-001 · nel calendario il controllo inline scarica il file .ics"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-NAV-001 · «Conferma presenza» scorre alla card del modulo e porta il focus dentro"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-NAV-001 F51 · sulla mappa nessun pulsante flottante né foglio «Apri in Mappe», i link restano nelle finestre dei luoghi"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-NAV-001 · il contenuto in fondo alla pagina non resta sotto il pulsante"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-NAV-001 F24 · pulsante flottante e titolo del countdown non si toccano nella prima schermata"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-NAV-001 · (finestra flottante) «Conferma presenza» apre la finestra del modulo"
+        }
+      ],
+      "limitations": [
+        "Focus sul primo campo RSVP da verificare su iPhone (tastiera)."
+      ]
+    },
+    "INV-NAV-002": {
+      "phase": 2,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-NAV-002 F51 · menu a indice: apre, salta alla sezione giusta, si chiude con Esc e tocco fuori"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-NAV-002 · focus trap: Tab non esce dal foglio del menu"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-NAV-002 · il tono del menu segue data-tone=\"dark\" della sezione sotto di lui"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-MAP-001 INV-NAV-002 · nessuno scroll orizzontale, nemmeno col menu aperto"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-NAV-002 F24/F35 · (finestra flottante) con la finestra del modulo aperta menu e pulsante stanno sotto e inerti; chiusa, tornano"
+        },
+        {
+          "file": "tests/luoghi-sigillo.spec.js",
+          "test": "INV-NAV-002 F27 · menu a sigillo: si vede, apre il menu, oscilla solo prima del primo tocco e mai con riduci-movimento"
+        },
+        {
+          "file": "tests/luoghi-sigillo.spec.js",
+          "test": "INV-NAV-002 F33 · menu a sigillo fermo in ogni punto dello scorrimento"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-NAV-002 F51 · «indietro» chiude il menu e la finestra del luogo, la pagina resta sull'invito"
+        }
+      ]
+    },
+    "INV-MAP-001": {
+      "phase": 2,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-MAP-001 · scena prima dei luoghi, etichette vere che compaiono e restano (scena precedente F33)"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-MAP-001 · i 7 pezzi entrano uno alla volta con lo scroll e a fine scena sono tutti composti (scena precedente F33)"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-MAP-001 F36 · senza JavaScript la scena S1b è statica e già completa, con i link ai luoghi nel markup"
+        },
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-MAP-001 INV-NAV-002 · nessuno scroll orizzontale, nemmeno col menu aperto"
+        }
+      ],
+      "checks": [
+        "npm run build",
+        "npm run check:tokens",
+        "npm run test:lighthouse (performance >= 0.90, accessibility >= 0.95)"
+      ],
+      "limitations": [
+        "Prova su iPhone vero da WhatsApp a cura di Federico: scrub dello stage sticky e barra URL dinamica."
+      ]
+    },
+    "INV-LIB-001": {
+      "phase": 2,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/map-nav.spec.js",
+          "test": "INV-LIB-001 F36 · la scena S1b usa 8 pezzi trasparenti Retina e li carica in prossimità"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-LIB-001 · viaggio dei fiori: capitoli decorati, niente tralci laterali (F40), nessuno scroll orizzontale"
+        },
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-LIB-001 · viaggio dei fiori: i decori non coprono titoli, orari, pulsanti e campi"
+        }
+      ]
+    },
+    "INV-RSVP-005": {
+      "phase": 2,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-005 · link con risposta esistente: scheda «Avete già risposto» al posto del modulo"
+        },
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-005 · «Modifica la risposta» apre il modulo compilato e l’invio porta il codice e dice «aggiornata»"
+        },
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-005 · senza risposta il modulo è quello di sempre, e dopo il primo invio un secondo invio aggiorna"
+        },
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-005 · se /api/nucleo non risponde il modulo funziona come prima"
+        },
+        {
+          "file": "tests/unit/rsvp-function.test.mjs",
+          "test": "nucleo con risposta: PATCH sulla riga giusta e nessun POST"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-005 A1 · scelta fatta e poi arriva una risposta già data: resta il modulo con «Aggiorna», la scelta nuova e le allergie salvate"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-005 B1 · con una risposta già data, meno persone scritte a mano non lasciano più bambini che persone"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-005 B1 · i campi non toccati si compilano lo stesso"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-005 B1 · l’invito in ritardo non sovrascrive nome e persone già scritti"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-005 C1 · allergie salvate visibili in «Modifica» anche senza il file del modulo"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-005 D1 · senza codice di invito il campo «cieco» non esiste"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-005 H1 · dopo «Va bene così» si può ancora modificare la risposta"
+        }
+      ]
+    },
+    "INV-MAP-002": {
+      "phase": 2,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/luoghi-sigillo.spec.js",
+          "test": "INV-MAP-002 F33 · luoghi a due colonne: testo a sinistra, pulsanti a destra, niente sopra l’illustrazione"
+        },
+        {
+          "file": "tests/luoghi-sigillo.spec.js",
+          "test": "INV-MAP-002 F33 · i blocchi sono interi nello schermo: cerimonia a inizio scena, ricevimento a fine scena"
+        },
+        {
+          "file": "tests/luoghi-s1b.spec.js",
+          "test": "INV-MAP-003 F36 · i pezzi si scaricano solo quando la scena è vicina"
+        },
+        {
+          "file": "tests/luoghi-s1b.spec.js",
+          "test": "INV-MAP-003 F36 · le pillole non si sovrappongono tra loro né a chiesa, villa e cancello, e l’etichetta non è tagliata"
+        },
+        {
+          "file": "tests/luoghi-s1b.spec.js",
+          "test": "INV-MAP-003 F36 · la finestra del luogo: apre, chiude (tocco, Esc, fuori, Chiudi), focus trap e ritorno del focus"
+        },
+        {
+          "file": "tests/luoghi-s1b.spec.js",
+          "test": "INV-MAP-003 F36 · fine scena: il ricevimento è intero e non coperto dalla sezione dopo, con aria sotto la scena"
+        }
+      ],
+      "checks": [
+        "npm run check:tokens"
+      ],
+      "limitations": [
+        "Collaudo su iPhone reale da fare con Federico."
+      ]
+    },
+    "INV-CAL-002": {
+      "phase": "revisione-design-1",
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/acceptance.spec.js",
+          "test": "INV-CAL-002 · nessuna nota provvisoria sulla durata della cerimonia"
+        }
+      ]
+    },
+    "INV-RSVP-006": {
+      "phase": "revisione-design-1",
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-006 F37 · «Ci saremo» con il link personale: conferma subito e la lettera si chiude, nessun «Invia»"
+        },
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-006 F37 · «Non potremo» parte allo stesso modo, con zero persone"
+        },
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-006 F37 · nucleo di una sola persona: «una persona»"
+        },
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-006 F37 · «Modifica» durante la conferma ferma la busta: modulo compilato, il secondo invio aggiorna la stessa riga"
+        },
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-006 F37 · invio fallito: la scheda torna con l’errore, la scelta resta e «Riprovate l’invio» manda lo stesso payload"
+        },
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-006 F37 · senza codice resta il modulo completo con «Invia»: scegliere non invia"
+        },
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-006 F37 · «Aggiungi allergie o un messaggio» o un campo toccato tolgono l’invio rapido: si dettaglia e si invia con «Invia»"
+        },
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-006 F37 · da tastiera la scelta non invia da sola: compare «Invia»"
+        },
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-006 F37 · con una risposta già data niente invio rapido: «Modifica la risposta» e «Aggiorna»"
+        },
+        {
+          "file": "tests/rsvp-un-tocco.spec.js",
+          "test": "INV-RSVP-006 F37 · honeypot compilato: nessun invio rapido riuscito, il payload porta il campo"
+        },
+        {
+          "file": "tests/rsvp-contatori.spec.js",
+          "test": "INV-RSVP-006 · click su + modifica le persone senza inviare"
+        },
+        {
+          "file": "tests/rsvp-contatori.spec.js",
+          "test": "INV-RSVP-006 · tap su + modifica le persone senza inviare"
+        },
+        {
+          "file": "tests/rsvp-grafica.spec.js",
+          "test": "INV-RSVP-006 E1 · avviso sopra le scelte solo finché il tocco invia subito"
+        },
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-006 · con dati inseriti la chiusura chiede conferma; senza dati chiude subito"
+        },
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-006 · dal link ?i= la finestra si apre da sola; Esc la chiude e il focus torna al pulsante in pagina"
+        },
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-006 · il focus resta dentro la finestra (Tab e Maiusc+Tab ciclano)"
+        },
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-006 · il pulsante flottante «Conferma presenza» apre la finestra e chiude il menu aperto"
+        },
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-006 · senza intro né ritardi la finestra entra nello schermo a 390×844 e 320×640, senza scroll orizzontale né tagli"
+        },
+        {
+          "file": "tests/rsvp-modifica.spec.js",
+          "test": "INV-RSVP-006 · variante «In pagina» del pannello ?prova: il modulo torna nella sezione, senza finestra"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-006 A1 · «Sì» toccato prima che arrivi l’invito, senza scrivere altro: «Invia» resta e invia"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-006 D1 · /api/nucleo fallito: si dichiara «alla cieca», anche se il server risponde che era la prima risposta"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-006 D1 · invio prima che arrivi l’invito: si dichiara «alla cieca»"
+        },
+        {
+          "file": "tests/rsvp-ritardi.spec.js",
+          "test": "INV-RSVP-006 D1 · risposta precedente illeggibile: niente invio a un tocco, e l’invio si dichiara «alla cieca»"
+        }
+      ]
+    },
+    "INV-RSVP-008": {
+      "phase": "link-aperto",
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/rsvp-aperto.spec.js",
+          "test": "INV-RSVP-008 · righe partecipanti: una di partenza, fino a 8, mai meno di 1"
+        },
+        {
+          "file": "tests/rsvp-aperto.spec.js",
+          "test": "INV-RSVP-008 · validazione: cognome e telefono vuoti mostrano gli errori e non inviano"
+        },
+        {
+          "file": "tests/rsvp-aperto.spec.js",
+          "test": "INV-RSVP-008 · invio: aperto true, i partecipanti e il telefono scritto"
+        },
+        {
+          "file": "tests/rsvp-aperto.spec.js",
+          "test": "INV-RSVP-008 · «non potremo»: restano visibili solo nome e messaggio e l’invio è quello di sempre"
+        },
+        {
+          "file": "tests/rsvp-aperto.spec.js",
+          "test": "INV-RSVP-008 · lingue: «Aggiungi persona» compare tradotta"
+        },
+        {
+          "file": "tests/rsvp-aperto.spec.js",
+          "test": "INV-RSVP-008 · niente codice: ?i= non precompila e non chiama /api/nucleo"
+        },
+        {
+          "file": "tests/rsvp-aperto.spec.js",
+          "test": "INV-RSVP-008 · allergie lunghe (100 caratteri) arrivano intere nel payload"
+        },
+        {
+          "file": "tests/rsvp-aperto.spec.js",
+          "test": "INV-RSVP-008 · due righe sbagliate: il fuoco va sulla prima"
+        },
+        {
+          "file": "tests/rsvp-aperto.spec.js",
+          "test": "INV-RSVP-008 · nome scritto e cognome vuoto: il fuoco va sul cognome"
+        }
+      ]
+    },
+    "INV-RSVP-009": {
+      "phase": "link-aperto",
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/unit/aperto.test.mjs",
+          "test": "INV-RSVP-009 · rsvpMode: produzione, endpoint vero, nessun codice → nocode"
+        },
+        {
+          "file": "tests/unit/aperto.test.mjs",
+          "test": "INV-RSVP-009 · rsvpMode: non produzione o mock, nessun codice → generico"
+        },
+        {
+          "file": "tests/unit/aperto.test.mjs",
+          "test": "INV-RSVP-009 · rsvpMode: aperto vince su tutto"
+        },
+        {
+          "file": "tests/unit/aperto.test.mjs",
+          "test": "INV-RSVP-009 · rsvpMode: codice valido → personale"
+        }
+      ]
+    },
+    "INV-DESK-001": {
+      "phase": "revisione-design-2",
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/desktop-frame.spec.js",
+          "test": "INV-DESK-001 · ${width}×${height} con puntatore fine: un solo telefono centrato"
+        },
+        {
+          "file": "tests/desktop-frame.spec.js",
+          "test": "INV-DESK-001 · se lo script della cornice non parte, il telefono resta usabile"
+        }
+      ]
+    },
+    "INV-DESK-002": {
+      "phase": "revisione-design-2",
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/desktop-frame.spec.js",
+          "test": "INV-DESK-002 · nel build la pagina esterna non monta e non scarica l’invito"
+        },
+        {
+          "file": "tests/desktop-frame.spec.js",
+          "test": "INV-DESK-002 · tutti i parametri arrivano identici all’iframe, e F37 invia una volta sola"
+        }
+      ]
+    },
+    "INV-DESK-003": {
+      "phase": "revisione-design-2",
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/desktop-frame.spec.js",
+          "test": "INV-DESK-003 · title, tastiera, ritorno del focus e rotella sullo sfondo"
+        },
+        {
+          "file": "tests/desktop-frame.spec.js",
+          "test": "INV-DESK-003 · ridimensionando restano i campi non inviati"
+        }
+      ]
+    },
+    "INV-DESK-004": {
+      "phase": "revisione-design-2",
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/desktop-frame.spec.js",
+          "test": "INV-DESK-004 · ${label}: invito diretto o a tutta finestra, nessun file della cornice sul telefono"
+        },
+        {
+          "file": "tests/desktop-frame.spec.js",
+          "test": "INV-DESK-004 · lo sfondo si muove piano con il solo transform e si ferma con riduci-movimento"
+        }
+      ]
+    },
+    "INV-DESK-005": {
+      "phase": "revisione-design-2",
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/desktop-frame.spec.js",
+          "test": "INV-DESK-005 · dentro la cornice: .ics, Google Calendar e Mappe"
+        },
+        {
+          "file": "tests/desktop-frame.spec.js",
+          "test": "INV-DESK-005 · senza JavaScript l’invito si legge e i metadati per WhatsApp restano"
+        }
+      ]
+    },
+    "INV-LANG-001": {
+      "phase": 2,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/lingua.spec.js",
+          "test": "INV-LANG-001 · selettore in prima schermata: un tocco cambia testi, lingua della pagina e titolo"
+        },
+        {
+          "file": "tests/lingua.spec.js",
+          "test": "INV-LANG-001 · selettore nel menu: indice, chiusura e modulo nella lingua scelta"
+        },
+        {
+          "file": "tests/lingua.spec.js",
+          "test": "INV-LANG-001 · errori del modulo e stato seguono il cambio di lingua"
+        },
+        {
+          "file": "tests/lingua.spec.js",
+          "test": "INV-LANG-001 · scheda «Avete già risposto»: righe, conteggi e data nella lingua, anche dopo il cambio"
+        },
+        {
+          "file": "tests/lingua.spec.js",
+          "test": "INV-LANG-001 · senza JavaScript la pagina è visibile in italiano e il selettore non c’è"
+        },
+        {
+          "file": "tests/unit/copy.test.mjs",
+          "test": "tre lingue con le stesse chiavi e gli stessi segnaposto"
+        }
+      ]
+    },
+    "INV-LANG-002": {
+      "phase": 2,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/lingua.spec.js",
+          "test": "INV-LANG-002 · la scelta fatta a mano resta dopo aver ricaricato e vince sulla lingua del telefono"
+        }
+      ]
+    },
+    "INV-LANG-003": {
+      "phase": 2,
+      "status": "implemented",
+      "tests": [
+        {
+          "file": "tests/lingua.spec.js",
+          "test": "INV-LANG-003 · link personale: vale la lingua della famiglia in Airtable finché l’ospite non ne sceglie una"
+        },
+        {
+          "file": "tests/lingua.spec.js",
+          "test": "INV-LANG-003 · prima visita: si apre nella lingua del telefono"
+        },
+        {
+          "file": "tests/lingua.spec.js",
+          "test": "INV-LANG-003 · lingua del telefono diversa da inglese e spagnolo: italiano"
+        },
+        {
+          "file": "tests/unit/rsvp-function.test.mjs",
+          "test": "/api/nucleo: lingua della famiglia da Airtable"
+        },
+        {
+          "file": "tests/unit/copy.test.mjs",
+          "test": "lingua iniziale: telefono inglese o spagnolo, altrimenti italiano"
+        }
+      ]
+    }
+  }
+}

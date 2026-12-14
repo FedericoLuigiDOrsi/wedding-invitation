@@ -1,0 +1,45 @@
+{
+  "source": "tavola-F-icone-programma.png",
+  "items": [
+    {
+      "file": "brindisi.webp",
+      "w": 420,
+      "h": 394
+    },
+    {
+      "file": "torta.webp",
+      "w": 420,
+      "h": 583
+    },
+    {
+      "file": "fedi.webp",
+      "w": 420,
+      "h": 301
+    },
+    {
+      "file": "tavola.webp",
+      "w": 420,
+      "h": 366
+    },
+    {
+      "file": "ballo.webp",
+      "w": 420,
+      "h": 555
+    },
+    {
+      "file": "chiesa.webp",
+      "w": 420,
+      "h": 452
+    },
+    {
+      "file": "auto.webp",
+      "w": 420,
+      "h": 198
+    },
+    {
+      "file": "fotocamera.webp",
+      "w": 420,
+      "h": 287
+    }
+  ]
+}

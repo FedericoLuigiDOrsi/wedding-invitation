@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="it" data-font="d" data-sigillo="a" data-mappe="b" data-luoghi="s1b" data-datahero="nessuna" data-intro="busta" data-menu="cerchio" data-chiusura="ulivo" data-modulo="card">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arturo e Kira · 22 maggio 2027</title>
+    <meta name="description" content="Arturo e Kira si sposano: sabato 22 maggio 2027. Tutti i dettagli della giornata e la conferma di presenza.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Arturo e Kira · Ci sposiamo!">
+    <meta property="og:description" content="Vi aspettiamo sabato 22 maggio 2027, alle 11:00, a Valleverde. Scoprite i dettagli e confermate la vostra presenza.">
+    <link rel="preload" as="image" href="/busta/chiusa.webp" type="image/webp">
+    <link rel="preload" as="image" href="/hero/peonia-alto.webp" type="image/webp">
+    <link rel="preload" as="image" href="/hero/sigillo-ak.webp" type="image/webp">
+    <link rel="preload" as="image" href="/library/web/fogliame-v2-foglie-larghe-02.webp" type="image/webp">
+    <link rel="preload" as="image" href="/hero/peonia-basso.webp" type="image/webp">
+    <script>
+      // F02: decide subito, prima del primo disegno, se mostrare l'intro con la busta (INV-INTRO-001..005). La prima volta che il dispositivo apre l'invito sì;
+      // dopo no; ?intro la forza, ?intro=0 la esclude; con riduci-movimento mai. Se src/intro.js non parte, il velo cade da solo entro 1,3 s e la home è libera.
+      (function () {
+        var d = document.documentElement, q = null, stored = null, seen = false;
+        try { q = new URLSearchParams(location.search); } catch (e) {}
+        try { stored = localStorage.getItem('invito-prova-intro'); seen = !!localStorage.getItem('invito-intro-visto'); } catch (e) {}
+        if (!seen) seen = /(?:^|; )invito-intro=1/.test(document.cookie);
+        var p = q ? q.get('intro') : null;
+        var off = p === '0' || p === 'nessuna' || (p === null && q && q.has('prova') && stored === 'nessuna');
+        var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (calm || off || (seen && p === null)) return;
+        d.setAttribute('data-intro-state', 'pending');
+        setTimeout(function () { if (d.getAttribute('data-intro-state') === 'pending') d.setAttribute('data-intro-state', 'off'); }, 1300);
+      })();
+    </script>
+    <script>
+      // F53: se la pagina si aprirà in inglese o spagnolo (scelta ricordata, ?lingua=, lingua del telefono: stesso ordine di src/copy.js) resta nascosta
+      // finché src/copy.js non ha messo i testi, così non lampeggia l'italiano. Se lo script non parte, la pagina torna visibile entro 1,3 s, in italiano.
+      (function () {
+        var d = document.documentElement, l = '', q = null;
+        try { l = localStorage.getItem('invito-lingua') || ''; } catch (e) {}
+        try { q = new URLSearchParams(location.search).get('lingua'); } catch (e) {}
+        var tags = [l, q].concat(navigator.languages || [navigator.language || '']);
+        for (var i = 0; i < tags.length; i++) { var c = String(tags[i] || '').slice(0, 2).toLowerCase(); if (c === 'it' || c === 'en' || c === 'es') { l = c; break; } }
+        if (l !== 'en' && l !== 'es') return;
+        d.setAttribute('data-lang-pending', '');
+        setTimeout(function () { d.removeAttribute('data-lang-pending'); }, 1300);
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/styles/main.css">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#dettagli" data-copy="skip">Vai ai dettagli</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Apri il menu" data-copy-aria-label="menu.open" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-sheet" data-surface="light" hidden>
+      <span class="menu-face menu-face-dark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-face menu-face-light" aria-hidden="true"><i></i><i></i><i></i></span>
+      <img class="menu-face-seal" src="/hero/sigillo-ak.webp" width="360" height="361" alt="" decoding="async">
+    </button>
+    <button class="float-cta" id="float-cta" type="button" hidden data-copy="menu.rsvp">Conferma presenza</button>
+    <header class="hero" aria-labelledby="nomi">
+      <div class="hero-decor" aria-hidden="true"></div>
+      <!-- OPEN: font originali, foto del sigillo e sorgenti delle peonie. Font OFL e immagini placeholder; nessuna intro in fase 2. -->
+      <img class="hero-seal" src="/hero/sigillo-ak.webp" width="360" height="361" alt="Sigillo A K" data-copy-alt="hero.seal">
+      <!-- F53: selettore della lingua in prima schermata (anche nel menu). Lo riempie src/lingua.js; senza JavaScript resta nascosto e la pagina è in italiano. -->
+      <div class="lang-switch" role="group" aria-label="Lingua" data-copy-aria-label="lang.label" hidden></div>
+      <svg class="hero-seal-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="47"/><circle class="ring-dot" cx="50" cy="3" r="2"/><circle class="ring-dot" cx="97" cy="50" r="2"/><circle class="ring-dot" cx="50" cy="97" r="2"/><circle class="ring-dot" cx="3" cy="50" r="2"/></svg>
+      <svg class="hero-date" viewBox="0 0 100 236" aria-hidden="true" focusable="false"><text x="92" y="70" text-anchor="end">22</text><text x="92" y="150" text-anchor="end">05</text><text x="92" y="230" text-anchor="end">27</text></svg>
+      <p class="hero-date-alt" aria-hidden="true">22 · 05 · 2027</p>
+      <p class="eyebrow" data-copy="hero.eyebrow">Ci sposiamo</p>
+      <h1 id="nomi"><span><span class="first-name">Arturo</span><small>Bellini</small></span><span class="ampersand">&amp;</span><span><span class="first-name">Kira</span><small>Moreau</small></span></h1>
+      <p class="hero-message" data-copy="hero.message">Sarà bello avervi con noi.</p>
+      <p class="hero-event-date" data-copy="hero.date">22 maggio 2027</p>
+      <p class="hero-scroll" aria-hidden="true" data-copy="hero.scroll">Scorri giù</p>
+    </header>
+    <main id="dettagli">
+      <section class="countdown-section" aria-labelledby="countdown-title">
+        <h2 id="countdown-title" data-copy="countdown.title">Il per sempre inizia tra…</h2>
+        <p id="countdown-fallback" data-copy="countdown.fallback">Ci vediamo il 22 maggio 2027 alle ore 11:00.</p>
+        <dl id="countdown" class="countdown" hidden aria-label="Tempo al matrimonio" data-copy-aria-label="countdown.label">
+          <div><dt data-copy="countdown.days">Giorni</dt><dd id="days">—</dd></div>
+          <div><dt data-copy="countdown.hours">Ore</dt><dd id="hours">—</dd></div>
+          <div><dt data-copy="countdown.minutes">Minuti</dt><dd id="minutes">—</dd></div>
+          <div><dt data-copy="countdown.seconds">Secondi</dt><dd id="seconds">—</dd></div>
+        </dl>
+        <p id="countdown-final" hidden data-copy="countdown.final">Il nostro per sempre è iniziato!</p>
+      </section>
+      <section class="date-section" aria-labelledby="date-title">
+        <!-- F23: il mese di maggio 2027 con il 22 cerchiato a mano (al posto di 22 · 05 · 27, scelta di Federico del 30/10) -->
+        <table class="date-calendar">
+          <caption data-copy="date.month">Maggio 2027</caption>
+          <thead><tr><th scope="col" abbr="lunedì" data-copy-abbr="date.mon.full" data-copy="date.mon">LUN</th><th scope="col" abbr="martedì" data-copy-abbr="date.tue.full" data-copy="date.tue">MAR</th><th scope="col" abbr="mercoledì" data-copy-abbr="date.wed.full" data-copy="date.wed">MER</th><th scope="col" abbr="giovedì" data-copy-abbr="date.thu.full" data-copy="date.thu">GIO</th><th scope="col" abbr="venerdì" data-copy-abbr="date.fri.full" data-copy="date.fri">VEN</th><th scope="col" abbr="sabato" data-copy-abbr="date.sat.full" data-copy="date.sat">SAB</th><th scope="col" abbr="domenica" data-copy-abbr="date.sun.full" data-copy="date.sun">DOM</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td></tr>
+            <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+            <tr><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+            <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td class="is-day"><span>22</span><svg class="date-ring" viewBox="0 0 64 44" aria-hidden="true" focusable="false"><path pathLength="1" d="M45 6C33 1 12 4 6 15c-6 11 4 23 21 25 17 2 33-5 34-16 1-9-8-16-21-17-6 0-11 1-15 3"/></svg></td><td>23</td></tr>
+            <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+            <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <svg class="date-heart" viewBox="0 0 200 80" aria-hidden="true" focusable="false"><path class="date-heart-arrow" pathLength="1" d="M18 46C62 42 122 36 176 30"/><path class="date-heart-head" pathLength="1" d="M164 22l14 8-12 10"/><path class="date-heart-tail" pathLength="1" d="M18 46l-10-8m10 8-8 9m20-10-9-8m9 8-8 9"/><path class="date-heart-line" pathLength="1" d="M100 70C84 56 72 44 72 31c0-10 7-17 15-17 6 0 10 4 13 9 3-5 7-9 13-9 8 0 15 7 15 17 0 13-12 25-28 39z"/></svg>
+        <h2 id="date-title"><span data-copy="date.weekday">Sabato</span> <time datetime="2027-05-22" data-copy="date.day">22 maggio 2027</time></h2>
+        <p data-copy="date.time">Alle ore 11:00</p>
+      </section>
+      <section class="luoghi-s1b" id="mappa" aria-labelledby="map-title">
+        <h2 id="map-title" class="sr-only" data-copy="places.map">Luoghi: dalla chiesa al ricevimento</h2>
+        <div class="luoghi-card">
+          <!-- F36: scena S1b (assets/ref/f36/S1b-scena-completa.png) in 8 pezzi da tools/map_layers.py s1b; i pezzi si sommano (plus-lighter) e ricompongono il disegno.
+               Sopra chiesa e villa un tasto con orario e nome: apre la finestra del luogo (le stesse schede stanno sotto, come elenco, finché JavaScript non le trasforma in finestre). -->
+          <div class="luoghi-art">
+            <div class="luoghi-pieces" aria-hidden="true">
+            <img class="map-layer map-piece luoghi-piece" data-piece="chiesa" data-from="7.619" data-to="23.429" data-src="/scene/percorso-s1b/chiesa.webp" style="--x:2.9;--y:2.476;--w:97.1;--ar:971/575" alt="" width="971" height="575" loading="lazy" decoding="async">
+            <img class="map-layer map-piece luoghi-piece" data-piece="pino-sx" data-from="17.857" data-to="41.19" data-src="/scene/percorso-s1b/pino-sx.webp" style="--x:0.0;--y:13.19;--w:100.0;--ar:1000/1051" alt="" width="1000" height="1051" loading="lazy" decoding="async">
+            <img class="map-layer map-piece luoghi-piece" data-piece="sentiero-1" data-from="25.81" data-to="39.905" data-src="/scene/percorso-s1b/sentiero-1.webp" style="--x:1.3;--y:18.762;--w:98.7;--ar:987/564" alt="" width="987" height="564" loading="lazy" decoding="async">
+            <img class="map-layer map-piece luoghi-piece" data-piece="sentiero-2" data-from="41.524" data-to="55.762" data-src="/scene/percorso-s1b/sentiero-2.webp" style="--x:22.6;--y:24.333;--w:77.4;--ar:774/808" alt="" width="774" height="808" loading="lazy" decoding="async">
+            <img class="map-layer map-piece luoghi-piece" data-piece="ulivi-sx" data-from="53.333" data-to="63.762" data-src="/scene/percorso-s1b/ulivi-sx.webp" style="--x:0.0;--y:46.857;--w:62.9;--ar:629/425" alt="" width="629" height="425" loading="lazy" decoding="async">
+            <img class="map-layer map-piece luoghi-piece" data-piece="sentiero-3" data-from="58.714" data-to="70.619" data-src="/scene/percorso-s1b/sentiero-3.webp" style="--x:43.3;--y:53.381;--w:56.7;--ar:567/497" alt="" width="567" height="497" loading="lazy" decoding="async">
+            <img class="map-layer map-piece luoghi-piece" data-piece="giardino-dx" data-from="75.238" data-to="92.762" data-src="/scene/percorso-s1b/giardino-dx.webp" style="--x:35.6;--y:68.714;--w:64.4;--ar:644/629" alt="" width="644" height="629" loading="lazy" decoding="async">
+            <img class="map-layer map-piece luoghi-piece" data-piece="villa" data-from="67.619" data-to="92.524" data-src="/scene/percorso-s1b/villa.webp" style="--x:0.0;--y:59.381;--w:70.9;--ar:709/825" alt="" width="709" height="825" loading="lazy" decoding="async">
+            <noscript>
+              <img class="map-layer map-piece luoghi-piece" data-piece="chiesa" data-from="7.619" data-to="23.429" src="/scene/percorso-s1b/chiesa.webp" style="--x:2.9;--y:2.476;--w:97.1;--ar:971/575" alt="" width="971" height="575" loading="lazy" decoding="async">
+              <img class="map-layer map-piece luoghi-piece" data-piece="pino-sx" data-from="17.857" data-to="41.19" src="/scene/percorso-s1b/pino-sx.webp" style="--x:0.0;--y:13.19;--w:100.0;--ar:1000/1051" alt="" width="1000" height="1051" loading="lazy" decoding="async">
+              <img class="map-layer map-piece luoghi-piece" data-piece="sentiero-1" data-from="25.81" data-to="39.905" src="/scene/percorso-s1b/sentiero-1.webp" style="--x:1.3;--y:18.762;--w:98.7;--ar:987/564" alt="" width="987" height="564" loading="lazy" decoding="async">
+              <img class="map-layer map-piece luoghi-piece" data-piece="sentiero-2" data-from="41.524" data-to="55.762" src="/scene/percorso-s1b/sentiero-2.webp" style="--x:22.6;--y:24.333;--w:77.4;--ar:774/808" alt="" width="774" height="808" loading="lazy" decoding="async">
+              <img class="map-layer map-piece luoghi-piece" data-piece="ulivi-sx" data-from="53.333" data-to="63.762" src="/scene/percorso-s1b/ulivi-sx.webp" style="--x:0.0;--y:46.857;--w:62.9;--ar:629/425" alt="" width="629" height="425" loading="lazy" decoding="async">
+              <img class="map-layer map-piece luoghi-piece" data-piece="sentiero-3" data-from="58.714" data-to="70.619" src="/scene/percorso-s1b/sentiero-3.webp" style="--x:43.3;--y:53.381;--w:56.7;--ar:567/497" alt="" width="567" height="497" loading="lazy" decoding="async">
+              <img class="map-layer map-piece luoghi-piece" data-piece="giardino-dx" data-from="75.238" data-to="92.762" src="/scene/percorso-s1b/giardino-dx.webp" style="--x:35.6;--y:68.714;--w:64.4;--ar:644/629" alt="" width="644" height="629" loading="lazy" decoding="async">
+              <img class="map-layer map-piece luoghi-piece" data-piece="villa" data-from="67.619" data-to="92.524" src="/scene/percorso-s1b/villa.webp" style="--x:0.0;--y:59.381;--w:70.9;--ar:709/825" alt="" width="709" height="825" loading="lazy" decoding="async">
+            </noscript>
+            </div>
+            <a class="luogo-pill" data-luogo="chiesa" href="#luogo-chiesa" aria-label="Santa Lucia al Colle. La cerimonia: indirizzo e mappe" data-copy-aria-label="places.pill.church"><span class="luogo-pin" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.2c0 0-6.6-5.5-6.6-11.1a6.6 6.6 0 0 1 13.2 0c0 5.6-6.6 11.1-6.6 11.1z"/><circle cx="12" cy="10.1" r="2.4"/></svg></span><span class="luogo-label">Santa Lucia al Colle</span></a>
+            <a class="luogo-pill" data-luogo="villa" href="#luogo-villa" aria-label="Le Ginestre. Il ricevimento: indirizzo e mappe" data-copy-aria-label="places.pill.villa"><span class="luogo-pin" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.2c0 0-6.6-5.5-6.6-11.1a6.6 6.6 0 0 1 13.2 0c0 5.6-6.6 11.1-6.6 11.1z"/><circle cx="12" cy="10.1" r="2.4"/></svg></span><span class="luogo-label">Le Ginestre</span></a>
+          </div>
+        </div>
+      </section>
+      <!-- F37: scena alternativa a 7 pezzi (F19/F33), con i pin di F36 aggiunti da src/luoghi-s1b.js (voce «F33 con pin»); i testi e i pulsanti a due colonne restano solo nella voce «F33 a due colonne». -->
+      <section class="map-scene" id="mappa-f33" aria-labelledby="map-title-f33">
+        <h2 id="map-title-f33" class="sr-only" data-copy="places.map">Luoghi: dalla chiesa al ricevimento</h2>
+        <div class="map-stage">
+          <div class="map-canvas">
+            <!-- F05/F19: un'unica illustrazione (assets/ref/giro-28-10/F05-percorso-completo.png) scomposta in 7 pezzi (chiesa, 5 isole di sentiero con il loro bosco, villa) da tools/map_layers.py; i pezzi si sommano (plus-lighter) e ricompongono il disegno. -->
+            <div class="map-art" aria-hidden="true">
+            <img class="map-layer map-piece map-church" data-piece="1" data-from="11.31" data-to="23.95" data-src="/scene/percorso/chiesa.webp" style="--x:24.792;--y:6.806;--w:75.208;--ar:634/400" alt="" width="634" height="400" loading="lazy" decoding="async">
+            <img class="map-layer map-piece map-island" data-piece="2" data-from="22.24" data-to="29.37" data-src="/scene/percorso/isola-1.webp" style="--x:23.250;--y:18.596;--w:38.197;--ar:322/267" alt="" width="322" height="267" loading="lazy" decoding="async">
+            <img class="map-layer map-piece map-island" data-piece="3" data-from="27.65" data-to="40.03" data-src="/scene/percorso/isola-2.webp" style="--x:0.830;--y:23.312;--w:99.170;--ar:836/411" alt="" width="836" height="411" loading="lazy" decoding="async">
+            <img class="map-layer map-piece map-island" data-piece="4" data-from="42.44" data-to="54.45" data-src="/scene/percorso/isola-3.webp" style="--x:5.219;--y:38.049;--w:94.187;--ar:794/402" alt="" width="794" height="402" loading="lazy" decoding="async">
+            <img class="map-layer map-piece map-island" data-piece="5" data-from="46.46" data-to="67.85" data-src="/scene/percorso/isola-4.webp" style="--x:0.356;--y:18.542;--w:97.983;--ar:826/1024" alt="" width="826" height="1024" loading="lazy" decoding="async">
+            <img class="map-layer map-piece map-island" data-piece="6" data-from="58.25" data-to="68.06" data-src="/scene/percorso/isola-5.webp" style="--x:0.119;--y:53.591;--w:81.139;--ar:684/390" alt="" width="684" height="390" loading="lazy" decoding="async">
+            <img class="map-layer map-piece map-villa" data-piece="7" data-from="72.62" data-to="90.46" data-src="/scene/percorso/villa.webp" style="--x:0.000;--y:64.202;--w:100.000;--ar:843/668" alt="" width="843" height="668" loading="lazy" decoding="async">
+            <noscript>
+              <img class="map-layer map-piece map-church" data-piece="1" data-from="11.31" data-to="23.95" src="/scene/percorso/chiesa.webp" style="--x:24.792;--y:6.806;--w:75.208;--ar:634/400" alt="" width="634" height="400" loading="lazy" decoding="async">
+              <img class="map-layer map-piece map-island" data-piece="2" data-from="22.24" data-to="29.37" src="/scene/percorso/isola-1.webp" style="--x:23.250;--y:18.596;--w:38.197;--ar:322/267" alt="" width="322" height="267" loading="lazy" decoding="async">
+              <img class="map-layer map-piece map-island" data-piece="3" data-from="27.65" data-to="40.03" src="/scene/percorso/isola-2.webp" style="--x:0.830;--y:23.312;--w:99.170;--ar:836/411" alt="" width="836" height="411" loading="lazy" decoding="async">
+              <img class="map-layer map-piece map-island" data-piece="4" data-from="42.44" data-to="54.45" src="/scene/percorso/isola-3.webp" style="--x:5.219;--y:38.049;--w:94.187;--ar:794/402" alt="" width="794" height="402" loading="lazy" decoding="async">
+              <img class="map-layer map-piece map-island" data-piece="5" data-from="46.46" data-to="67.85" src="/scene/percorso/isola-4.webp" style="--x:0.356;--y:18.542;--w:97.983;--ar:826/1024" alt="" width="826" height="1024" loading="lazy" decoding="async">
+              <img class="map-layer map-piece map-island" data-piece="6" data-from="58.25" data-to="68.06" src="/scene/percorso/isola-5.webp" style="--x:0.119;--y:53.591;--w:81.139;--ar:684/390" alt="" width="684" height="390" loading="lazy" decoding="async">
+              <img class="map-layer map-piece map-villa" data-piece="7" data-from="72.62" data-to="90.46" src="/scene/percorso/villa.webp" style="--x:0.000;--y:64.202;--w:100.000;--ar:843/668" alt="" width="843" height="668" loading="lazy" decoding="async">
+            </noscript>
+            </div>
+            <div class="map-label map-label-church">
+              <div class="map-label-text">
+              <p class="eyebrow" data-copy="places.ceremony">La cerimonia</p>
+              <p class="map-where">Chiesa di Santa Lucia al Colle</p>
+              <time datetime="2027-05-22T11:00:00+02:00">11:00</time>
+              <address>Santa Lucia al Colle, Valleverde</address>
+              </div>
+              <div class="map-links"><a class="button" data-map="google" href="https://www.google.com/maps/search/?api=1&amp;query=Chiesa+Santa+Lucia+al+Colle+Valleverde" target="_blank" rel="noopener noreferrer"><span class="map-open sr-only" data-copy="places.open">Apri in Mappe</span> <span class="link-detail">Google Maps</span></a><a class="button" data-map="apple" href="https://maps.apple.com/?q=Chiesa+Santa+Lucia+al+Colle+Valleverde" target="_blank" rel="noopener noreferrer"><span class="map-open sr-only" data-copy="places.open">Apri in Mappe</span> <span class="link-detail">Apple Maps</span></a></div>
+            </div>
+            <div class="map-label map-label-villa">
+              <div class="map-label-text">
+              <p class="eyebrow" data-copy="places.reception">Il ricevimento</p>
+              <p class="map-where">Villa Le Ginestre</p>
+              <time datetime="2027-05-22T13:30:00+02:00">13:30</time>
+              <address>Via dei Glicini 12, Valleverde</address>
+              </div>
+              <div class="map-links"><a class="button" data-map="google" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Le+Ginestre+Via+dei+Glicini+12+Valleverde" target="_blank" rel="noopener noreferrer"><span class="map-open sr-only" data-copy="places.open">Apri in Mappe</span> <span class="link-detail">Google Maps</span></a><a class="button" data-map="apple" href="https://maps.apple.com/?q=Villa+Le+Ginestre+Via+dei+Glicini+12+Valleverde" target="_blank" rel="noopener noreferrer"><span class="map-open sr-only" data-copy="places.open">Apri in Mappe</span> <span class="link-detail">Apple Maps</span></a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- F37: le schede dei luoghi servono sia alla scena S1b sia ai pin sulla scena a pezzi: stanno fuori da entrambe. Senza JavaScript sono un elenco con i link; con JavaScript diventano la finestra del luogo. Nascoste solo nella scena a due colonne (ha già i suoi pulsanti). -->
+      <div class="luoghi-schede">
+        <article class="luogo-info" id="luogo-chiesa" data-luogo="chiesa" aria-labelledby="luogo-chiesa-nome">
+          <p class="eyebrow" data-copy="places.ceremony">La cerimonia</p>
+          <time class="luogo-ora" datetime="2027-05-22T11:00:00+02:00">11:00</time>
+          <h3 id="luogo-chiesa-nome">Chiesa di Santa Lucia al Colle</h3>
+          <address>Santa Lucia al Colle, Valleverde</address>
+          <div class="map-links"><a class="button" data-map="google" href="https://www.google.com/maps/search/?api=1&amp;query=Chiesa+Santa+Lucia+al+Colle+Valleverde" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="button" data-map="apple" href="https://maps.apple.com/?q=Chiesa+Santa+Lucia+al+Colle+Valleverde" target="_blank" rel="noopener noreferrer">Apple Maps</a></div>
+          <button class="luogo-chiudi" type="button" hidden data-copy="close">Chiudi</button>
+        </article>
+        <article class="luogo-info" id="luogo-villa" data-luogo="villa" aria-labelledby="luogo-villa-nome">
+          <p class="eyebrow" data-copy="places.reception">Il ricevimento</p>
+          <time class="luogo-ora" datetime="2027-05-22T13:30:00+02:00">13:30</time>
+          <h3 id="luogo-villa-nome">Villa Le Ginestre</h3>
+          <address>Via dei Glicini 12, Valleverde</address>
+          <div class="map-links"><a class="button" data-map="google" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Le+Ginestre+Via+dei+Glicini+12+Valleverde" target="_blank" rel="noopener noreferrer">Google Maps</a><a class="button" data-map="apple" href="https://maps.apple.com/?q=Villa+Le+Ginestre+Via+dei+Glicini+12+Valleverde" target="_blank" rel="noopener noreferrer">Apple Maps</a></div>
+          <button class="luogo-chiudi" type="button" hidden data-copy="close">Chiudi</button>
+        </article>
+      </div>
+      <section class="places-section" aria-labelledby="places-title">
+        <svg class="botanical-divider" viewBox="0 0 160 60" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path data-draw d="M15 48 Q70 45 145 12"/>
+          <path data-draw d="M44 42 Q27 20 49 22 Q58 30 44 42"/>
+          <path data-draw d="M71 34 Q61 8 81 12 Q90 23 71 34"/>
+          <path data-draw d="M91 28 Q108 49 122 33 Q114 24 91 28"/>
+        </svg>
+        <h2 id="places-title" data-copy="places.title">Dove ci incontriamo</h2>
+        <div class="places">
+          <article aria-labelledby="ceremony-title">
+            <p class="eyebrow"><span data-copy="places.ceremony">La cerimonia</span> <time datetime="2027-05-22T11:00:00+02:00">11:00</time></p>
+            <h3 id="ceremony-title">Chiesa di Santa Lucia al Colle</h3>
+            <address>Santa Lucia al Colle<br>Valleverde</address>
+          </article>
+          <article aria-labelledby="reception-title">
+            <p class="eyebrow"><span data-copy="places.reception">Il ricevimento</span> <time datetime="2027-05-22T13:30:00+02:00">13:30</time></p>
+            <h3 id="reception-title">Villa Le Ginestre</h3>
+            <address>Via dei Glicini 12<br>Valleverde</address>
+          </article>
+        </div>
+        <!-- F06 variante a: un solo blocco con i pulsanti di entrambi i luoghi. -->
+        <div class="places-maps">
+          <p class="places-maps-title" data-copy="places.how">Come arrivare</p>
+          <div class="places-maps-row"><p class="places-maps-place" data-copy="places.row.church">Chiesa · 11:00</p><div class="map-links"><a class="button" data-map="google" href="https://www.google.com/maps/search/?api=1&amp;query=Chiesa+Santa+Lucia+al+Colle+Valleverde" target="_blank" rel="noopener noreferrer"><span class="map-open" data-copy="places.open">Apri in Mappe</span> <span class="link-detail">Google Maps</span></a><a class="button" data-map="apple" href="https://maps.apple.com/?q=Chiesa+Santa+Lucia+al+Colle+Valleverde" target="_blank" rel="noopener noreferrer"><span class="map-open" data-copy="places.open">Apri in Mappe</span> <span class="link-detail">Apple Maps</span></a></div></div>
+          <div class="places-maps-row"><p class="places-maps-place" data-copy="places.row.villa">Le Ginestre · 13:30</p><div class="map-links"><a class="button" data-map="google" href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Le+Ginestre+Via+dei+Glicini+12+Valleverde" target="_blank" rel="noopener noreferrer"><span class="map-open" data-copy="places.open">Apri in Mappe</span> <span class="link-detail">Google Maps</span></a><a class="button" data-map="apple" href="https://maps.apple.com/?q=Villa+Le+Ginestre+Via+dei+Glicini+12+Valleverde" target="_blank" rel="noopener noreferrer"><span class="map-open" data-copy="places.open">Apri in Mappe</span> <span class="link-detail">Apple Maps</span></a></div></div>
+        </div>
+      </section>
+      <section aria-labelledby="program-title">
+        <svg class="botanical-divider" viewBox="0 0 160 60" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path data-draw d="M15 48 Q70 45 145 12"/>
+          <path data-draw d="M44 42 Q27 20 49 22 Q58 30 44 42"/>
+          <path data-draw d="M71 34 Q61 8 81 12 Q90 23 71 34"/>
+          <path data-draw d="M91 28 Q108 49 122 33 Q114 24 91 28"/>
+        </svg>
+        <h2 class="title-script" id="program-title" data-copy="program.title">La nostra giornata</h2>
+        <!-- F07: icone a penna ridisegnate dalla composizione F04-programma; si disegnano quando la loro riga entra in vista. -->
+        <ol class="timeline">
+          <li><time datetime="2027-05-22T11:00:00+02:00">11:00</time><svg class="timeline-icon" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path data-draw d="M4 41H44"/><path data-draw d="M10 41V23L19 15L28 23V41"/><path data-draw d="M28 41V13H35V41"/><path data-draw d="M28 13L31.5 9L35 13"/><path data-draw d="M31.5 9V3.5M29.5 5.5H33.5"/><path data-draw d="M30.5 19V16.5Q31.5 15 32.5 16.5V19"/><circle data-draw cx="19" cy="25" r="2.5"/><path data-draw d="M16 41V34Q19 30 22 34V41"/><path data-draw d="M6.5 41Q3.5 33 6.5 25Q9.5 33 6.5 41Z"/><path data-draw d="M40.5 41Q37.5 32 40.5 23Q43.5 32 40.5 41Z"/></svg><span><span data-copy="places.ceremony">La cerimonia</span> <small>Chiesa di Santa Lucia al Colle</small></span></li>
+          <li><time datetime="2027-05-22T13:30:00+02:00">13:30</time><svg class="timeline-icon" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path data-draw d="M10 10.5L18.5 11.5L16 22Q13.5 25.5 11.5 22.5Z"/><path data-draw d="M13.8 24.4L13 37"/><path data-draw d="M9 37.5H17"/><path data-draw d="M29.5 11.5L38 10.5L36.5 22.5Q34.5 25.5 32 22Z"/><path data-draw d="M34.2 24.4L35 37"/><path data-draw d="M31 37.5H39"/><path data-draw d="M24 3.5V7.5M19.5 5.5L21.3 8.2M28.5 5.5L26.7 8.2"/></svg><span><span data-copy="places.reception">Il ricevimento</span> <small>Villa Le Ginestre</small></span></li>
+          <li><time datetime="2027-05-22T14:30:00+02:00">14:30</time><svg class="timeline-icon" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle data-draw cx="24" cy="25" r="11"/><circle data-draw cx="24" cy="25" r="7.5"/><path data-draw d="M20.5 28.5Q23 21.5 28 21.5Q26 28 20.5 28.5Z"/><path data-draw d="M7 9V18Q7 20.5 9.5 20.5Q12 20.5 12 18V9M9.5 9V40"/><path data-draw d="M39 40V9Q43 13 42.5 22H39"/></svg><span data-copy="program.lunch">Il pranzo</span></li>
+          <li><time datetime="2027-05-22T20:00:00+02:00">20:00</time><svg class="timeline-icon" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path data-draw d="M8 39H40"/><path data-draw d="M24 39V43.5M17.5 43.5H30.5"/><path data-draw d="M11 39V30H37V39"/><path data-draw d="M15 30V22H33V30"/><path data-draw d="M19 22V15.5H29V22"/><path data-draw d="M11 33.5Q14 35.5 17.5 33.5Q20.5 35.5 24 33.5Q27.5 35.5 30.5 33.5Q34 35.5 37 33.5"/><circle data-draw cx="24" cy="11.5" r="2.6"/><path data-draw d="M21.6 13.4Q19.5 14.5 18.5 13.5M26.4 13.4Q28.5 14.5 29.5 13.5"/></svg><span data-copy="program.cake">Il taglio della torta</span></li>
+        </ol>
+      </section>
+      <section aria-labelledby="rsvp-title">
+        <!-- F35: titolo, frase e scadenza in pagina; sotto, la card del modulo (#rsvp-stage). Con la variante «Finestra flottante» restano il titolo, la scadenza e il pulsante. I testi: src/copy.js. -->
+        <div class="rsvp-short">
+          <h2 class="title-script" id="rsvp-title" data-copy="page.title">Ci sarete?</h2>
+          <p class="rsvp-short-intro" data-copy="dialog.intro">Fateci sapere se ci sarete e in quanti, e segnalateci allergie o altre esigenze.</p>
+          <p id="rsvp-short-deadline"><abbr class="rsvp-mark" title="Répondez s’il vous plaît: vi chiediamo una risposta" data-copy-title="rsvp.abbr">RSVP</abbr> <span class="rsvp-date" data-copy="deadline">entro il 15 marzo 2027</span></p>
+          <button class="button button-primary" id="rsvp-open" type="button" aria-haspopup="dialog" aria-controls="rsvp-dialog" data-copy="page.open">Conferma presenza</button>
+          <noscript><p data-copy="rsvp.noscript">Per usare il modulo attivate JavaScript nel browser.</p></noscript>
+        </div>
+        <!-- F35: il modulo «Ci sarete?» è una card con bordo sotto il titolo; all'invio l'intera card si infila nella busta. Predefinito: «card in pagina».
+             Con la voce «Modulo» del pannello ?prova: «Finestra flottante» (src/rsvp-float.js sposta questo blocco in fondo al body, modale) o «Attuale» (il modulo lungo di prima).
+             Stessi campi, stessa logica e stesso payload di F17/F18. -->
+        <div class="rsvp-stage is-float is-card is-open" id="rsvp-stage" tabindex="-1">
+          <div class="rsvp-scrim" id="rsvp-scrim"></div>
+          <div class="rsvp-paper" id="rsvp-dialog" role="group" aria-labelledby="rsvp-title" tabindex="-1">
+            <div class="rsvp-bar">
+              <button class="rsvp-close" id="rsvp-close" type="button" data-copy="dialog.close">Chiudi</button>
+            </div>
+            <h2 class="title-script" id="rsvp-dialog-title" data-copy="dialog.title">Ci sarete?</h2>
+            <p class="rsvp-intro" data-copy="dialog.intro">Fateci sapere se ci sarete e in quanti, e segnalateci allergie o altre esigenze.</p>
+            <!-- OPEN: destinazione RSVP (VITE_RSVP_ENDPOINT). Il mock non conserva né trasmette dati. -->
+            <p id="rsvp-deadline"><abbr class="rsvp-mark" title="Répondez s’il vous plaît: vi chiediamo una risposta" data-copy-title="rsvp.abbr">RSVP</abbr> <span class="rsvp-date" data-copy="deadline">entro il 15 marzo 2027</span></p>
+            <p class="open-note" id="rsvp-mode" data-copy="rsvp.demo">Modulo dimostrativo: le risposte non vengono inviate agli sposi.</p>
+            <p id="rsvp-for" hidden></p>
+            <!-- F18: chi riapre il proprio link dopo aver risposto vede questa scheda al posto del modulo (testi e dati li riempie src/main.js). -->
+            <div class="rsvp-existing" id="rsvp-existing" hidden>
+              <h3 class="rsvp-existing-title" id="rsvp-existing-title" tabindex="-1" data-copy="existing.title">Avete già risposto</h3>
+              <div id="rsvp-summary" class="rsvp-summary"></div>
+              <p id="rsvp-existing-date" class="rsvp-existing-date"></p>
+              <div class="rsvp-existing-actions">
+                <p id="rsvp-existing-ask" data-copy="existing.ask">Volete cambiare qualcosa?</p>
+                <button class="button button-primary" id="rsvp-edit" type="button" data-copy="existing.edit">Modifica la risposta</button>
+                <button class="rsvp-quiet" id="rsvp-keep" type="button" data-copy="existing.keep">Va bene così</button>
+              </div>
+              <p id="rsvp-kept" class="rsvp-kept" role="status" aria-live="polite"></p>
+            </div>
+            <p id="rsvp-nocode" data-copy="nocode.text" hidden>Per rispondere usate il link che vi abbiamo mandato, oppure scriveteci.</p>
+            <div class="rsvp-slot">
+              <form id="rsvp-form" novalidate aria-describedby="rsvp-deadline rsvp-mode" data-state="initial">
+                <div class="field"><label for="name" data-copy="form.name">Nome e cognome</label><input id="name" name="name" autocomplete="name" enterkeyhint="done" required maxlength="120" aria-describedby="name-error"><p class="field-error" id="name-error" hidden></p></div>
+                <p id="rsvp-quick-hint" class="rsvp-quick-hint" hidden data-copy="quick.hint">Toccando la risposta la inviate subito. Per cambiare numero o aggiungere allergie, fatelo prima.</p>
+                <fieldset class="attendance" aria-describedby="attendance-error"><legend class="sr-only" data-copy="form.attend">Parteciperete?</legend><label class="choice"><input type="radio" name="attendance" value="yes" required><span data-copy="form.yes">Sì, ci saremo</span></label><label class="choice"><input type="radio" name="attendance" value="no"><span data-copy="form.no">Non potremo esserci</span></label><p class="field-error" id="attendance-error" hidden></p></fieldset>
+                <!-- Link aperto (/aperto): una riga per ogni partecipante; src/aperto.js lo compila e lo mostra solo con «Sì». Testi: src/copy.js (aperto.*). -->
+                <div class="aperto" id="rsvp-aperto" hidden>
+                  <div id="aperto-people"></div>
+                  <p class="field-error" id="aperto-people-error" hidden></p>
+                  <button class="rsvp-quiet" id="aperto-add" type="button" data-copy="aperto.add">Aggiungi persona</button>
+                  <div id="aperto-guests"></div>
+                  <div class="field"><label for="aperto-phone" data-copy="aperto.phone">Telefono</label><input id="aperto-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" maxlength="40" aria-describedby="aperto-phone-error"><p class="field-error" id="aperto-phone-error" hidden></p></div>
+                </div>
+                <div class="counters">
+                  <div class="field counter"><label for="people"><span class="sr-only" data-copy="form.people.pre">Numero totale di</span><span class="sr-only"> </span><span data-copy="form.people">Persone</span><span class="sr-only"> </span><span class="sr-only" data-copy="form.people.post">(inclusi i bambini)</span></label><div class="stepper"><button class="step" type="button" data-for="people" data-step="-1" aria-label="Una persona in meno" data-copy-aria-label="form.people.less">−</button><input id="people" name="people" type="number" inputmode="numeric" min="1" max="120" step="1" value="1" required aria-describedby="people-error"><button class="step" type="button" data-for="people" data-step="1" aria-label="Una persona in più" data-copy-aria-label="form.people.more">+</button></div></div>
+                  <div class="field counter"><label for="children" data-copy="form.children">Di cui bambini</label><div class="stepper"><button class="step" type="button" data-for="children" data-step="-1" aria-label="Un bambino in meno" data-copy-aria-label="form.children.less">−</button><input id="children" name="children" type="number" inputmode="numeric" min="0" max="120" step="1" value="0" required aria-describedby="children-error"><button class="step" type="button" data-for="children" data-step="1" aria-label="Un bambino in più" data-copy-aria-label="form.children.more">+</button></div></div>
+                  <p class="field-error" id="people-error" hidden></p>
+                  <p class="field-error" id="children-error" hidden></p>
+                </div>
+                <button class="rsvp-extras-toggle" id="rsvp-extras-toggle" type="button" aria-expanded="false" aria-controls="rsvp-extras" data-copy="form.extras">Aggiungi allergie o un messaggio</button>
+                <div class="rsvp-extras" id="rsvp-extras" hidden>
+                  <div class="field"><label for="allergies"><span data-copy="form.allergies">Allergie o intolleranze</span> <span data-copy="form.optional">(facoltativo)</span></label><textarea id="allergies" name="allergies" rows="1" maxlength="1000"></textarea></div>
+                  <div class="field"><label for="notes"><span data-copy="form.notes">Un messaggio per gli sposi</span> <span data-copy="form.optional">(facoltativo)</span></label><textarea id="notes" name="notes" rows="2" maxlength="2000"></textarea></div>
+                </div>
+                <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px"><label>Sito web <input name="website" tabindex="-1" autocomplete="off"></label></div>
+                <button id="rsvp-submit" class="button button-primary" tabindex="0" type="submit" form="rsvp-form" disabled data-copy="form.submit">Invia</button>
+                <p id="rsvp-status" role="status" aria-live="polite" aria-atomic="true"></p>
+                <button class="rsvp-quiet rsvp-quick-edit" id="rsvp-quick-edit" type="button" hidden data-copy="quick.edit">Modifica</button>
+              </form>
+            </div>
+          </div>
+          <div class="rsvp-scene">
+            <div class="rsvp-envelope" aria-hidden="true">
+              <img class="env-back" data-src="/busta/dorso.webp" width="560" height="320" alt="" decoding="async">
+              <img class="env-flap-open" data-src="/busta/patta-aperta.webp" width="560" height="233" alt="" decoding="async">
+              <img class="env-letter" data-src="/busta/biglietto.webp" width="527" height="280" alt="" decoding="async">
+              <img class="env-front" data-src="/busta/tasca.webp" width="560" height="320" alt="" decoding="async">
+              <img class="env-flap" data-src="/busta/patta.webp" width="560" height="235" alt="" decoding="async">
+              <img class="env-closed" data-src="/busta/chiusa.webp" width="560" height="320" alt="" decoding="async">
+              <img class="env-seal" src="/hero/sigillo-ak.webp" width="360" height="361" alt="" loading="lazy" decoding="async">
+              <p class="env-thanks"><span data-copy="done.thanks">Grazie,</span> <span class="env-thanks-text" data-copy="done.arrived">la vostra risposta è arrivata</span></p>
+            </div>
+            <div class="rsvp-after">
+              <button class="rsvp-quiet rsvp-reopen" id="rsvp-reopen" type="button" hidden data-copy="done.edit">Modificare ancora la risposta</button>
+              <button class="rsvp-quiet" id="rsvp-done-close" type="button" data-copy="done.close">Chiudi</button>
+            </div>
+          </div>
+          <div class="rsvp-discard" id="rsvp-discard" role="alertdialog" aria-modal="true" aria-labelledby="rsvp-discard-title" aria-describedby="rsvp-discard-text" hidden>
+            <p class="rsvp-discard-title" id="rsvp-discard-title" data-copy="discard.title">Chiudere senza inviare?</p>
+            <p id="rsvp-discard-text" data-copy="discard.text">Quello che avete scritto andrà perso.</p>
+            <button class="button button-primary" id="rsvp-discard-keep" type="button" data-copy="discard.keep">Continua a compilare</button>
+            <button class="rsvp-quiet" id="rsvp-discard-leave" type="button" data-copy="discard.leave">Chiudi senza inviare</button>
+          </div>
+        </div>
+      </section>
+      <section class="calendar-section" aria-labelledby="calendar-title">
+        <h2 class="title-script" id="calendar-title" data-copy="calendar.title">Save the Date!</h2>
+        <p data-copy="calendar.when">Sabato 22 maggio 2027 · alle ore 11:00</p>
+        <div class="calendar-links"><button class="button button-primary" id="calendar-download" type="button" disabled><span data-copy="calendar.add">Aggiungi al calendario</span> <span class="link-detail" data-copy="calendar.add.detail">Per il calendario del telefono</span></button><a class="button" id="google-calendar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Matrimonio+Arturo+e+Kira&amp;dates=20270522T090000Z%2F20270522T100000Z&amp;ctz=Europe%2FRome&amp;location=Chiesa+Santa+Lucia+al+Colle%2C+Valleverde" target="_blank" rel="noopener noreferrer">Google Calendar <span class="link-detail" data-copy="calendar.newtab">Si apre in una nuova scheda</span></a></div>
+        <p id="album" hidden><a class="button" id="album-link" href="#" target="_blank" rel="noopener noreferrer"><span data-copy="calendar.album">Le foto della giornata</span> <span class="link-detail" data-copy="calendar.newtab">Si apre in una nuova scheda</span></a></p>
+      </section>
+    </main>
+    <footer class="closing">
+      <!-- F31: chiusura con due rami d'ulivo e tre petali che partono dal sigillo (voce «Chiusura» del pannello ?prova; «attuale» = i due alberelli di prima). I file arrivano solo quando il footer è vicino (src/closing.js). -->
+      <div class="closing-petals" aria-hidden="true"></div>
+      <div class="closing-ground" aria-hidden="true"><img class="closing-branch closing-branch-left" data-src="/cornice/ramo-ulivo-1.webp" width="300" height="538" alt="" decoding="async"><img class="closing-branch closing-branch-right" data-src="/cornice/ramo-ulivo-2.webp" width="300" height="581" alt="" decoding="async"></div>
+      <img class="closing-seal" src="/hero/sigillo-ak.webp" width="360" height="361" alt="" loading="lazy" decoding="async">
+      <p class="signature"><span data-copy="closing.wait">Vi aspettiamo,</span><br><span class="signature-names">Arturo e Kira</span></p>
+      <p class="closing-date" aria-hidden="true">22 · 05 · 2027</p><!-- OPEN: album condiviso previsto in v2; indirizzo pubblico e anteprima WhatsApp da configurare (STATO-PROGETTO §9). --></footer>
+  </body>
+</html>

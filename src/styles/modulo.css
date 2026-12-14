@@ -1,0 +1,120 @@
+/* F17: il modulo «Ci sarete?» editoriale (RSVP-5, scelto da Federico il 29/10). Valori solo da tokens.css.
+   Etichette in corsivo piccolo, linee sottilissime, scelta con cerchio e spunta, contatori tondi, timbro «Invia».
+   All'invio riuscito il modulo scende in una busta che si chiude con il sigillo A K. */
+
+/* F48: niente rami sopra «Ci sarete?», e l'ornamento del capitolo resta nascosto. */
+:root section[aria-labelledby='rsvp-title'] > .journey-decor { display: none; }
+#rsvp-deadline abbr, #rsvp-short-deadline abbr { text-decoration: none; }
+/* F35: blocco breve in pagina (titolo, scadenza, pulsante); il modulo sta nella finestra flottante (modulo-float.css). */
+.rsvp-short { display: grid; justify-items: center; gap: var(--space-4); text-align: center; }
+.rsvp-short > * { margin: var(--size-zero); }
+:root #rsvp-short-deadline { color: var(--color-terracotta-small-text); font-family: var(--font-display); font-size: var(--font-medium); font-weight: var(--weight-normal); }
+:root #rsvp-short-deadline::before { content: ''; display: block; width: var(--modulo-divider-width); margin: var(--size-zero) auto var(--space-4); border-top: var(--hairline) solid var(--color-sage-text); }
+
+/* Contatori sopra i campi numerici veri, scelta sì/no con cerchio. */
+#rsvp-form .stepper { display: flex; align-items: center; justify-content: center; gap: var(--space-1); }
+#rsvp-form .step { display: grid; place-items: center; flex: none; width: var(--touch-target); height: var(--touch-target); padding: var(--size-zero); border: var(--border-width) solid var(--color-ink-warm); border-radius: var(--radius-pill); background: var(--color-clear); color: var(--color-ink-warm); font-family: var(--font-display); font-size: var(--font-medium); line-height: var(--line-tight); cursor: pointer; }
+/* Segni − e + disegnati come due tratti uguali: il «−» del carattere era più sottile del «+». Il nome per i lettori di schermo è in aria-label. */
+#rsvp-form .step { position: relative; font-size: var(--size-zero); }
+#rsvp-form .step::before, #rsvp-form .step[data-step='1']::after { content: ''; position: absolute; top: 50%; left: 50%; width: var(--modulo-step-bar); height: var(--modulo-step-weight); background: var(--color-ink-warm); transform: translate(-50%, -50%); }
+#rsvp-form .step[data-step='1']::after { transform: translate(-50%, -50%) rotate(90deg); }
+#rsvp-form .step:disabled { opacity: var(--opacity-muted); cursor: default; }
+#rsvp-form .stepper input { width: var(--modulo-number-width); min-height: var(--touch-target); padding: var(--size-zero); border: none; background: var(--color-clear); color: var(--color-ink-warm); font-family: var(--font-display); font-size: var(--modulo-number-size); line-height: var(--line-tight); text-align: center; appearance: textfield; -moz-appearance: textfield; }
+#rsvp-form .stepper input::-webkit-inner-spin-button, #rsvp-form .stepper input::-webkit-outer-spin-button { margin: var(--size-zero); -webkit-appearance: none; }
+#rsvp-form .stepper input[aria-invalid='true'] { border-bottom: var(--border-width) dashed var(--color-terracotta-small-text); }
+#rsvp-form .counters .field-error { grid-column: 1 / -1; }
+:root #rsvp-form .attendance { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3) var(--space-4); }
+:root #rsvp-form .choice { flex: var(--size-zero) 1 auto; justify-content: flex-start; gap: var(--space-3); min-height: var(--touch-target); padding: var(--size-zero); border: none; border-radius: var(--size-zero); background: var(--color-clear); color: var(--color-ink-warm); font-family: var(--font-display); font-size: var(--modulo-field-size); letter-spacing: normal; text-transform: none; text-align: start; }
+:root #rsvp-form .choice input { flex: none; width: var(--modulo-choice-mark); height: var(--modulo-choice-mark); border: var(--border-width) solid var(--color-ink-warm); border-radius: var(--radius-pill); background: var(--color-clear); appearance: none; -webkit-appearance: none; cursor: pointer; }
+:root #rsvp-form .choice input[aria-invalid='true'] { border-style: dashed; border-color: var(--color-terracotta-small-text); }
+:root #rsvp-form label span { color: var(--color-ink-warm); font-family: var(--font-body); font-size: var(--font-small); }
+
+:root:root main > section[aria-labelledby='rsvp-title'] { padding-top: var(--modulo-top-lane); }
+.rsvp-paper > p { text-align: center; }
+:root #rsvp-deadline { color: var(--color-terracotta-small-text); font-family: var(--font-display); font-size: var(--font-medium); font-weight: var(--weight-normal); }
+:root #rsvp-deadline::before { content: ''; display: block; width: var(--modulo-divider-width); margin: var(--size-zero) auto var(--space-4); border-top: var(--hairline) solid var(--color-sage-text); }
+:root #rsvp-form { max-width: var(--modulo-width); gap: var(--modulo-gap); }
+:root #rsvp-form label { color: var(--color-sage-text); font-family: var(--font-script); font-size: var(--modulo-label-size); line-height: var(--line-heading); letter-spacing: normal; text-transform: none; }
+:root #rsvp-form input:not([type='radio']), :root #rsvp-form textarea { border-bottom-width: var(--hairline); border-bottom-color: var(--color-ink-warm); color: var(--color-ink-warm); font-family: var(--font-display); font-size: var(--modulo-field-size); }
+:root #rsvp-form textarea { resize: none; }
+:root #rsvp-form .stepper input { border-bottom: none; font-size: var(--modulo-number-size); }
+:root #rsvp-form .choice { color: var(--color-ink-warm); }
+:root #rsvp-form .choice input:checked { border-color: var(--color-terracotta-small-text); background: var(--color-terracotta-small-text) var(--modulo-check) center / 62% no-repeat; }
+:root #rsvp-form .counters { display: grid; grid-template-columns: repeat(2, minmax(var(--size-zero), 1fr)); gap: var(--space-3) var(--size-zero); }
+:root #rsvp-form .counter { justify-items: center; text-align: center; }
+:root #rsvp-form .counter + .counter { border-left: var(--hairline) solid var(--color-sage-text); }
+:root #rsvp-submit { width: var(--modulo-stamp-size); max-width: none; height: var(--modulo-stamp-size); margin-top: var(--space-3); padding: var(--space-3); border: none; border-radius: var(--radius-pill); background: var(--color-clear) var(--modulo-stamp) center / var(--size-full) no-repeat; color: var(--color-paper); font-family: var(--font-display); font-size: var(--font-medium); line-height: var(--line-heading); letter-spacing: normal; text-transform: none; }
+:root #rsvp-submit:disabled { opacity: var(--opacity-muted); }
+:root form[data-state='submitting'] #rsvp-submit, :root form[data-state='retry'] #rsvp-submit, :root form[data-state='error'] #rsvp-submit { font-size: var(--font-small); }
+
+/* Busta: decorativa e sopra il modulo, ferma e invisibile finché l'invio non è riuscito. Solo transform e opacity. */
+.rsvp-slot { position: relative; }
+.rsvp-envelope { position: absolute; top: 50%; left: 50%; width: var(--env-width); transform: translate(-50%, -50%); opacity: var(--opacity-hidden); pointer-events: none; text-align: center; }
+.rsvp-envelope::before { content: ''; display: block; aspect-ratio: var(--env-ratio); }
+:where(.rsvp-envelope) img { position: absolute; left: var(--size-zero); width: var(--size-full); height: auto; }
+.env-back, .env-front, .env-closed { top: var(--size-zero); }
+.env-flap, .env-flap-open { top: var(--size-zero); transform-origin: 50% 0; }
+.env-flap { aspect-ratio: var(--env-flap-ratio); transform: perspective(var(--env-perspective)) rotateX(var(--env-edge)); }
+.env-flap-open { aspect-ratio: var(--env-flap-open-ratio); transform: perspective(var(--env-perspective)) rotateX(var(--env-open)); }
+.env-letter { top: var(--env-letter-top); left: var(--env-letter-left); width: var(--env-letter-width); opacity: var(--opacity-hidden); transform: translateY(var(--env-letter-from)); }
+.env-closed { opacity: var(--opacity-hidden); }
+.env-seal { top: var(--env-seal-top); left: 50%; width: var(--env-seal-width); transform: translate(-50%, -50%) scale(var(--env-seal-from)); opacity: var(--opacity-hidden); }
+.env-thanks { position: absolute; top: 100%; left: var(--size-zero); right: var(--size-zero); margin-top: var(--space-4); color: var(--color-ink-warm); font-family: var(--font-display); font-size: var(--font-medium); line-height: var(--line-heading); opacity: var(--opacity-hidden); transform: translateY(var(--env-thanks-rise)); }
+.env-thanks span { display: block; color: var(--color-terracotta-text); font-family: var(--font-script); font-size: var(--env-thanks-script); line-height: var(--line-script); }
+.env-back { z-index: 1; } .env-flap-open { z-index: 2; } .env-letter { z-index: 3; } .env-front { z-index: 4; } .env-flap { z-index: 5; } .env-closed { z-index: 6; } .env-seal { z-index: 7; }
+
+#rsvp-form { transform-origin: 50% 50%; transition: transform var(--env-fold-duration) var(--curve-reveal), opacity var(--env-fold-duration) var(--curve-reveal); }
+/* Dopo l'invio la sezione si stringe sulla busta: il modulo esce dal flusso e parte dalla sua posizione di prima (--fold-from, misurata in main.js). */
+.rsvp-slot.is-sealed { padding: var(--env-flap-room) var(--size-zero) var(--env-thanks-room); }
+.rsvp-slot.is-sealed #rsvp-form { position: absolute; top: var(--size-zero); left: var(--size-zero); right: var(--size-zero); transform-origin: 50% 0; transform: translateY(var(--fold-from)); }
+.rsvp-slot.is-sealed #rsvp-form:not([data-state='success']) { transition: none; }
+.rsvp-slot.is-sealed .rsvp-envelope { position: relative; top: auto; left: auto; margin-inline: auto; transform: none; }
+#rsvp-form[data-state='success'] { opacity: var(--opacity-hidden); transform: translateY(var(--size-zero)) scale(var(--env-fold-scale)); pointer-events: none; }
+.rsvp-envelope[data-sealed] { opacity: var(--opacity-shown); transition: opacity var(--env-in-duration) var(--curve-reveal) var(--env-in-delay); }
+.rsvp-envelope[data-sealed] .env-letter { opacity: var(--opacity-shown); transform: translateY(var(--size-zero)); transition: transform var(--env-letter-duration) var(--curve-envelope) var(--env-letter-delay), opacity var(--env-letter-fade) var(--curve-reveal) var(--env-letter-delay); }
+.rsvp-envelope[data-sealed] .env-flap-open { transform: perspective(var(--env-perspective)) rotateX(var(--env-edge)); transition: transform var(--env-flap-duration) var(--curve-flap-in) var(--env-flap-delay); }
+.rsvp-envelope[data-sealed] .env-flap { transform: perspective(var(--env-perspective)) rotateX(var(--env-shut)); transition: transform var(--env-flap-duration) var(--curve-flap-out) var(--env-flap-shut-delay); }
+.rsvp-envelope[data-sealed] .env-closed { opacity: var(--opacity-shown); transition: opacity var(--env-swap-duration) var(--curve-reveal) var(--env-swap-delay); }
+.rsvp-envelope[data-sealed] .env-seal { opacity: var(--opacity-shown); transform: translate(-50%, -50%) scale(1); transition: transform var(--env-seal-duration) var(--curve-reveal) var(--env-seal-delay), opacity var(--env-seal-duration) var(--curve-reveal) var(--env-seal-delay); }
+.rsvp-envelope[data-sealed] .env-thanks { opacity: var(--opacity-shown); transform: none; transition: transform var(--env-thanks-duration) var(--curve-reveal) var(--env-thanks-delay), opacity var(--env-thanks-duration) var(--curve-reveal) var(--env-thanks-delay); }
+/* F18: scheda «Avete già risposto» al posto del modulo, e azione discreta per tornare a modificare. */
+.rsvp-existing { display: grid; justify-items: center; gap: var(--space-4); max-width: var(--modulo-width); margin: var(--space-5) auto var(--size-zero); text-align: center; }
+.rsvp-existing-title { margin: var(--size-zero); color: var(--color-terracotta-text); font-family: var(--font-script); font-size: var(--font-script-note); font-weight: var(--weight-normal); line-height: var(--line-script); }
+.rsvp-summary { display: grid; gap: var(--space-2); padding-block: var(--space-4); border-block: var(--hairline) solid var(--color-sage-text); color: var(--color-ink-warm); font-family: var(--font-display); font-size: var(--modulo-field-size); line-height: var(--line-body); }
+.rsvp-summary p, .rsvp-existing p { margin: var(--size-zero); overflow-wrap: anywhere; }
+.rsvp-existing-date { color: var(--color-sage-text); font-family: var(--font-script); font-size: var(--modulo-label-size); }
+.rsvp-existing-actions { display: grid; justify-items: center; gap: var(--space-3); }
+.rsvp-existing-actions p { color: var(--color-ink-warm); font-family: var(--font-display); }
+.rsvp-kept { color: var(--color-sage-text); font-family: var(--font-script); font-size: var(--modulo-label-size); }
+.rsvp-quiet { min-width: var(--touch-target); min-height: var(--touch-target); padding: var(--space-2) var(--space-4); border: none; background: var(--color-clear); color: var(--color-sage-text); font-family: var(--font-display); font-size: var(--font-base); text-decoration: underline; text-underline-offset: var(--space-1); cursor: pointer; }
+.rsvp-reopen { display: block; margin: var(--space-4) auto var(--size-zero); }
+.rsvp-reopen[hidden], .rsvp-existing[hidden] { display: none; }
+
+/* Riduci movimento: la busta compare già chiusa, con sigillo e grazie. */
+@media (prefers-reduced-motion: reduce) {
+  #rsvp-form, .rsvp-envelope, .rsvp-envelope *, .rsvp-stage *, .rsvp-stage { transition: none !important; }
+}
+
+/* F24: il menu a cerchio si ritira finché i campi del modulo passano nella sua fascia (stesso gesto di INV-NAV-002), poi torna. Dichiarato qui per non toccare map-scene.css. */
+.menu-toggle[data-avoid='true']:not(:focus-visible) { opacity: var(--opacity-hidden); transform: translateY(var(--menu-retreat)); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .menu-toggle[data-avoid='true'] { transform: none; } }
+
+/* F33: col sigillo fermo in alto a destra (e sempre toccabile) il modulo lascia libera la sua fascia: nessun campo gli finisce sotto in nessun punto dello scorrimento. */
+:root[data-menu='sigillo'] :is(#rsvp-form, .rsvp-existing) { --menu-lane: max(var(--length-zero), calc(var(--menu-clearance) - (var(--size-viewport) - var(--size-full)) / 2)); max-width: min(var(--modulo-width), calc(var(--size-full) - var(--menu-lane))); margin-left: auto; margin-right: var(--menu-lane); }
+:root[data-menu='sigillo'] #rsvp-form .counters { grid-template-columns: repeat(auto-fit, minmax(var(--modulo-counter-min), 1fr)); }
+
+/* F37: invio a un tocco. Finché la risposta può partire da sola (data-quick on/busy) «Invia» non serve e non c'è; «Modifica» compare con la conferma. */
+.rsvp-stage:is([data-quick='on'], [data-quick='busy']) #rsvp-submit { display: none; }
+.rsvp-quick-edit { display: block; margin-inline: auto; }
+.rsvp-quick-edit[hidden] { display: none; }
+
+/* Link aperto (/aperto): una riga per ogni partecipante. Campi, scelte e pulsanti sono quelli del modulo; qui solo la distanza e la riga sottile tra una persona e l'altra. */
+#rsvp-aperto { display: grid; gap: var(--modulo-gap); }
+#rsvp-aperto .aperto-person { display: grid; grid-template-columns: minmax(var(--size-zero), 1fr); justify-content: stretch; gap: var(--form-compact-gap); min-width: var(--size-zero); padding: var(--space-4) var(--size-zero) var(--size-zero); border: none; border-top: var(--hairline) solid var(--color-sage-text); }
+#rsvp-aperto .aperto-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+#rsvp-aperto .aperto-title { margin: var(--size-zero); color: var(--color-sage-text); font-family: var(--font-script); font-size: var(--modulo-label-size); line-height: var(--line-heading); }
+#rsvp-aperto .aperto-remove:disabled { opacity: var(--opacity-muted); cursor: default; }
+#rsvp-aperto .aperto-guests legend { margin-bottom: var(--space-2); color: var(--color-sage-text); font-family: var(--font-body); font-size: var(--font-small); line-height: var(--line-heading); text-align: center; }
+#rsvp-aperto .field-error { margin: var(--size-zero); }
+#rsvp-aperto #aperto-add { justify-self: center; min-height: var(--touch-target); border: var(--border-width) solid var(--color-sage-text); border-radius: var(--radius-pill); color: var(--color-ink-warm); }
+#rsvp-aperto #aperto-add:disabled { opacity: var(--opacity-muted); cursor: default; }

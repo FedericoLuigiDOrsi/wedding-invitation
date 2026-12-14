@@ -1,0 +1,132 @@
+/* Scena mappa a scorrimento, menu a cerchio, pulsante flottante e fogli. Solo token da tokens.css. */
+
+.sr-only { position: absolute; width: var(--sr-size); height: var(--sr-size); margin: calc(var(--sr-size) * -1); padding: var(--size-zero); overflow: hidden; border: none; clip-path: inset(var(--size-full)); }
+
+/* Pagina: spazio in fondo perché il pulsante flottante non copra mai il contenuto. */
+body { padding-bottom: var(--float-clearance); }
+
+/* Scena: senza JavaScript (o con movimento ridotto) è un quadro statico già completo, nel flusso della pagina. */
+.map-scene { position: relative; margin-inline: calc(var(--page-gutter) * -1); padding-block: var(--size-zero); border-top: none; }
+.map-stage { position: relative; overflow: clip; }
+.map-canvas { position: relative; max-width: var(--decor-max-width); margin-inline: auto; padding: var(--map-pad-top) var(--size-zero) var(--map-pad-bottom); }
+.map-scene.is-armed { height: var(--map-scene-length); }
+.map-scene.is-armed .map-stage { position: sticky; top: var(--size-zero); height: var(--map-stage-height); }
+.map-scene.is-armed .map-canvas { will-change: transform; }
+@supports not (height: 100svh) {
+  .map-scene.is-armed .map-stage { height: var(--map-stage-height-fallback); }
+  .map-scene.is-armed { height: var(--map-scene-length-fallback); }
+}
+
+/* F05/F19: i 7 pezzi ricavati dall'illustrazione unica, ognuno al suo posto (x, y, w in % della tela). Ogni pezzo ha opacità α·peso e i pesi sommano a 1:
+   sommati (plus-lighter nel gruppo isolato) ridanno il disegno originale, senza veli di avorio sulle cuciture; da solo, ogni pezzo sfuma nell'avorio. */
+.map-art { position: relative; isolation: isolate; aspect-ratio: var(--map-art-ratio); width: calc(var(--size-full) * (1 + var(--map-art-bleed) * 2)); margin-inline: calc(var(--size-full) * var(--map-art-bleed) * -1); }
+/* F37: alone caldo dietro chiesa e villa (sotto il gruppo dei pezzi, che resta isolato: la somma plus-lighter non cambia). Posizioni in % dell'altezza della scena; fuori dal flusso, non intercetta i tocchi. */
+.map-canvas::before, .map-canvas::after { content: ''; position: absolute; z-index: var(--size-zero); left: calc(var(--size-full) / 2); width: var(--map-halo-width); transform: translate(calc(var(--size-full) / -2), calc(var(--size-full) / -2)); background: var(--map-halo-bg); pointer-events: none; }
+.map-canvas::before { opacity: var(--reveal-chiesa, var(--opacity-shown)); top: calc(var(--map-pad-top) + var(--map-halo-church-y) * var(--map-art-h)); height: calc(var(--map-halo-church-height) * var(--map-art-h)); }
+.map-canvas::after { opacity: var(--reveal-villa, var(--opacity-shown)); top: calc(var(--map-pad-top) + var(--map-halo-villa-y) * var(--map-art-h)); height: calc(var(--map-halo-villa-height) * var(--map-art-h)); }
+.map-layer { position: absolute; display: block; left: calc(var(--x) * var(--unit-pct)); top: calc(var(--y) * var(--unit-pct)); width: calc(var(--w) * var(--unit-pct)); height: auto; aspect-ratio: var(--ar); }
+.map-layer[data-src] { visibility: hidden; }
+.map-piece { mix-blend-mode: plus-lighter; }
+
+/* Blocchi dei luoghi (F33): testo vero in due colonne accanto a chiesa e villa. Testo compatto a sinistra, i due pulsanti impilati e di uguale larghezza a destra;
+   se la scena è stretta (container query in tokens.css) una colonna sola con i pulsanti affiancati sotto. Il nome non si spezza mai a metà parola. */
+.map-canvas { container: map-scene / inline-size; }
+.map-label { position: absolute; z-index: 3; left: var(--page-gutter); right: var(--page-gutter); display: grid; grid-template-columns: var(--map-label-columns); align-items: start; gap: var(--map-label-gap); margin: var(--size-zero); text-align: left; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.map-label-church { top: var(--map-label-church-top); }
+.map-label-villa { bottom: var(--map-label-villa-bottom); }
+.map-label-text { min-width: var(--size-zero); }
+.map-label .eyebrow { margin: var(--size-zero) var(--size-zero) var(--map-label-text-gap); font-size: var(--map-label-eyebrow-size); letter-spacing: var(--tracking-details); line-height: var(--map-label-line); }
+.map-where { display: block; margin: var(--size-zero); text-transform: uppercase; letter-spacing: var(--map-label-tracking); font-size: var(--map-label-where-size); line-height: var(--map-label-line); }
+.map-label time { display: block; margin-top: var(--map-label-text-gap); color: var(--color-terracotta-text); font-family: var(--font-display); font-size: var(--map-label-time-size); line-height: var(--line-tight); }
+.map-label address { margin-top: var(--map-label-text-gap); font-size: var(--map-label-address-size); letter-spacing: var(--map-label-tracking); line-height: var(--map-label-line); }
+.map-label .map-links { display: grid; grid-template-columns: var(--map-links-columns); gap: var(--space-2); margin-top: var(--size-zero); }
+.map-label .map-links .button { width: var(--size-full); padding-inline: var(--map-button-pad); }
+
+/* Stati nascosti SOLO quando JavaScript ha armato la scena; li guida lo scroll (--reveal 0..1, già con easing), solo opacity e transform, senza transizioni. */
+.map-scene.is-armed .map-piece { opacity: var(--reveal, var(--opacity-shown)); transform: translate3d(var(--size-zero), calc((1 - var(--reveal, 1)) * var(--map-piece-shift)), var(--size-zero)) scale(calc(1 - (1 - var(--reveal, 1)) * var(--map-piece-grow))); transform-origin: 50% 100%; will-change: opacity, transform; }
+.map-scene.is-armed .map-label-villa { opacity: var(--reveal, var(--opacity-shown)); transform: translateY(calc((1 - var(--reveal, 1)) * var(--map-group-shift))); }
+.map-scene.is-armed .map-label-villa:focus-within { opacity: var(--opacity-shown); transform: none; }
+
+/* F06/F36: il pannello ?prova «Pulsanti mappe» (a/b) è assorbito da «Luoghi»: i pulsanti stanno sempre nella scena e la sezione «Dove ci incontriamo» resta nascosta. */
+:root[data-mappe='b'] .places-section { display: none; }
+
+/* Menu a cerchio: due facce sovrapposte, cambia solo l'opacità. */
+.menu-toggle { position: fixed; top: max(var(--menu-offset), env(safe-area-inset-top)); right: var(--menu-offset); z-index: var(--stack-menu); width: var(--menu-size); height: var(--menu-size); padding: var(--size-zero); border: none; border-radius: var(--radius-round); background: none; cursor: pointer; }
+.menu-face { position: absolute; inset: var(--size-zero); display: grid; place-content: center; gap: var(--menu-bar-gap); border: var(--border-width) solid var(--color-clear); border-radius: var(--radius-round); transition: opacity var(--tone-duration) var(--curve-reveal); }
+.menu-face i { display: block; width: var(--menu-bar-width); height: var(--menu-bar-height); border-radius: var(--menu-bar-height); }
+/* F51 scheda 2: tasto chiaro come la musica; a menu aperto diventa una × (C1). */
+.menu-face-dark { background: var(--round-button-bg); border-color: var(--round-button-border); }
+.menu-face-dark i { background: var(--round-button-ink); }
+.menu-toggle { box-shadow: var(--shadow-float); }
+.menu-face i { transition: transform var(--tone-duration) var(--curve-reveal), opacity var(--tone-duration); }
+.menu-toggle[aria-expanded='true'] .menu-face i:nth-child(1) { transform: translateY(calc(var(--menu-bar-gap) + var(--menu-bar-height))) rotate(45deg); }
+.menu-toggle[aria-expanded='true'] .menu-face i:nth-child(2) { opacity: var(--opacity-hidden); }
+.menu-toggle[aria-expanded='true'] .menu-face i:nth-child(3) { transform: translateY(calc(-1 * (var(--menu-bar-gap) + var(--menu-bar-height)))) rotate(-45deg); }
+.menu-face-light { background: var(--color-paper); border-color: var(--color-peach); opacity: var(--opacity-hidden); }
+.menu-face-light i { background: var(--color-terracotta-small-text); }
+.menu-toggle[data-surface='dark'] .menu-face-dark { opacity: var(--opacity-hidden); }
+.menu-toggle[data-surface='dark'] .menu-face-light { opacity: var(--opacity-shown); }
+/* F27: menu col sigillo (pannello ?prova, «Menu»). Il bersaglio resta il cerchio da 48 px; il sigillo è un po' più grande e non cambia tono.
+   Ogni tanto oscilla (classe is-hint, messa da nav.js) per dire «toccami»; dopo il primo tocco smette. Fermo con riduci-movimento. */
+.menu-face-seal { display: none; }
+:root[data-menu='sigillo'] .menu-toggle :is(.menu-face-dark, .menu-face-light) { display: none; }
+:root[data-menu='sigillo'] .menu-face-seal { position: absolute; top: calc((var(--menu-size) - var(--menu-seal-size)) / 2); left: calc((var(--menu-size) - var(--menu-seal-size)) / 2); display: block; width: var(--menu-seal-size); height: var(--menu-seal-size); max-width: none; object-fit: contain; filter: var(--menu-seal-shadow); }
+:root[data-menu='sigillo'] .menu-toggle.is-hint .menu-face-seal { animation: menu-seal-hint var(--menu-seal-hint-duration) var(--breath-curve); }
+@keyframes menu-seal-hint {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  18% { transform: rotate(calc(var(--menu-seal-hint-angle) * -1)) scale(var(--menu-seal-hint-scale)); }
+  42% { transform: rotate(var(--menu-seal-hint-angle)) scale(var(--menu-seal-hint-scale)); }
+  64% { transform: rotate(calc(var(--menu-seal-hint-angle) * -0.45)) scale(1); }
+  82% { transform: rotate(calc(var(--menu-seal-hint-angle) * 0.2)) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .menu-toggle.is-hint .menu-face-seal { animation: none; } }
+/* F33: il sigillo sta sempre fermo in alto a destra, in ogni sezione e mentre si scorre. Il ritiro del cerchio (INV-NAV-002, data-retired) e quello sui campi del modulo (F24, data-avoid) valgono solo per il cerchio:
+   nel sigillo non fanno né dissolvenza né scivolamento, e il tocco arriva sempre. */
+:root[data-menu='sigillo'] .menu-toggle:is([data-retired], [data-avoid]) { opacity: var(--opacity-shown); transform: none; pointer-events: auto; }
+
+/* Pulsante flottante: un solo pill, testo terracotta scuro su carta (≥ 4.5:1). */
+.float-cta[data-quiet="true"] { opacity: var(--size-zero); visibility: hidden; pointer-events: none; }
+.float-cta { position: fixed; left: 50%; bottom: max(var(--cta-offset), calc(env(safe-area-inset-bottom) + var(--space-3))); transform: translateX(-50%); z-index: var(--stack-float); min-height: var(--cta-height); padding: var(--cta-padding); border: var(--border-width) solid var(--color-terracotta-small-text); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-terracotta-small-text); box-shadow: var(--shadow-float); font-size: var(--cta-font); font-weight: var(--weight-semibold); letter-spacing: var(--cta-tracking); text-transform: uppercase; width: max-content; max-width: calc(var(--size-full) - 2 * var(--page-gutter)); cursor: pointer; transition: opacity var(--tone-duration) var(--curve-reveal), visibility var(--tone-duration), scale var(--tone-duration) var(--curve-reveal); }
+
+/* F51 scheda 1, A3: a schermo stretto il pulsante sta a sinistra e lascia posto alla musica. Prima schermata (A): pulsante e musica sopra «Scorri giù». */
+.float-cta[data-side='left'] { left: var(--cta-side-offset); transform: none; }
+/* Partono già alzati (nessuna transizione all'apertura, che peserebbe sul limite di animazioni); scendono quando nav.js segna data-first='false'.
+   Con il pannello ?prova restano in basso: lì la fascia è di Aa e del suo foglio. */
+.float-cta, .music-toggle { translate: var(--size-zero) calc(-1 * var(--cta-first-lift)); }
+.float-cta[data-first='false'], .music-toggle[data-first='false'], body:has(.variants) :is(.float-cta, .music-toggle) { translate: var(--size-zero) var(--size-zero); }
+.float-cta { transition-property: opacity, visibility, scale, translate; }
+.music-toggle { transition: translate var(--tone-duration) var(--curve-reveal), opacity var(--tone-duration) var(--curve-reveal), scale var(--press-duration) var(--curve-reveal); }
+
+/* Foglio in basso: menu rapido. */
+.scrim { position: fixed; inset: var(--size-zero); z-index: var(--stack-scrim); background: var(--color-scrim); opacity: var(--opacity-hidden); visibility: hidden; transition: opacity var(--sheet-duration) var(--curve-reveal), visibility var(--sheet-duration); }
+.scrim.is-open { opacity: var(--opacity-shown); visibility: visible; transition-property: opacity; }
+.sheet { position: fixed; left: 50%; bottom: var(--size-zero); z-index: var(--stack-sheet); width: min(var(--size-full), var(--sheet-max-width)); max-height: var(--sheet-max-height); overflow-y: auto; padding: var(--sheet-padding); padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom)); border: var(--border-width) solid var(--color-peach); border-bottom: none; border-radius: var(--radius-sheet) var(--radius-sheet) var(--size-zero) var(--size-zero); background: var(--color-paper); box-shadow: var(--shadow-float); text-align: center; visibility: hidden; transform: translate(-50%, var(--size-full)); transition: transform var(--sheet-duration) var(--curve-reveal), visibility var(--sheet-duration); }
+.sheet.is-open { visibility: visible; transform: translate(-50%, var(--size-zero)); transition-property: transform; }
+.sheet-list { display: grid; gap: var(--space-4); margin: var(--size-zero); padding: var(--size-zero); list-style: none; }
+.sheet-link, .sheet-close, .menu-link { display: flex; align-items: center; justify-content: center; min-height: var(--sheet-link-height); padding: var(--space-2) var(--space-4); border: var(--border-width) solid var(--color-ink-warm); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink-warm); font-size: var(--font-label); letter-spacing: var(--tracking-label); text-decoration: none; text-transform: uppercase; cursor: pointer; }
+.sheet-close { margin: var(--space-5) auto var(--size-zero); border-color: var(--color-clear); text-decoration: underline; text-underline-offset: var(--space-1); }
+.menu-link { border-color: var(--color-clear); border-bottom-color: var(--color-peach); border-radius: var(--size-zero); }
+/* F51 scheda 2: indice dell'invito. Voce a sinistra, dettaglio a destra; «Conferma presenza» è l'azione piena in fondo. */
+#menu-sheet { padding-top: var(--space-3); }
+#menu-sheet .sheet-list { gap: var(--size-zero); }
+#menu-sheet .menu-link { justify-content: space-between; gap: var(--space-3); min-height: var(--menu-row-height); padding-inline: var(--size-zero); text-transform: none; letter-spacing: normal; text-align: left; }
+#menu-sheet .menu-link b { font: var(--weight-normal) var(--font-medium) / var(--line-heading) var(--font-display); }
+#menu-sheet .menu-link small { color: var(--color-terracotta-small-text); font-size: var(--font-label); letter-spacing: var(--tracking-details); text-transform: uppercase; text-align: right; }
+#menu-sheet li.is-main { margin-top: var(--space-4); }
+#menu-sheet li.is-main .menu-link { flex-direction: column; justify-content: center; gap: var(--size-zero); min-height: var(--luogo-button-height); border: var(--border-width) solid var(--color-terracotta-small-text); border-radius: var(--radius-pill); background: var(--color-terracotta-small-text); color: var(--color-paper); text-align: center; text-transform: uppercase; letter-spacing: var(--tracking-label); font-size: var(--font-label); font-weight: var(--weight-semibold); }
+#menu-sheet li.is-main b { font: inherit; }
+#menu-sheet li.is-main small { color: var(--color-paper); font-weight: var(--weight-normal); text-transform: none; letter-spacing: normal; }
+#menu-sheet .sheet-close { margin-top: var(--space-2); }
+
+/* INV-NAV-002: il cerchio si ritira durante la discesa, resta raggiungibile da tastiera. */
+.menu-toggle { transition: opacity var(--tone-duration) var(--curve-reveal), transform var(--tone-duration) var(--curve-reveal), scale var(--press-duration) var(--curve-reveal); }
+.menu-toggle:active, .music-toggle:active { scale: var(--press-scale); } /* F51 scheda 1, F1 */
+.menu-toggle[data-retired='true']:not(:focus-visible) { opacity: var(--opacity-hidden); transform: translateY(var(--menu-retreat)); pointer-events: none; }
+html.sheet-scroll-locked { overflow: hidden; }
+body.sheet-scroll-locked { position: fixed; top: var(--sheet-scroll-top); width: var(--size-full); }
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle, .menu-face, .menu-face i, .float-cta, .music-toggle, .sheet, .scrim, .button, .sheet-link, .sheet-close, .skip-link { transition: none; }
+  .button:active, .float-cta:active, .sheet-link:active, .menu-toggle:active, .music-toggle:active { scale: none; }
+  .menu-toggle[data-retired='true'] { transform: none; }
+}
+

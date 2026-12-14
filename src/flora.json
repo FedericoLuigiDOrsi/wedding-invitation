@@ -1,0 +1,157 @@
+{
+  "/library/fogliame-v2/foglie-larghe-01.webp": {
+    "src": "/library/web/fogliame-v2-foglie-larghe-01.webp",
+    "width": 400,
+    "height": 439
+  },
+  "/library/fiori/fiore-04.webp": {
+    "src": "/library/web/fiori-fiore-04.webp",
+    "width": 240,
+    "height": 298
+  },
+  "/library/dettagli/dettaglio-05.webp": {
+    "src": "/library/web/dettagli-dettaglio-05.webp",
+    "width": 132,
+    "height": 120
+  },
+  "/library/dettagli/dettaglio-06.webp": {
+    "src": "/library/web/dettagli-dettaglio-06.webp",
+    "width": 145,
+    "height": 126
+  },
+  "/library/dettagli/dettaglio-09.webp": {
+    "src": "/library/web/dettagli-dettaglio-09.webp",
+    "width": 160,
+    "height": 127
+  },
+  "/library/dettagli/dettaglio-10.webp": {
+    "src": "/library/web/dettagli-dettaglio-10.webp",
+    "width": 101,
+    "height": 170
+  },
+  "/library/dettagli/dettaglio-07.webp": {
+    "src": "/library/web/dettagli-dettaglio-07.webp",
+    "width": 160,
+    "height": 110
+  },
+  "/library/fogliame-v2/ramo-arco-01.webp": {
+    "src": "/library/web/fogliame-v2-ramo-arco-01.webp",
+    "width": 400,
+    "height": 190
+  },
+  "/library/fiori/fiore-08.webp": {
+    "src": "/library/web/fiori-fiore-08.webp",
+    "width": 240,
+    "height": 349
+  },
+  "/library/fogliame-v2/fiorellini-01.webp": {
+    "src": "/library/web/fogliame-v2-fiorellini-01.webp",
+    "width": 400,
+    "height": 498
+  },
+  "/library/fogliame-v2/ulivo-ramo-01.webp": {
+    "src": "/library/web/fogliame-v2-ulivo-ramo-01.webp",
+    "width": 400,
+    "height": 721
+  },
+  "/library/fogliame-v2/foglie-larghe-02.webp": {
+    "src": "/library/web/fogliame-v2-foglie-larghe-02.webp",
+    "width": 400,
+    "height": 404
+  },
+  "/library/fogliame-v2/ulivo-olive-01.webp": {
+    "src": "/library/web/fogliame-v2-ulivo-olive-01.webp",
+    "width": 400,
+    "height": 452
+  },
+  "/library/dettagli/dettaglio-11.webp": {
+    "src": "/library/web/dettagli-dettaglio-11.webp",
+    "width": 141,
+    "height": 165
+  },
+  "/library/dettagli/dettaglio-01.webp": {
+    "src": "/library/web/dettagli-dettaglio-01.webp",
+    "width": 110,
+    "height": 86
+  },
+  "/library/dettagli/dettaglio-02.webp": {
+    "src": "/library/web/dettagli-dettaglio-02.webp",
+    "width": 160,
+    "height": 148
+  },
+  "/library/dettagli/dettaglio-03.webp": {
+    "src": "/library/web/dettagli-dettaglio-03.webp",
+    "width": 160,
+    "height": 106
+  },
+  "/library/ornamenti/ornamento-04.webp": {
+    "src": "/library/web/ornamenti-ornamento-04.webp",
+    "width": 386,
+    "height": 563
+  },
+  "/library/ornamenti/ornamento-05.webp": {
+    "src": "/library/web/ornamenti-ornamento-05.webp",
+    "width": 382,
+    "height": 538
+  },
+  "/library/fogliame-v2/fiorellini-02.webp": {
+    "src": "/library/web/fogliame-v2-fiorellini-02.webp",
+    "width": 400,
+    "height": 459
+  },
+  "/library/dettagli/dettaglio-04.webp": {
+    "src": "/library/web/dettagli-dettaglio-04.webp",
+    "width": 96,
+    "height": 151
+  },
+  "/library/ornamenti/ornamento-03.webp": {
+    "src": "/library/web/ornamenti-ornamento-03.webp",
+    "width": 480,
+    "height": 583
+  },
+  "/library/paesaggio/paesaggio-02.webp": {
+    "src": "/library/web/paesaggio-paesaggio-02.webp",
+    "width": 160,
+    "height": 367
+  },
+  "/library/paesaggio/paesaggio-03.webp": {
+    "src": "/library/web/paesaggio-paesaggio-03.webp",
+    "width": 160,
+    "height": 156
+  },
+  "/library/ornamenti/ornamento-01.webp": {
+    "src": "/library/web/ornamenti-ornamento-01.webp",
+    "width": 480,
+    "height": 135
+  },
+  "/library/fiori-grandi/grappolo-due-peonie-e-bocciolo.webp": {
+    "src": "/library/web/fiori-grandi-grappolo-due-peonie-e-bocciolo.webp",
+    "width": 400,
+    "height": 428
+  },
+  "/library/fogliame-v2/albero-ulivo.webp": {
+    "src": "/library/web/fogliame-v2-albero-ulivo.webp",
+    "width": 400,
+    "height": 376
+  },
+  "/library/fogliame-v2/arbusto-fiorito.webp": {
+    "src": "/library/web/fogliame-v2-arbusto-fiorito.webp",
+    "width": 400,
+    "height": 365
+  },
+  "/library/fiori-grandi/bocciolo-con-stelo.webp": {
+    "src": "/library/web/fiori-grandi-bocciolo-con-stelo.webp",
+    "width": 400,
+    "height": 488
+  },
+  "/cornice/ramo-ulivo-1.webp": {
+    "src": "/cornice/ramo-ulivo-1.webp",
+    "width": 300,
+    "height": 538
+  },
+  "/cornice/ramo-ulivo-2.webp": {
+    "src": "/cornice/ramo-ulivo-2.webp",
+    "width": 300,
+    "height": 581
+  }
+}

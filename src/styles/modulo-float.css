@@ -1,0 +1,160 @@
+/* F35: il modulo «Ci sarete?» come finestra flottante (stessa famiglia dei fogli delle mappe: velo scuro, scheda avorio ad angoli arrotondati, bordo sottile, ombra morbida).
+   Si carica con src/rsvp-float.js. Valori solo da tokens.css. Tutto sotto `.rsvp-stage.is-float`; senza quella classe (voce «In pagina» del pannello ?prova) valgono le regole di modulo.css.
+   Anima solo transform e opacity. All'invio la scheda si rimpicciolisce e sparisce dentro la busta (.rsvp-envelope), che si chiude con il sigillo. */
+
+/* Livello: copre lo schermo, centra la scheda. */
+.rsvp-stage.is-float { position: fixed; inset: var(--size-zero); z-index: var(--stack-modulo); display: grid; place-items: center; padding: max(var(--space-4), env(safe-area-inset-top)) var(--page-gutter) max(var(--space-4), env(safe-area-inset-bottom)); }
+.rsvp-stage.is-float > :not(.rsvp-scrim) { grid-area: 1 / 1; }
+.is-float .rsvp-scrim { position: absolute; inset: var(--size-zero); background: var(--rsvp-scrim); opacity: var(--opacity-hidden); transition: opacity var(--rsvp-open-duration) var(--curve-reveal); }
+.is-float.is-open .rsvp-scrim { opacity: var(--opacity-shown); }
+
+/* Scheda. Il solo scorrimento è il suo: oltre l'85% dell'altezza scorre qui dentro, la barra in alto resta ferma. */
+.is-float .rsvp-paper { position: relative; width: min(var(--size-full), var(--rsvp-float-width)); max-height: var(--sheet-max-height); overflow-y: auto; overscroll-behavior: contain; padding: var(--size-zero) var(--rsvp-float-pad) var(--rsvp-float-pad); border: var(--border-width) solid var(--color-peach); border-radius: var(--radius-sheet); background: var(--color-paper); box-shadow: var(--shadow-float); opacity: var(--opacity-hidden); transform: translateY(var(--rsvp-open-rise)) scale(var(--rsvp-open-scale)); transition: transform var(--rsvp-open-duration) var(--curve-reveal), opacity var(--rsvp-open-duration) var(--curve-reveal); }
+.is-float.is-open .rsvp-paper { opacity: var(--opacity-shown); transform: none; }
+.is-float .rsvp-paper:focus { outline: none; }
+.is-float .rsvp-paper > p { margin: var(--size-zero); text-align: center; }
+.is-float .rsvp-paper > * + * { margin-top: var(--rsvp-float-gap); }
+
+/* Barra in alto: «Chiudi» a sinistra; «Invia» (pillola della famiglia F21) segue i campi. */
+.is-float .rsvp-bar { position: sticky; top: var(--size-zero); z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-inline: calc(var(--rsvp-float-pad) * -1); padding: var(--space-3) var(--rsvp-float-pad); background: var(--color-paper); }
+.is-float .rsvp-close { min-width: var(--rsvp-control-height); min-height: var(--rsvp-control-height); padding: var(--size-zero) var(--space-2); border: none; background: var(--color-clear); color: var(--color-ink-warm); font-family: var(--font-body); font-size: var(--rsvp-label-size); text-decoration: underline; text-underline-offset: var(--space-1); cursor: pointer; }
+.is-float #rsvp-submit { justify-self: end; width: max-content; max-width: none; height: auto; min-height: var(--rsvp-control-height); margin: var(--size-zero); padding: var(--space-2) var(--space-5); border: var(--border-width) solid var(--color-terracotta-small-text); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-terracotta-small-text); font-family: var(--font-body); font-size: var(--font-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.is-float #rsvp-submit:disabled { border-style: dashed; opacity: var(--opacity-muted); }
+/* Con la scheda «Avete già risposto» il modulo non c'è: niente «Invia» e niente introduzione. */
+.is-float .rsvp-paper:has(#rsvp-existing:not([hidden])) #rsvp-submit, .is-float .rsvp-paper:has(#rsvp-existing:not([hidden])) .rsvp-intro, .is-float .rsvp-paper:has(#rsvp-existing:not([hidden])) #rsvp-deadline { display: none; }
+/* Senza codice (solo in produzione) il modulo non c'è: niente invito a rispondere né scadenza sopra la frase che rimanda al link. */
+.is-float .rsvp-paper:has(#rsvp-nocode:not([hidden])) .rsvp-intro, .is-float .rsvp-paper:has(#rsvp-nocode:not([hidden])) #rsvp-deadline { display: none; }
+
+/* Titolo, introduzione, scadenza. */
+.is-float #rsvp-dialog-title { margin: var(--size-zero); font-size: var(--rsvp-title-size); text-align: center; }
+.is-float .rsvp-intro, .is-float #rsvp-nocode { color: var(--color-ink-warm); font-family: var(--font-body); font-size: var(--rsvp-intro-size); line-height: var(--line-body); }
+.is-float #rsvp-deadline { font-family: var(--font-body); font-size: var(--rsvp-label-size); font-weight: var(--weight-semibold); }
+.is-float #rsvp-deadline::before { content: none; }
+.is-float #rsvp-mode, .is-float #rsvp-for { font-size: var(--rsvp-intro-size); }
+
+/* Campi: etichetta in Raleway, campo da 48 px con linea sottile. */
+.is-float #rsvp-form { width: var(--size-full); max-width: none; margin-top: var(--size-zero); gap: var(--rsvp-float-gap); }
+.is-float #rsvp-form .field { gap: var(--space-1); }
+.is-float #rsvp-form label, .is-float #rsvp-form label span { color: var(--color-sage-text); font-family: var(--font-body); font-size: var(--rsvp-label-size); line-height: var(--line-heading); }
+.is-float #rsvp-form input:not([type='radio']), .is-float #rsvp-form textarea { min-height: var(--rsvp-control-height); padding: var(--space-2) var(--size-zero); border: none; border-bottom: var(--hairline) solid var(--color-ink-warm); border-radius: var(--size-zero); background: var(--color-clear); color: var(--color-ink-warm); font-family: var(--font-body); font-size: var(--rsvp-input-size); line-height: var(--line-body); }
+.is-float #rsvp-form textarea { resize: none; }
+.is-float #rsvp-form input:not([type='radio']):focus-visible, .is-float #rsvp-form textarea:focus-visible { border-bottom-color: var(--color-terracotta-small-text); outline-offset: var(--size-zero); }
+.is-float #rsvp-form [aria-invalid='true']:not([type='radio']) { border-bottom-style: dashed; border-bottom-color: var(--color-terracotta-small-text); }
+.is-float #rsvp-form .field-error { margin: var(--size-zero); color: var(--color-terracotta-small-text); font-size: var(--rsvp-intro-size); }
+
+/* Sì / No: due tasti affiancati. Il cerchio vero copre il tasto (si tocca e si naviga come un radio), la grafica è nello span. */
+.is-float #rsvp-form .attendance { display: grid; grid-template-columns: repeat(2, minmax(var(--size-zero), 1fr)); gap: var(--space-3); }
+.is-float #rsvp-form .attendance .field-error { grid-column: 1 / -1; }
+.is-float #rsvp-form .choice { position: relative; display: block; min-height: var(--rsvp-control-height); padding: var(--size-zero); }
+.is-float #rsvp-form .choice input { position: absolute; inset: var(--size-zero); z-index: 1; width: var(--size-full); height: var(--size-full); margin: var(--size-zero); border: none; opacity: var(--opacity-hidden); cursor: pointer; }
+.is-float #rsvp-form .choice span { display: flex; align-items: center; justify-content: center; min-height: var(--rsvp-control-height); height: var(--size-full); padding: var(--space-2); border: var(--border-width) solid var(--color-sage-text); border-radius: var(--radius-pill); color: var(--color-ink-warm); font-size: var(--rsvp-choice-size); line-height: var(--line-heading); text-align: center; transition: transform var(--tone-duration) var(--curve-reveal); }
+.is-float #rsvp-form .choice input:checked + span { border-color: var(--color-terracotta-small-text); background: var(--color-terracotta-small-text); color: var(--color-paper); }
+.is-float #rsvp-form .choice input:focus-visible + span { outline: var(--focus-width) solid var(--color-ink-warm); outline-offset: var(--focus-offset); }
+.is-float #rsvp-form .choice input[aria-invalid='true'] + span { border-style: dashed; border-color: var(--color-terracotta-small-text); }
+.is-float #rsvp-form .choice input:active + span { transform: scale(var(--press-scale)); }
+
+/* Contatori tondi − / + da 48 px. */
+.is-float #rsvp-form .counters { display: grid; grid-template-columns: repeat(2, minmax(var(--size-zero), 1fr)); gap: var(--space-2) var(--space-3); }
+.is-float #rsvp-form .counter + .counter { border-left: none; }
+.is-float #rsvp-form .counter { justify-items: stretch; min-width: var(--size-zero); gap: var(--space-1); text-align: center; }
+.is-float #rsvp-form .stepper { gap: var(--size-zero); width: var(--size-full); justify-content: space-between; }
+.is-float #rsvp-form .step { width: var(--rsvp-control-height); height: var(--rsvp-control-height); }
+.is-float #rsvp-form .stepper input { flex: 1 1 var(--size-zero); width: var(--size-zero); min-width: var(--size-zero); min-height: var(--rsvp-control-height); border-bottom: none; font-family: var(--font-body); font-size: var(--font-medium); font-weight: var(--weight-semibold); text-align: center; }
+
+/* Allergie e messaggio: chiusi finché non si apre «Aggiungi allergie o un messaggio». */
+.is-float .rsvp-extras-toggle { justify-self: center; min-height: var(--rsvp-control-height); padding: var(--size-zero) var(--space-3); border: none; background: var(--color-clear); color: var(--color-terracotta-small-text); font-family: var(--font-body); font-size: var(--rsvp-label-size); text-decoration: underline; text-underline-offset: var(--space-1); cursor: pointer; }
+.is-float .rsvp-extras { display: grid; gap: var(--rsvp-float-gap); }
+.is-float #rsvp-status:not(:empty) { margin: var(--size-zero); padding-block: var(--space-3); font-size: var(--rsvp-intro-size); }
+.is-float #rsvp-status:empty { display: none; }
+
+/* Scheda «Avete già risposto» (F18) nella finestra. */
+.is-float .rsvp-existing { margin: var(--size-zero); max-width: none; }
+.is-float .rsvp-summary { font-family: var(--font-body); font-size: var(--rsvp-input-size); }
+
+/* Dopo l'invio: la scheda si rimpicciolisce e sparisce, la busta (stessa animazione F17) compare al suo posto e si chiude con il sigillo. */
+.is-float.is-sealed .rsvp-paper { pointer-events: none; visibility: hidden; opacity: var(--opacity-hidden); transform: scale(var(--rsvp-fold-scale)); transition: transform var(--env-fold-duration) var(--curve-reveal), opacity var(--env-fold-duration) var(--curve-reveal), visibility var(--rsvp-instant) var(--env-fold-duration); }
+.is-float .rsvp-scene { position: relative; display: grid; justify-items: center; align-content: center; pointer-events: none; opacity: var(--opacity-hidden); transition: opacity var(--rsvp-open-duration) var(--curve-reveal); }
+.is-float.is-open .rsvp-scene { opacity: var(--opacity-shown); }
+/* La scheda intera si rimpicciolisce: il modulo al suo interno non ripete la piega di F17. */
+.is-float #rsvp-form[data-state='success'] { opacity: var(--opacity-shown); transform: none; }
+.is-float .rsvp-scene .rsvp-envelope { position: relative; top: auto; left: auto; margin: var(--size-zero) auto var(--env-thanks-room); transform: none; }
+.is-float .rsvp-after { display: grid; justify-items: center; gap: var(--rsvp-after-gap); opacity: var(--opacity-hidden); visibility: hidden; transition: opacity var(--env-thanks-duration) var(--curve-reveal) var(--env-thanks-delay), visibility var(--rsvp-instant) var(--env-thanks-delay); }
+.is-float.is-sealed .rsvp-after { opacity: var(--opacity-shown); visibility: visible; pointer-events: auto; }
+.is-float .rsvp-after .rsvp-reopen { margin: var(--size-zero); }
+.is-float .rsvp-after .rsvp-quiet { min-height: var(--rsvp-control-height); }
+
+/* Conferma prima di chiudere con dei dati inseriti. */
+.is-float .rsvp-discard { z-index: 3; display: grid; justify-items: center; gap: var(--space-3); width: min(var(--size-full), var(--rsvp-discard-width)); padding: var(--rsvp-float-pad); border: var(--border-width) solid var(--color-peach); border-radius: var(--radius-sheet); background: var(--color-paper); box-shadow: var(--shadow-float); text-align: center; }
+.is-float .rsvp-discard p { margin: var(--size-zero); }
+.is-float .rsvp-discard-title { color: var(--color-terracotta-text); font-family: var(--font-display); font-size: var(--font-medium); }
+
+/* «In pagina · attuale» (pannello ?prova): il blocco breve sparisce, il modulo torna nella sezione com'era e la finestra non c'è. */
+:root[data-modulo='pagina'] .rsvp-short { display: none; }
+.rsvp-stage:not(.is-float) { display: contents; }
+.rsvp-stage:not(.is-float) .rsvp-scrim, .rsvp-stage:not(.is-float) .rsvp-bar, .rsvp-stage:not(.is-float) .rsvp-scene, .rsvp-stage:not(.is-float) .rsvp-discard, .rsvp-stage:not(.is-float) .rsvp-extras-toggle { display: none; }
+.rsvp-stage:not(.is-float) .rsvp-paper { position: relative; z-index: 1; }
+.rsvp-stage:not(.is-float) #rsvp-submit { display: block; margin-inline: auto; }
+.rsvp-stage:not(.is-float) .rsvp-extras { display: contents; }
+.is-float .rsvp-existing-title:focus { outline: none; }
+/* Sul velo scuro i testi dopo l'invio sono chiari (sulla carta erano scuri). */
+.is-float .rsvp-scene .env-thanks { color: var(--color-paper); }
+.is-float .rsvp-scene .env-thanks span:first-child { color: var(--color-peach); }
+.is-float .rsvp-after .rsvp-quiet { color: var(--color-paper); }
+
+/* Card in pagina (predefinita): lo stesso componente, nel flusso della pagina, senza velo e senza essere modale. Il titolo e la frase stanno sopra, nel blocco breve. */
+.rsvp-short-intro { display: none; }
+:root[data-modulo='card'] .rsvp-short-intro { display: block; max-width: var(--rsvp-float-width); color: var(--color-ink-warm); font-family: var(--font-body); font-size: var(--rsvp-intro-size); line-height: var(--line-body); }
+:root[data-modulo='card'] #rsvp-open { display: none; }
+.rsvp-stage.is-float.is-card { position: relative; inset: auto; z-index: auto; place-items: start center; padding: var(--size-zero); margin-top: var(--space-5); }
+.is-card .rsvp-scrim, .is-card .rsvp-discard, .is-card .rsvp-close, .is-card #rsvp-dialog-title, .is-card .rsvp-intro, .is-card #rsvp-deadline, .is-card #rsvp-done-close { display: none; }
+.is-card .rsvp-paper { max-height: none; overflow: visible; padding-top: var(--rsvp-float-pad); }
+.is-card .rsvp-bar { display: none; }
+.rsvp-stage.is-card:focus { outline: none; }
+/* Prima dell'invio la scena della busta è invisibile e fuori dal flusso (resta disegnata, così le transizioni della busta partono). */
+.rsvp-stage.is-card.is-open .rsvp-scene { position: absolute; top: var(--size-zero); left: var(--size-zero); right: var(--size-zero); opacity: var(--opacity-hidden); }
+.is-card.is-sealed { position: relative; }
+.rsvp-stage.is-card.is-sealed.is-open .rsvp-scene { position: relative; opacity: var(--opacity-shown); padding-top: var(--env-flap-room); }
+.rsvp-stage.is-card.is-sealed .rsvp-paper { position: absolute; top: var(--size-zero); left: var(--size-zero); right: var(--size-zero); margin-inline: auto; transform-origin: 50% var(--size-zero); }
+/* In pagina la busta sta sulla carta, non sul velo: i testi dopo l'invio tornano scuri. */
+.is-card .rsvp-scene .env-thanks { color: var(--color-ink-warm); }
+.is-card .rsvp-scene .env-thanks span:first-child { color: var(--color-terracotta-text); }
+.is-card .rsvp-after .rsvp-quiet { color: var(--color-sage-text); }
+
+/* F51 scheda 4: biglietto compatto. La risposta prevale su campi, etichette e note di servizio. */
+html .rsvp-stage.is-card {
+  --rsvp-float-gap: var(--rsvp-ticket-gap);
+  --rsvp-float-pad: var(--rsvp-ticket-pad-inline);
+  --rsvp-control-height: var(--touch-target);
+  --rsvp-label-size: var(--rsvp-ticket-service-size);
+  --rsvp-intro-size: var(--rsvp-ticket-service-size);
+  --modulo-field-size: var(--rsvp-ticket-field-size);
+  margin-top: var(--space-4);
+}
+:root[data-modulo='card'] .rsvp-short { gap: var(--space-3); }
+:root[data-modulo='card'] #rsvp-title { font-size: var(--rsvp-ticket-title-size); }
+:root[data-modulo='card'] .rsvp-short-intro { font-size: var(--rsvp-ticket-service-size); line-height: var(--rsvp-ticket-line); }
+:root[data-modulo='card'] #rsvp-short-deadline { font-size: var(--rsvp-ticket-field-size); }
+:root[data-modulo='card'] #rsvp-short-deadline::before { margin-bottom: var(--space-3); }
+html .rsvp-stage.is-card .rsvp-paper { border: var(--hairline) solid var(--color-sage-text); border-radius: var(--rsvp-ticket-radius); outline: var(--hairline) solid var(--color-sage-text); outline-offset: var(--rsvp-ticket-inset); box-shadow: none; padding-block: var(--rsvp-ticket-pad-block); }
+html .rsvp-stage.is-card #rsvp-form input:not([type='radio']), html .rsvp-stage.is-card #rsvp-form textarea { border: none; border-bottom: var(--hairline) solid var(--color-sage-text); border-radius: var(--size-zero); padding: var(--space-2) var(--size-zero); background: var(--color-paper); text-align: center; font-family: var(--font-display); font-size: var(--modulo-field-size); line-height: var(--rsvp-ticket-line); }
+html .rsvp-stage.is-card #rsvp-form .field:not(.counter) { text-align: center; justify-items: stretch; }
+html .rsvp-stage.is-card #rsvp-form .attendance { grid-template-columns: minmax(var(--size-zero), 1fr); gap: var(--space-2); }
+html .rsvp-stage.is-card #rsvp-form .choice span { justify-content: flex-start; gap: var(--space-2); padding-inline: var(--space-3); border-radius: var(--rsvp-ticket-radius); font-family: var(--font-display); font-size: var(--rsvp-ticket-choice-size); text-align: start; }
+html .rsvp-stage.is-card #rsvp-form .choice span::before { content: ''; flex: none; width: var(--rsvp-ticket-mark-size); height: var(--rsvp-ticket-mark-size); border: var(--border-width) solid var(--color-ink-warm); border-radius: var(--radius-pill); }
+html .rsvp-stage.is-card #rsvp-form .choice input:checked + span { background: var(--color-clear); color: var(--color-ink-warm); outline: var(--border-width) solid var(--color-terracotta-small-text); }
+html .rsvp-stage.is-card #rsvp-form .choice input:checked + span::before { border-color: var(--color-terracotta-small-text); background: var(--color-terracotta-small-text) var(--modulo-check) center / var(--rsvp-ticket-mark-fill) no-repeat; }
+html .rsvp-stage.is-card #rsvp-form .choice input:focus-visible + span { outline: var(--focus-width) solid var(--color-ink-warm); }
+html .rsvp-stage.is-card #rsvp-form .counters { grid-template-columns: minmax(var(--size-zero), 1fr); }
+html .rsvp-stage.is-card #rsvp-form .counter { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; justify-items: start; text-align: start; gap: var(--space-2); padding-bottom: var(--space-2); border-bottom: var(--hairline) solid var(--color-sage-text); }
+html .rsvp-stage.is-card #rsvp-form .counter .stepper { width: auto; max-width: var(--size-full); flex-wrap: wrap; justify-content: center; }
+html .rsvp-stage.is-card #rsvp-form .counter .stepper input { flex: none; width: var(--rsvp-control-height); border: none; padding: var(--size-zero); font-size: var(--rsvp-ticket-field-size); }
+html .rsvp-stage.is-card #rsvp-form .counter label, html .rsvp-stage.is-card #rsvp-form .counter label span { font-family: var(--font-display); font-size: var(--rsvp-ticket-counter-size); color: var(--color-ink-warm); }
+html .rsvp-stage.is-card #rsvp-form .rsvp-extras-toggle { font-family: var(--font-display); font-size: var(--rsvp-ticket-service-size); }
+html .rsvp-stage.is-card #rsvp-form .rsvp-extras .field, html .rsvp-stage.is-card #rsvp-form .rsvp-extras textarea { text-align: start; }
+html .rsvp-stage.is-card #rsvp-submit { justify-self: stretch; width: var(--size-full); background: var(--color-terracotta-small-text); color: var(--color-paper); }
+/* G1: i valori restano nel modulo; il payload con No continua a mandare zero. */
+#rsvp-form:has([value='no']:checked) .counters { display: none; }
+#rsvp-form .rsvp-quick-hint { margin: var(--size-zero); color: var(--color-ink-warm); font-family: var(--font-body); font-size: var(--rsvp-intro-size); line-height: var(--line-body); text-align: center; }
+
+html .rsvp-stage.is-card #rsvp-for, html .rsvp-stage.is-card #rsvp-mode { line-height: var(--rsvp-ticket-line); }
+html .rsvp-stage.is-card #rsvp-form .rsvp-quick-hint { line-height: var(--rsvp-ticket-line); }

@@ -1,0 +1,130 @@
+{
+  "source": "tavola-B-fogliame-grande.webp",
+  "bg": [
+    251,
+    248,
+    242
+  ],
+  "items": [
+    {
+      "file": "fogliame-01.webp",
+      "w": 311,
+      "h": 374,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        38,
+        66,
+        382,
+        474
+      ]
+    },
+    {
+      "file": "fogliame-02.webp",
+      "w": 310,
+      "h": 356,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        406,
+        94,
+        750,
+        486
+      ]
+    },
+    {
+      "file": "fogliame-03.webp",
+      "w": 216,
+      "h": 345,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        778,
+        106,
+        1030,
+        486
+      ]
+    },
+    {
+      "file": "fogliame-04.webp",
+      "w": 408,
+      "h": 198,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        1054,
+        182,
+        1482,
+        414
+      ]
+    },
+    {
+      "file": "fogliame-05.webp",
+      "w": 322,
+      "h": 378,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        38,
+        522,
+        394,
+        934
+      ]
+    },
+    {
+      "file": "fogliame-06.webp",
+      "w": 255,
+      "h": 369,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        446,
+        522,
+        734,
+        914
+      ]
+    },
+    {
+      "file": "fogliame-07.webp",
+      "w": 215,
+      "h": 323,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        818,
+        562,
+        1070,
+        922
+      ]
+    },
+    {
+      "file": "fogliame-08.webp",
+      "w": 283,
+      "h": 372,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        1166,
+        530,
+        1486,
+        942
+      ]
+    }
+  ]
+}

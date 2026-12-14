@@ -1,0 +1,795 @@
+@import '@fontsource/marcellus/latin-400.css';
+@import '@fontsource/pinyon-script/latin-400.css';
+@import '@fontsource/josefin-sans/latin-400.css';
+@import '@fontsource/josefin-sans/latin-600.css';
+@import '@fontsource/josefin-sans/latin-300.css';
+/* Varianti di carattere in prova (A e D). Il browser scarica solo i file del set attivo. */
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/sacramento/latin-400.css';
+@import '@fontsource/gilda-display/latin-400.css';
+@import '@fontsource/parisienne/latin-400.css';
+@import '@fontsource/raleway/latin-400.css';
+@import '@fontsource/raleway/latin-600.css';
+
+/* Unica fonte dei valori visivi. Vedi DESIGN.md. Valori STIMA da verificare con i file originali. */
+:root {
+  --color-canvas: #FBF8F3;
+  --color-surface: #FBF8F3;
+  --color-surface-alt: #FFF4EE;
+  --color-text: #7C5C4C;
+  --color-text-muted: #544B46;
+  --color-divider: #F4DCB4;
+  --color-control-border: #747452;
+  --color-accent: #E5841C;
+  --color-accent-hover: #CA7000;
+  --color-on-accent: #000000;
+  --color-accent-text: #A75F13;
+  --color-focus-ring: #7C5C4C;
+  --font-primary: "Raleway", sans-serif;
+  --font-secondary: "Parisienne", sans-serif;
+  --text-display: clamp(1.6rem, 7.6vw, 2rem);
+  --text-h1: clamp(1.6rem, 7.6vw, 2rem);
+  --text-h2: clamp(1.25rem, 5vw, 1.6rem);
+  --text-h3: 1.0625rem;
+  --text-body: 0.875rem;
+  --text-small: 0.8125rem;
+  --text-label: 0.75rem;
+  --radius-1: 0;
+  --radius-2: 1.25rem;
+  --radius-3: 2.25rem;
+  --space-gutter: clamp(1rem, 5vw, 2rem);
+  --space-stack: 1.5rem;
+
+  /* Cornice desktop (INV-DESK-001..004): solo la pagina esterna. */
+  --desktop-breakpoint: 700px;
+  --desktop-viewport: 100dvh;
+  --desktop-frame-width: 410px;
+  --desktop-frame-height: min(860px, calc(100dvh - 64px));
+  --desktop-frame-radius: 2.25rem;
+  --desktop-shadow: 0 40px 80px -20px rgba(92,68,52,.38), 0 12px 28px -10px rgba(92,68,52,.22);
+  --desktop-bleed: -2%;
+  --desktop-drift-percent: 1.5;
+  --desktop-drift-duration: 36s;
+  --desktop-drift-ease: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+
+  --color-paper: #fbf8f3;
+  --color-terracotta: #e5841c;
+  --color-peach: #f4dcb4;
+  --color-sage: #9c9c74;
+  --color-sage-seal: #868b77;
+  --color-ink-warm: #7c5c4c;
+  --color-rose-antique: #a05e61;
+  --color-rose-light: #c57e83;
+  --color-gold: #b7a572; /* indicativo */
+
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-envelope: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* PLACEHOLDER OFL locali: sostituire quando arrivano i font originali. */
+  --font-display: "Marcellus", serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-body: "Josefin Sans", sans-serif;
+}
+
+/* Fase 2: pagina statica, nessuna animazione. */
+:root {
+  --size-zero: 0;
+  --size-full: 100%;
+  --size-viewport: 100vw;
+  --length-zero: 0px;   /* zero con unità: dentro max()/min() non si può mescolare con una lunghezza il «0» senza unità */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-section: clamp(3rem, 8vw, 5rem);
+  --page-gutter: clamp(1rem, 5vw, 2rem);
+  --content-width: 46rem;
+  --form-width: 32rem;
+  --place-width: 17rem;
+  --hero-height: 32rem;
+  --touch-target: 44px;
+  --border-width: 1px;
+  --focus-width: 3px;
+  --focus-offset: 4px;
+  --radius: 0.25rem;
+  --font-small: 0.875rem;
+  --font-base: 1rem;
+  --font-medium: 1.25rem;
+  --font-heading: clamp(1.5rem, 5vw, 2rem);
+  --font-names: clamp(2rem, 8vw, 3.75rem);
+  --font-date: clamp(2.75rem, 11vw, 5rem);
+  --font-countdown: clamp(1.5rem, 6vw, 2.5rem);
+  --line-body: 1.6;
+  --line-heading: 1.2;
+  --tracking-label: 0.16em;
+  --weight-normal: 400;
+  --weight-semibold: 600;
+  --countdown-columns: 4;
+  --timeline-time-width: 4.5rem;
+  --stack-front: 10;
+}
+
+:root {
+  --color-terracotta-text: #cf7516; /* ≥ 3.2:1 su carta, solo testo ≥ 24px */
+  --color-terracotta-small-text: #a75f13;
+  --color-sage-text: #747452;
+  --font-names: clamp(1.65rem, 7.5vw, 2.05rem);
+  --font-script-name: clamp(1.8rem, 8vw, 2.2rem);
+  --font-ampersand: 3.25rem;
+  --font-ornamental-date: clamp(3.5rem, 16vw, 5rem);
+  --font-time: 2.75rem;
+  --font-heading: clamp(1.5rem, 6vw, 2rem);
+  --hero-top: 14rem;
+  --hero-bottom: 12.5rem; /* F15: +2,5rem al posto della nota provvisoria tolta, così il hero resta alto uno schermo */
+  --hero-min-height: 100svh; /* F51 scheda 1 (era 100lvh): «Scorri giù» resta nello schermo visibile. F24: il hero riempie lo schermo: il titolo del countdown parte sotto il fold, non sotto il pulsante flottante */
+  --seal-size: 5.75rem;
+  --seal-top: 2.5rem;
+  /* Entrata del hero (GSAP): sigillo che si posa, anello e testi a cascata */
+  --hero-intro-duration: 0.9s;
+  --hero-intro-stagger: 0.14s;
+  --hero-intro-rise: 0.75rem;
+  --hero-intro-timeout: 1.5;
+  --hero-seal-from: 1.18;
+  --hero-ring-size: 6.6rem;
+  --hero-ring-top: 2.1rem;
+  --hero-ring-from: 0.7;
+  --hero-ring-spin: -40;
+  --hero-ring-stroke: 1.2;
+  --hero-ring-opacity: 0.8;
+  --flower-size: clamp(6rem, 29vw, 9rem);
+  --date-right: 0.5rem;
+  --line-tight: 1;
+  --tracking-details: 0.08em;
+  --divider-width: 8rem;
+  --divider-height: 3rem;
+  --stroke-botanical: 1.5;
+  --radius: 0;
+  --timeline-time-width: 5rem;
+  /* Unità interne ai viewBox degli SVG con le cifre decorative. */
+  --svg-date-size: 80px;
+  --svg-date-line-size: 56px;
+
+  /* Movimento dei fiori (illusione di vita: solo rotazione e scala) */
+  --breath-duration: 6.5s;
+  --breath-curve: ease-in-out;
+  --breath-angle: 0.9deg;
+  --breath-core-angle: 0.5deg;
+  --breath-scale-in: 0.992;
+  --breath-scale-out: 1.012;
+  --peony-origin: 50% 52%;
+  --mask-peony-ring: radial-gradient(circle at 50% 52%, transparent 30%, #000 38%);
+  --mask-peony-core: radial-gradient(circle at 50% 52%, #000 30%, transparent 38%);
+  --flower-hero-size: clamp(9rem, 44vw, 12.5rem);
+  --flower-hero-offset: -3rem;
+
+  /* Scena decorativa */
+  --sway-duration: 5.5s;
+  --sway-angle: 2.6deg;
+  --sway-step: 0.9s;
+  --flutter-duration: 2.8s;
+  --flutter-angle: 5deg;
+  --fall-duration: 16s;
+  --fall-step: 4s;
+  --fall-distance: 92cqh;
+  --fall-drift: 26px;
+  --fall-spin: 300deg;
+  --fall-curve: linear;
+  --fall-opacity-off: 0;
+  --fall-opacity-on: 1;
+  --decor-max-width: 27rem;
+  /* Viaggio dei fiori */
+  --reveal-duration: 0.9s;
+  --reveal-curve: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-from: 0.82;
+  --reveal-on: 1;
+  --color-vine: #8a8058;
+  --vine-width: 1.6;
+  --vine-opacity: 0.85;
+  --vine-grow-duration: 0.7s;
+  --journey-extra: 1.7;
+  --asm-distance: 16rem;
+}
+
+/* Scena mappa, menu e pulsante flottante (INV-MAP-001, INV-NAV-001, INV-NAV-002) */
+:root {
+  --opacity-hidden: 0;
+  --opacity-shown: 1;
+  --color-clear: transparent;
+  --curve-reveal: var(--ease-reveal);
+  --color-on-dark: #fff;
+  --color-scrim: rgb(124 92 76 / 0.38);
+  --shadow-float: 0 0.25rem 1rem rgb(124 92 76 / 0.22);
+  --radius-pill: 999px;
+  --radius-sheet: 1.25rem;
+  --stack-float: 20;
+  --stack-scrim: 30;
+  --stack-sheet: 31;
+  --stack-menu: 40;
+
+  /* Scena mappa (F05/F08): stage sticky alto uno schermo, la scena dura circa tre schermi e mezzo */
+  --map-scene-length: 340svh;
+  --map-stage-height: 100svh;
+  --map-art-ratio: 843 / 1866;
+  --unit-pct: 1%;
+  --map-pad-top: 10rem;   /* F33: il blocco della chiesa è basso e a due colonne, quindi non scende più sotto i 390 px */
+  --map-pad-bottom: 11rem;   /* F33: lascia sotto la villa il posto del blocco del ricevimento (due colonne, circa 8 rem) */
+  --map-label-width: 46%;   /* solo con i pulsanti nel blocco unico dopo la mappa (variante «mappe» A) */
+  --map-label-church-top: 4.5rem;   /* sotto il cerchio/sigillo del menu: i pulsanti a destra non gli finiscono sotto */
+  --map-label-villa-bottom: var(--space-6);
+  --map-group-shift: 0.75rem;
+  --map-piece-shift: 1.25rem;
+  --map-piece-grow: 0.02;
+  /* F33: blocchi dei luoghi a due colonne (testo a sinistra, pulsanti a destra). Tutti i valori sono qui. */
+  --map-label-gap: var(--space-3);
+  --map-label-text-gap: var(--space-1);
+  --map-label-links-width: 7.5rem;
+  --map-label-columns: minmax(0, 1fr) var(--map-label-links-width);
+  --map-links-columns: minmax(0, 1fr);
+  --map-label-eyebrow-size: 0.75rem;
+  --map-label-where-size: 0.8125rem;
+  --map-label-time-size: 1.625rem;
+  --map-label-address-size: 0.75rem;
+  --map-label-tracking: 0.04em;
+  --map-label-line: 1.35;
+  --map-button-pad: var(--space-3);
+  --map-nearby: 900px 0px;
+  /* F37: la scena a pezzi torna predefinita e dà più peso a chiesa e villa, senza toccare le immagini: scena un poco più larga della colonna (sbordo per lato) e un alone caldo morbido dietro i due edifici. */
+  --map-art-bleed: 0.03;   /* in frazione della larghezza, per lato */
+  --map-art-aspect: 2.2135;   /* altezza / larghezza dell'illustrazione (1866 / 843) */
+  --map-art-h: calc(100cqw * (1 + var(--map-art-bleed) * 2) * var(--map-art-aspect) / 100);   /* 1% dell'altezza della scena, da usare dove la tela è il contenitore */
+  --map-halo-bg: radial-gradient(closest-side, rgb(244 220 180 / 0.34), rgb(244 220 180 / 0.15) 55%, rgb(244 220 180 / 0));
+  --map-halo-width: 104%;
+  /* F37: tasti sui due edifici (% dell'illustrazione; chiesa a sinistra del portale, villa sul lato sinistro della facciata, il portone resta libero) e loro comparsa (il respiro è quello di F36) */
+  --map-pin-chiesa-x: 55;
+  --map-pin-chiesa-y: 19;
+  --map-pin-villa-x: 10;
+  --map-pin-villa-y: 76;
+  --map-pin-after: 0.6;   /* il tasto inizia a comparire quando l'edificio è al 60% */
+  --map-pin-gain: 2.5;    /* ...e finisce quando è al 100% (1 / (1 - 0.6)) */
+  --map-halo-church-y: 15;
+  --map-halo-church-height: 24;
+  --map-halo-villa-y: 77;
+  --map-halo-villa-height: 24;
+  --reveal-grow: 0.06;
+  --reveal-scale-soft: 0.92;
+  --reveal-scale: 0.6;
+  --reveal-duration: 0.45s;
+  --tone-duration: 0.35s;
+  --sheet-duration: 0.35s;
+
+  /* Menu a cerchio e pulsante flottante */
+  --menu-size: 48px;
+  --round-button-bg: var(--color-paper); /* F29: «tasto tondo flottante» (Aa del pannello ?prova, menu con la cornice): stesso sfondo, bordo, glifo e ombra */
+  --round-button-border: var(--color-sage-text);
+  --round-button-ink: var(--color-ink-warm);
+  --menu-offset: 14px;
+  /* F53: selettore della lingua IT · EN · ES (prima schermata, colonna sotto il tasto del menu, e fondo del menu). */
+  --lang-choice-width: 2.25rem;
+  --lang-choice-height: var(--touch-target);
+  --menu-bar-width: 20px;
+  --menu-bar-height: 2px;
+  --menu-bar-gap: 5px;
+  --cta-height: 3rem;
+  --cta-offset: 1.1rem;
+  --cta-padding: 0.85rem 1.5rem;
+  --cta-font: 0.78rem;
+  --cta-tracking: 0.14em;
+  --button-height: 3rem;
+  --press-scale: 0.97;
+  --float-clearance: 6rem;
+  --sheet-max-width: 27rem;
+  --sheet-gap: 0.25rem;
+  --sr-size: 1px;
+  --radius-round: 50%;
+  --sheet-max-height: 85svh;
+  --map-stage-height-fallback: 100vh;
+  --map-scene-length-fallback: 340vh;
+  --sheet-link-height: 3rem;
+  --sheet-padding: 1.25rem 1.5rem;
+  --sheet-title-size: 1.5rem;
+  --icon-size: 4.75rem;
+}
+
+/* Sezioni oltre il hero (stile del mockup scelto): pulsanti a contorno, campi, timeline, decorazioni d'angolo. */
+:root {
+  --radius-field: 0.75rem;
+  --font-script-title: clamp(2.5rem, 12vw, 3.5rem);
+  --font-script-note: 1.5rem;
+  --font-script-signature: clamp(2.25rem, 10vw, 3rem);
+  --timeline-icon-size: 2rem;
+  --timeline-hour-size: max(24px, 1.5rem);
+  --stroke-icon: 1.5;
+  --choice-min-width: 10rem;
+  --line-script: 1.3;
+}
+
+/* Revisione: navigazione discreta e corsie botaniche. */
+:root {
+  --menu-idle: 1s;
+  --menu-retreat: -0.5rem;
+  --rsvp-title-gap: 1.5rem;
+  --rsvp-intro-lane: 6rem;
+  --footer-garden-lane: 7rem;
+}
+
+/* INV-PERF-001: tetto condiviso, con riserva per gli aggiornamenti di scroll. */
+:root {
+  --motion-limit: 16;
+  --motion-ambient-limit: 12;
+  --motion-scroll-reserve: 4;
+  --motion-sprout-limit: 4;
+  --leaf-grow-duration: 0.4s;
+  --bloom-grow-duration: 0.5s;
+  --gsap-reveal: power2.out;
+}
+
+/* Ritmo e coreografia della revisione, senza sottrarre elementi al hero. */
+:root {
+  --font-countdown: clamp(1.725rem, 6.9vw, 2.875rem);
+  --asm-distance: 2.5rem;
+  --assembly-scroll-distance: 200px;
+  --assembly-angle: 2;
+  --vine-spacing-a: 60;
+  --vine-spacing-b: 88;
+  --vine-spacing-c: 120;
+  --program-divider-width: 6.25rem;
+  --program-divider-height: 2rem;
+  --calendar-start-gap: 3.5rem;
+  --date-end-gap: 1.5rem;
+  --sway-duration-a: 6s;
+  --sway-duration-b: 8.5s;
+  --sway-duration-c: 11s;
+  --sway-angle-a: 1.5deg;
+  --sway-angle-b: 2deg;
+  --sway-angle-c: 2.5deg;
+  --flutter-duration: 7s;
+  --flutter-angle: 2deg;
+}
+
+:root { --motion-petal-limit: 4; --unit-cqw: 1cqw; }
+
+:root { --flora-nearby: 200px 0px; }
+
+/* INV-RSVP-001 / INV-A11Y-001: selezione evidente e nomi dei luoghi leggibili. */
+:root {
+  --choice-height: 3rem;
+}
+
+:root { --assembly-end-clearance: 40px; }
+
+/* Scala tipografica ridotta (23/10, Federico: «tutti i font sono molto grandi»). Vale per tutte le varianti. */
+:root {
+  --font-small: 0.75rem;
+  --font-base: 0.875rem;
+  --font-medium: 1.0625rem;
+  --font-heading: clamp(1.25rem, 5vw, 1.6rem);
+  --font-date: clamp(2.25rem, 9vw, 3.5rem);
+  --font-ampersand: 2.25rem;
+  --font-ornamental-date: clamp(2.75rem, 12vw, 3.5rem);
+  --font-time: 2.125rem;
+  --font-countdown: clamp(1.5rem, 6vw, 2.25rem);
+  --font-script-title: clamp(2.25rem, 11vw, 2.75rem);
+  --font-script-note: 1.25rem;
+  --font-script-signature: clamp(2rem, 9vw, 2.5rem);
+  --font-label: 0.6875rem;
+  --cta-font: 0.6875rem;
+  --weight-body: 400;
+  --form-compact-width: 17rem;
+  /* F09: modulo un gradino più piccolo e più arioso ai lati. */
+  --form-compact-label: 0.625rem;
+  --form-compact-field: var(--font-small);
+  --form-compact-gap: var(--space-4);
+  --form-compact-field-gap: var(--space-1);
+}
+
+/* Variante A: la più vicina al cartaceo. Serif fine, corsivo a mano dal tratto uniforme, testo geometrico leggero. */
+:root[data-font='a'] {
+  --font-display: "Cormorant Garamond", serif;
+  --font-script: "Sacramento", cursive;
+  --font-body: "Josefin Sans", sans-serif;
+  --weight-body: 300;
+  --font-names: clamp(1.65rem, 7.8vw, 2.05rem);
+  --font-script-name: clamp(1.6rem, 7.4vw, 1.85rem);
+}
+
+/* Variante D: classica e rotonda, corsivo calligrafico, testo Raleway. */
+:root[data-font='d'] {
+  --font-display: "Gilda Display", serif;
+  --font-script: "Parisienne", cursive;
+  --font-body: "Raleway", sans-serif;
+  --weight-body: 400;
+  --font-names: clamp(1.6rem, 7.6vw, 2rem);
+  --font-script-name: clamp(1.45rem, 6.6vw, 1.7rem);
+}
+
+/* F03/F12: farfalla del hero. Vola da destra al basso a sinistra passando sotto i testi (mai sopra nomi e data), si posa, riparte. */
+:root {
+  --butterfly-flight: 5.5s;
+  --butterfly-rest: 8s;
+  --butterfly-flap: 0.14s;
+  --butterfly-wing-closed: 0.4;
+  /* F12: spostamento dalla posa A (destra) alla posa B (basso a sinistra), in unità della tela dei decori */
+  --butterfly-cross: -76cqw;
+  --butterfly-drop: 27cqh;
+  --butterfly-bank: 9deg;
+  --butterfly-tilt-a: 14deg;
+  --butterfly-tilt-b: -6deg;
+}
+
+/* F07: icone del programma più grandi (spirito F04-programma) e disegno tappa per tappa. */
+:root {
+  --timeline-icon-size: 2.75rem;
+  --icon-draw-duration: 1.1s;
+  --timeline-text-delay: 0.3s;
+  --timeline-rise: 0.5rem;
+}
+
+/* F13: varianti della data in alto nel hero */
+:root {
+  --hero-date-spine-top: 27%;
+  --hero-date-spine-right: var(--space-3);
+  --hero-date-spine-tracking: 0.42em;
+  --hero-date-row-top: calc(var(--seal-top) + var(--seal-size) + var(--space-3));
+  --hero-date-row-size: var(--font-medium);
+  --hero-date-row-tracking: 0.3em;
+}
+
+/* F17: modulo «Ci sarete?» editoriale (scelto il 29/10) e chiusura a busta dopo l'invio. */
+:root {
+  --hairline: 0.5px;
+  --opacity-muted: 0.35;
+  /* editoriale (RSVP-5): corsivo piccolo per le etichette, linee sottilissime, contatori tondi, timbro tondo */
+  --modulo-width: 19.5rem;
+  --modulo-gap: var(--space-5);
+  --modulo-top-lane: 4rem; /* respiro tra programma e «Ci sarete?» */
+  --modulo-label-size: 1.3rem;
+  --modulo-step-bar: 0.8rem;
+  --modulo-step-weight: 1.25px;
+  --modulo-field-size: 1.125rem;
+  --modulo-choice-mark: 1.75rem;
+  --modulo-number-size: 2rem;
+  --modulo-number-width: 2.6ch;
+  --modulo-divider-width: 7rem;
+  --modulo-stamp-size: 6.25rem;
+  --modulo-stamp-ring: 0.3rem;
+  --modulo-stamp: url("/busta/timbro.webp");
+  --modulo-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbf8f3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E");
+  /* busta (RSVP-6): il modulo scende, il biglietto entra, la busta si chiude, poi il sigillo A K e il grazie */
+  --env-width: 15rem;
+  --env-ratio: 647 / 370;
+  --env-flap-open-ratio: 647 / 269;
+  --env-flap-ratio: 647 / 275;
+  --env-flap-open-height: 72.7%;
+  --env-flap-height: 74.3%;
+  --env-flap-room: calc(var(--env-width) * 0.416 + var(--space-4));
+  --env-letter-left: 3%;
+  --env-letter-top: 11%;
+  --env-letter-width: 94%;
+  --env-open: 180deg;
+  --env-seal-top: 73.4%;
+  --env-swap-delay: 1.8s;
+  --env-swap-duration: 0.15s;
+  --env-perspective: 40rem;
+  --env-edge: 90deg;
+  --env-shut: 0deg;
+  --env-seal-width: 26%;
+  --env-seal-from: 1.6;
+  --env-letter-from: -92%;
+  --env-fold-scale: 0.5;
+  --env-thanks-rise: 0.5rem;
+  --env-thanks-room: 7rem;
+  --env-thanks-script: 2.25rem;
+  --env-fold-duration: 0.6s;
+  --env-in-delay: 0.15s;
+  --env-in-duration: 0.4s;
+  --env-letter-delay: 0.45s;
+  --env-letter-duration: 0.75s;
+  --env-letter-fade: 0.2s;
+  --env-flap-delay: 1.25s;
+  --env-flap-duration: 0.28s;
+  --env-flap-shut-delay: 1.53s;
+  --env-seal-delay: 1.9s;
+  --env-seal-duration: 0.45s;
+  --env-thanks-delay: 2.25s;
+  --env-thanks-duration: 0.7s;
+  --curve-envelope: var(--ease-envelope);
+  --curve-flap-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --curve-flap-out: cubic-bezier(0, 0.55, 0.45, 1);
+}
+
+/* F02: intro con la busta (INV-INTRO-001..005). I tempi senza unità sono secondi per GSAP (letti da src/intro.js);
+   le percentuali sono rispetto alla busta, salvo diversa indicazione. */
+:root {
+  --intro-display: grid;
+  --intro-z: 50;
+  --intro-env-width: min(88vw, 26rem);
+  --seal-ratio: 360 / 361;
+  --intro-appear-duration: 0.5s;
+  --intro-feedback: 0.16s;
+  --intro-curve: cubic-bezier(0.23, 1, 0.32, 1);
+  --intro-entry-offset: var(--space-3);
+  --intro-stage-offset: var(--space-7);
+  --intro-paper-layer: 3;
+  --intro-paper-width: 0.75;
+  --intro-paper-pocket-fit: 0.93;
+  --intro-paper-top: 0.09;
+  --intro-drop-min: 48;
+  --intro-drop-max: 88;
+  --intro-drop-fraction: 0.1;
+  --intro-fold-angle: 179;
+  --intro-fold-duration: 0.6;
+  --intro-fold-stagger: 0.08;
+  --intro-shell-fade: 0.24;
+  --intro-fold-shadow: linear-gradient(165deg, rgb(124 92 76 / 27%), rgb(124 92 76 / 10%) 28%, transparent 68%);
+  --intro-name-fade: 0.4s;
+  --intro-name-top: 25%;
+  --intro-name-width: 58%;
+  --intro-skip-inset: var(--space-4);
+  --intro-hit-pad: 0.75rem;
+  /* attese e controlli di sicurezza (secondi) */
+  --intro-watchdog: 1.3;
+  --intro-pieces-wait: 1.2;
+  /* sigillo: respiro prima del tocco, pressione, rottura lungo la diagonale */
+  --intro-press-scale: 0.92;
+  --intro-press-duration: 0.16;
+  --intro-crack-duration: 0.45;
+  --intro-crack-shift: 26;
+  --intro-crack-drop: 14;
+  --intro-crack-turn: 8;
+  --intro-chip-shift: 70;
+  --intro-chip-turn: 160;
+  --intro-clip-left: polygon(0% 0%, 63% 0%, 56% 20%, 49% 38%, 54% 60%, 40% 100%, 0% 100%);
+  --intro-clip-right: polygon(63% 0%, 100% 0%, 100% 100%, 40% 100%, 54% 60%, 49% 38%, 56% 20%);
+  --intro-chip-a: polygon(49% 30%, 60% 24%, 55% 44%);
+  --intro-chip-b: polygon(50% 52%, 58% 60%, 47% 70%);
+  --intro-chip-c: polygon(54% 8%, 63% 4%, 60% 18%);
+  /* lembo, lettera, scivolata della busta, uscita (istanti e durate in secondi) */
+  --intro-swap-duration: 0.12;
+  --intro-flap-at: 0.22;
+  --intro-flap-shut-duration: 0.3;
+  --intro-flap-open-duration: 0.48;
+  --intro-letter-rise-duration: 0.6;
+  --intro-letter-front: 8;
+  --intro-grow-duration: 0.83;
+  --gsap-intro-soft: power2.inOut;
+  --gsap-intro-in: power2.in;
+  --gsap-intro-out: power3.out;
+}
+/* Variante «Intro»: con «nessuna» la busta non esiste, la home è subito lì (pannello ?prova). */
+:root[data-intro='nessuna'] { --intro-display: none; }
+
+/* F20: scala tipografica ordinata (audit 29/10). Pavimento a 12 px per le etichette, 13 px per i testi di servizio; due sole spaziature per il maiuscolo
+   (label per le etichette brevi, details per le righe più lunghe); un solo corpo per lo script piccolo (etichette del modulo, note, grazie). */
+:root {
+  --font-small: 0.8125rem;
+  --font-label: 0.75rem;
+  --cta-font: var(--font-label);
+  --tracking-label: 0.14em;
+  --tracking-details: 0.08em;
+  --cta-tracking: var(--tracking-label);
+  --font-script-note: 1.5rem;
+  --modulo-label-size: var(--font-script-note);
+  --font-ampersand: var(--font-script-signature);
+  --env-thanks-script: var(--font-script-signature);
+}
+
+/* F23: calendario di maggio 2027 nella sezione della data (al posto di 22 · 05 · 27). */
+:root {
+  --calendar-width: 19rem;
+  --calendar-cell: 2.5rem;
+  --calendar-head-size: var(--font-label);
+  --calendar-day-size: var(--font-base);
+  --calendar-title-size: var(--font-heading);
+  --calendar-ring-width: 3.4rem;
+  --calendar-ring-stroke: 1.6;
+  --calendar-heart-width: 9.5rem;
+  --calendar-heart-stroke: 2;
+  --calendar-draw-duration: 1.1s;
+  --calendar-heart-delay: 0.55s;
+}
+
+/* F28: menu col sigillo (voce «Menu» del pannello ?prova). Il sigillo ogni tanto oscilla per dire «toccami»; smette dopo il primo tocco. */
+:root {
+  --menu-clearance: calc(var(--menu-size) + var(--menu-offset) + var(--space-2));   /* F33: fascia a destra occupata dal sigillo fermo, dal bordo dello schermo */
+  --modulo-counter-min: 9rem;   /* F33: larghezza minima di un contatore (− 1 +): sotto, i due contatori vanno uno sopra l'altro */
+  --menu-seal-size: 3.4rem;
+  --menu-seal-shadow: drop-shadow(0 0.2rem 0.45rem rgb(124 92 76 / 0.32));
+  --menu-seal-hint-first: 2.5s;
+  --menu-seal-hint-every: 9s;
+  --menu-seal-hint-duration: 1.1s;
+  --menu-seal-hint-angle: 14deg;
+  --menu-seal-hint-scale: 1.12;
+}
+
+/* F31: chiusura della pagina (footer): due rami d'ulivo ai due angoli bassi e tre petali che partono dal sigillo. Voce «Chiusura» del pannello ?prova
+   («ulivo» predefinita, «attuale» = i due alberelli di prima). Misure a 390 px di larghezza. Tutti i valori della chiusura stanno qui. */
+:root {
+  --closing-seal-size: 5.25rem; /* 84 px */
+  --closing-branch-height: 10.5rem; /* F48: più piccoli (prima 13.25rem); stessa altezza per i due rami, la larghezza segue. Oltre 130 px di larghezza toccherebbero la data */
+  --closing-branch-angle: 16deg; /* il sinistro a +16°, il destro specchiato a -16° */
+  --closing-branch-inset: -1.1rem; /* il ramo esce dal bordo laterale: lo taglia */
+  --closing-branch-cut-left: 1.2rem; /* quanto del gambo sta sotto il bordo basso (il destro scende di più: la sua sagoma è più alta) */
+  --closing-branch-cut-right: 1.65rem;
+  --closing-lane: 12.5rem; /* 200 px sotto la data: ci sta il ritratto (F49) */
+  --closing-petal-size: 1.6rem; /* larghezza di un petalo (25,6 px); si restringe se i margini accanto ai nomi sono stretti */
+  --closing-petal-fit: 0.42; /* ... al massimo questa quota del margine libero accanto ai nomi */
+  --closing-petal-out: 0.24; /* frazione della caduta in cui il petalo esce di lato dal sigillo e raggiunge la sua corsia (prima di scendere accanto ai nomi) */
+  --closing-petal-sway: 28; /* deriva laterale in corsia, in % della larghezza del petalo */
+  --closing-petal-sway-legs: 4;
+  --closing-petal-appear-start: 0.04; /* il petalo nasce dietro il sigillo: compare quando ne è uscito */
+  --closing-petal-appear-length: 0.1;
+  --closing-petal-fade: 0.22; /* ultima frazione della caduta in cui sfuma, prima di toccare i rami */
+  --closing-cycle: 26.5s; /* un giro: i tre petali partono sfalsati e lo riempiono (sempre almeno uno in volo, due per un secondo) */
+  --closing-petal-1-side: -1; --closing-petal-1-delay: 0s; --closing-petal-1-duration: 9s; --closing-petal-1-spin: 70; --closing-petal-1-still-y: 0.42; --closing-petal-1-still-rot: -32;
+  --closing-petal-2-side: 1; --closing-petal-2-delay: 8s; --closing-petal-2-duration: 8s; --closing-petal-2-spin: 55; --closing-petal-2-still-y: 0.2; --closing-petal-2-still-rot: 40;
+  --closing-petal-3-side: -1; --closing-petal-3-delay: 16.5s; --closing-petal-3-duration: 10s; --closing-petal-3-spin: 85; --closing-petal-3-still-y: 0.78; --closing-petal-3-still-rot: 118;
+  --gsap-closing-out: power2.out;
+  --gsap-closing-fall: none;
+  --gsap-closing-sway: sine.inOut;
+}
+
+/* F48: respiro tra la prima schermata (la peonia in basso) e il titolo del countdown. */
+:root { --countdown-breath: calc(var(--space-section) * 3); /* 144 px a 390, prima 82 */ }
+
+/* F49: ritratto di prova tra i due rami della chiusura, dentro la fascia --closing-lane (non sposta nulla). */
+:root {
+  --closing-portrait-height: 11rem; /* sta nei 200 px della fascia, sotto la data */
+  --closing-portrait-width: 44%;
+}
+
+/* F50: tasto della musica, in basso a destra, sulla stessa linea di «Conferma presenza». */
+:root {
+  --music-size: 2.75rem; /* 44 px, bersaglio minimo */
+  --music-offset: 0.5rem;
+}
+
+/* F51 scheda 1 e 2: comandi fissi e menu a indice (valori dei prototipi in output/audit-componenti/). */
+:root {
+  --cta-first-lift: calc(3.75rem - var(--cta-offset)); /* prima schermata: pulsante e musica sopra «Scorri giù» */
+  --cta-side-offset: 0.75rem;  /* A3: a schermo stretto «Aggiungi al calendario» va a sinistra */
+  --press-duration: 0.18s;     /* F1: riscontro al tocco di menu e musica */
+  --hero-scroll-bottom: 0.6rem;
+  --hero-scroll-gap: 0.3rem;
+  --hero-scroll-padding: 0.3rem 0.9rem 0.35rem;
+  --hero-scroll-bg: color-mix(in srgb, var(--color-canvas) 90%, transparent);
+  --hero-scroll-arrow: 0.5rem;
+  --hero-scroll-stroke: 1.5px;
+  --hero-scroll-arrow-space: 0.25rem;
+  --stack-hero-scroll: 5;
+  --menu-row-height: 3.25rem;
+  --hero-gap: var(--space-5);
+  --hero-names-gap: var(--space-3);
+}
+@media (max-height: 700px) {
+  :root { --hero-top: 10.25rem; --hero-bottom: 7.5rem; --seal-size: 4.75rem; --hero-ring-size: 5.5rem; --seal-top: 2rem; --hero-ring-top: 1.65rem; --hero-gap: var(--space-3); --hero-names-gap: var(--space-1); }
+}
+
+/* F35: il modulo «Ci sarete?» come finestra flottante che all'invio entra nella busta. Misure della finestra; per i tempi della busta valgono i token --env-*. */
+:root {
+  --stack-modulo: 50; /* sopra menu (40), pulsante flottante (20), pannello ?prova e fogli: tutto il resto diventa inerte */
+  --rsvp-float-width: 25rem;
+  --rsvp-float-pad: 1.25rem;
+  --rsvp-float-gap: var(--space-3);
+  --rsvp-control-height: var(--button-height); /* 48 px: campi, scelta sì/no, contatori, pulsanti */
+  --rsvp-label-size: 0.9375rem; /* 15 px, in Raleway */
+  --rsvp-input-size: 1rem; /* 16 px: sotto questa soglia iOS ingrandisce la pagina al tocco di un campo */
+  --rsvp-intro-size: 0.875rem;
+  --rsvp-title-size: 2rem;
+  --rsvp-choice-size: 0.875rem;
+  --rsvp-scrim: rgb(124 92 76 / 0.96); /* più fitto del velo dei fogli: dietro la busta il resto della pagina non deve leggersi */
+  --rsvp-open-rise: 1rem;
+  --rsvp-open-scale: 0.97;
+  --rsvp-open-duration: var(--sheet-duration);
+  --rsvp-fold-scale: 0.35; /* la scheda si rimpicciolisce fino a questa scala mentre entra nella busta */
+  --rsvp-discard-width: 20rem;
+  --rsvp-after-gap: var(--space-2);
+  --rsvp-instant: 0s; /* durata nulla della transizione di visibility (uno 0 senza unità non vale in transition) */
+}
+
+/* F32: tester del pannello ?prova (bottom sheet, sezioni, linea a puntini, etichetta flottante). Solo per chi apre l'invito con ?prova.
+   Lo strato resta quello flottante (--stack-float, come tasto Aa e «Conferma presenza»); il velo che chiude col tocco sta un gradino sotto. */
+:root {
+  --stack-variants-scrim: calc(var(--stack-float) - 1);
+  --variants-base: max(var(--cta-offset), calc(env(safe-area-inset-bottom) + var(--space-3))); /* bordo basso di Aa e di «Conferma presenza» */
+  --variants-band: calc(var(--variants-base) + var(--menu-size) + var(--space-3)); /* fascia di Aa e «Conferma presenza»: il foglio ci sta sopra */
+  --variants-band-lifted: calc(var(--variants-band) + var(--menu-size) + var(--space-3)); /* se Aa non ci sta accanto a «Conferma presenza» (320 px) sale sopra di lei */
+  --variants-sheet-height: 70svh;
+  --variants-top-clear: calc(max(var(--menu-offset), env(safe-area-inset-top)) + var(--menu-size) + var(--space-3)); /* il foglio non sale mai fin sotto il menu in alto a destra */
+  --variants-handle-width: 2.5rem;
+  --variants-handle-height: 0.25rem;
+  --variants-drag-close: 4rem; /* trascinando la maniglia di tanto verso il basso il foglio si chiude */
+  --variants-tracker-width: 1.5rem;
+  --variants-tracker-inset: 0.125rem;
+  --variants-tracker-gap: 0.25rem; /* spazio fra il foglio e la linea */
+  --variants-dot-size: 0.625rem;
+  --variants-dot-border: 0.09375rem;
+  --variants-dot-current: 1.4; /* ingrandimento del puntino della sezione in cui sei */
+  --variants-here-bar: 0.1875rem;
+  --variants-here-bg: color-mix(in srgb, var(--color-peach) 38%, var(--color-paper));
+  --variants-chevron: 0.5rem;
+  --variants-flash-edge: calc(var(--menu-size) + var(--menu-offset) + var(--space-2)); /* l'etichetta non arriva sotto il menu in alto a destra, e sta in simmetria a sinistra */
+}
+
+/* F33: sotto la larghezza indicata (misurata sulla scena, non sullo schermo) le due colonne non entrano: una colonna sola, i due pulsanti affiancati sotto il testo. */
+@container map-scene (max-width: 18.5rem) {
+  .map-label { --map-label-columns: minmax(0, 1fr); --map-links-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* F35: sotto i 352 px di schermo i due contatori del modulo vanno uno sopra l'altro (affiancati il numero tra − e + resterebbe sotto i 44 px). */
+@media (max-width: 22rem) {
+  .rsvp-stage.is-float #rsvp-form .counters { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* F36: scena S1b dentro la scheda, tasti sugli edifici e finestra del luogo. Posizioni in % della scena (--unit-pct); durate in secondi, lette anche da GSAP. */
+:root {
+  --luoghi-width: 22rem;   /* larghezza della scheda con la scena (352 px) */
+  --luoghi-art-ratio: 1000 / 2100;
+  --luoghi-art-opacity: 0.88;
+  --luoghi-card-radius: 1.625rem;
+  --luoghi-card-border: var(--color-peach);
+  --luoghi-reveal-margin: 0px 0px -16% 0px;   /* un pezzo entra quando il suo bordo alto sale oltre l'84% dello schermo */
+  --luoghi-shift: 0.875rem;
+  --luoghi-piece-duration: 1.05s;
+  --luoghi-piece-stagger: 0.2s;
+  --gsap-luoghi-in: power2.out;
+  --luoghi-pill-delay: 0.5s;
+  --luoghi-pill-duration: 0.7s;
+  --luoghi-pulse-scale: 1.1;
+  --luoghi-pulse-duration: 1.1s;
+  --luoghi-pulse-gap-chiesa: 6s;
+  --luoghi-pulse-gap-villa: 7.5s;
+  --gsap-luoghi-pulse: sine.inOut;
+  /* tasti vicino agli edifici: il centro del tondo sta in (x, y) % della scena; la chiesa ha l'etichetta a sinistra, la villa a destra */
+  --luogo-chiesa-x: 56.5;
+  --luogo-chiesa-y: 30;
+  --luogo-villa-x: 30;
+  --luogo-villa-y: 92;
+  --luogo-pin-size: 2.875rem;
+  --luogo-pin-glyph: 1.375rem;
+  --luogo-pin-stroke: 1.6;
+  --luogo-ring: 2px;
+  --luogo-label-height: 1.875rem;
+  --luogo-label-size: 0.75rem;
+  --luogo-label-tracking: 0.01em;
+  --luogo-label-bg: rgb(251 248 243 / 0.9);
+  --luogo-label-pad: 0.75rem;
+  --luogo-label-gap: 0.375rem;
+  /* finestra del luogo: stessa famiglia della finestra del modulo e dello strato flottante F29 */
+  --stack-luogo: 41;   /* sopra il menu (40): la finestra è modale */
+  --luogo-width: 21rem;
+  --luogo-radius: 1.625rem;
+  --luogo-pad: 2rem 1.5rem 1.25rem;
+  --luogo-button-height: 3.125rem;
+  --luogo-time-size: 3rem;
+  --luogo-duration: 0.22s;
+  --luogo-grow: 0.96;
+}
+
+/* F37: invio a un tocco: quanto resta la conferma in scheda («Fatto! …», con «Modifica») prima che la scheda entri nella busta */
+:root { --rsvp-quick-dwell: 1.6s; }
+
+/* F37: senza i blocchi di testo (scena a pezzi con i tasti) la tela non ha più bisogno del posto per chiesa e villa sopra e sotto */
+:root[data-luoghi='f33p'] {
+  --map-pad-top: 4rem;
+  --map-pad-bottom: 4rem;
+}
+
+/* F51 scheda 4, variante 2 «Biglietto di risposta». */
+:root {
+  --rsvp-ticket-radius: var(--space-2);
+  --rsvp-ticket-inset: calc(-1 * var(--space-2));
+  --rsvp-ticket-pad-block: 1.25rem;
+  --rsvp-ticket-mark-fill: 62%;
+  --rsvp-ticket-gap: 0.625rem;
+  --rsvp-ticket-pad-inline: var(--space-4);
+  --rsvp-ticket-field-size: 1rem;
+  --rsvp-ticket-choice-size: 1.0625rem;
+  --rsvp-ticket-counter-size: 0.9375rem;
+  --rsvp-ticket-service-size: 0.8125rem;
+  --rsvp-ticket-title-size: 2.5rem;
+  --rsvp-ticket-mark-size: 1.25rem;
+  --rsvp-ticket-line: 1.45;
+}

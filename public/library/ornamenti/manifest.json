@@ -1,0 +1,130 @@
+{
+  "source": "tavola-E-ornamenti.png",
+  "bg": [
+    252,
+    249,
+    245
+  ],
+  "items": [
+    {
+      "file": "ornamento-01.webp",
+      "w": 696,
+      "h": 197,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        34,
+        194,
+        398,
+        390
+      ]
+    },
+    {
+      "file": "ornamento-02.webp",
+      "w": 679,
+      "h": 210,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        418,
+        190,
+        778,
+        390
+      ]
+    },
+    {
+      "file": "ornamento-03.webp",
+      "w": 502,
+      "h": 610,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        814,
+        118,
+        1114,
+        454
+      ]
+    },
+    {
+      "file": "ornamento-04.webp",
+      "w": 386,
+      "h": 563,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        1206,
+        122,
+        1466,
+        446
+      ]
+    },
+    {
+      "file": "ornamento-05.webp",
+      "w": 382,
+      "h": 538,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        78,
+        558,
+        338,
+        870
+      ]
+    },
+    {
+      "file": "ornamento-06.webp",
+      "w": 433,
+      "h": 379,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        822,
+        590,
+        1102,
+        850
+      ]
+    },
+    {
+      "file": "ornamento-07.webp",
+      "w": 647,
+      "h": 552,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        1158,
+        558,
+        1506,
+        874
+      ]
+    },
+    {
+      "file": "ornamento-08.webp",
+      "w": 633,
+      "h": 315,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "source_box": [
+        418,
+        594,
+        766,
+        834
+      ]
+    }
+  ]
+}

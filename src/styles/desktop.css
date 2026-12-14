@@ -1,0 +1,12 @@
+@import './tokens.css';
+
+body > noscript { display: none; }
+.desktop-title { position: absolute; width: var(--sr-size); height: var(--sr-size); margin: var(--size-zero); overflow: hidden; clip-path: inset(var(--size-full)); }
+html { background: var(--color-paper); }
+body { margin: var(--size-zero); height: var(--desktop-viewport); overflow: hidden; }
+.desktop-backdrop { position: fixed; inset: var(--desktop-bleed); background: url('/desktop/peony-backdrop.webp') center / cover; pointer-events: none; }
+.desktop-invitation { position: relative; display: block; box-sizing: border-box; width: var(--size-full); height: var(--desktop-viewport); border: var(--size-zero); background: var(--color-paper); }
+.desktop-framed body { display: grid; place-items: center; }
+.desktop-framed .desktop-invitation { width: var(--desktop-frame-width); height: var(--desktop-frame-height); border-radius: var(--desktop-frame-radius); box-shadow: var(--desktop-shadow); }
+html:not(.desktop-framed) .desktop-backdrop { display: none; }
+.desktop-invitation:focus-visible { outline: var(--focus-width) solid var(--color-ink-warm); outline-offset: var(--focus-offset); }
