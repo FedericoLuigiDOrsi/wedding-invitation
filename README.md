@@ -1,17 +1,15 @@
 <h1 align="center">Wedding Invitation</h1>
 
-<p align="center">
+<img align="right" src="docs/img/invito-flow.gif" alt="The guest taps the wax seal, the envelope opens onto the names, then the page scrolls through the countdown, the calendar and the illustrated path from the church to the reception" width="260">
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" alt="An invitation that opens like an envelope: open the seal, scroll the day, reply in one tap." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-text-dark.svg">
+  <img src="assets/hero-text-light.svg" alt="An invitation that opens like an envelope: open the seal, scroll the day, reply in one tap." width="520">
 </picture>
-</p>
 
-<p align="center"><b>A paper wedding invitation turned into a phone-first website: open the envelope, scroll the day, reply in one tap.</b></p>
+**A paper wedding invitation turned into a phone-first website: open the envelope, scroll the day, reply in one tap.**
 
-<p align="center">
-  <img src="docs/img/invito-flow.gif" alt="The guest taps the wax seal, the envelope opens onto the names, then the page scrolls through the countdown, the calendar and the illustrated path from the church to the reception" width="360">
-</p>
+<br clear="all">
 
 <p align="center">
   <img src="https://img.shields.io/badge/Vite-1F1B17?style=flat-square&logo=vite&logoColor=white" alt="Vite"> <img src="https://img.shields.io/badge/GSAP-1F1B17?style=flat-square&logo=greensock&logoColor=white" alt="GSAP"> <img src="https://img.shields.io/badge/Cloudflare_Pages-1F1B17?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Pages"> <img src="https://img.shields.io/badge/Airtable-1F1B17?style=flat-square&logo=airtable&logoColor=white" alt="Airtable"> <img src="https://img.shields.io/badge/Next.js-1F1B17?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js"> <img src="https://img.shields.io/badge/Tailwind-1F1B17?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind"> <img src="https://img.shields.io/badge/Playwright-1F1B17?style=flat-square&logo=playwright&logoColor=white" alt="Playwright"> <img src="https://img.shields.io/badge/Claude_Code-1F1B17?style=flat-square&logo=claude&logoColor=white" alt="Claude Code">
